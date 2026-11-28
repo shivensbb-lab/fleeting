@@ -1,0 +1,53 @@
+[
+ {
+  "id": "v1",
+  "text": "This book is six hundred years old, and nobody on Earth can read it.",
+  "sub": "600 years old. *Nobody can read it.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "This book is 600 years old, and nobody on Earth can read it."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. Carbon dating puts its pages in the early fourteen hundreds.",
+  "sub": "Carbon dating: *early 1400s*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. Carbon dating puts its pages in the early 1400s."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. An alphabet that matches no known language.",
+  "sub": "An alphabet that matches *no known language*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. Drawings of plants that grow nowhere on Earth.",
+  "sub": "Plants that grow *nowhere on Earth*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v5",
+  "text": "So what is it? A hoax? A lost language? Or a secret code?",
+  "sub": "Hoax, lost language, or code? *A, B or C?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

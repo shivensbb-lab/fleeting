@@ -1,0 +1,54 @@
+[
+ {
+  "id": "v1",
+  "text": "Divers found a computer in a shipwreck. It's two thousand years old.",
+  "sub": "A computer in a shipwreck. *2,000 years old.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "Divers found a computer in a shipwreck. It's 2,000 years old."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. Around thirty bronze gears, in a case the size of a shoebox.",
+  "sub": "~30 bronze gears in a *shoebox-sized* case",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. Around 30 bronze gears in a case the size of a shoebox."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. It could track the sun, the moon, and coming eclipses.",
+  "sub": "It could track the sun, the moon *and eclipses*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. Nothing this complex shows up again for over a thousand years.",
+  "sub": "Nothing this complex again for *1,000+ years*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. Nothing this complex shows up again for over a thousand years."
+ },
+ {
+  "id": "v5",
+  "text": "Who built it? Archimedes? Hipparchus? Or an unknown genius?",
+  "sub": "Archimedes, Hipparchus, or *an unknown genius?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

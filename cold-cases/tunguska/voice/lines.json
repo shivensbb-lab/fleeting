@@ -1,0 +1,53 @@
+[
+ {
+  "id": "v1",
+  "text": "In nineteen oh eight, something flattened eighty million trees in Siberia.",
+  "sub": "1908: *80 million trees* flattened in Siberia",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "In 1908, something flattened 80 million trees in Siberia."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. More than two thousand square kilometres, knocked flat.",
+  "sub": "Over *2,000 km²* knocked flat",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. More than 2,000 square kilometers, knocked flat."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. For nights afterwards, skies over Europe glowed bright enough to read by.",
+  "sub": "Europe's night skies glowed *bright enough to read*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. No crater. No big rock. Nothing.",
+  "sub": "No crater. No rock. *Nothing.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v5",
+  "text": "What hit? A meteor that exploded in the air? A comet? Or something else?",
+  "sub": "Meteor, comet, or something else? *A, B or C?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

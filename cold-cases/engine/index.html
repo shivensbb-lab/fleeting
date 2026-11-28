@@ -168,6 +168,29 @@ const P = {
   bones(g) { el('path', { d: 'M-120 -40 Q0 -140 120 -40 M-130 10 Q0 -80 130 10 M-130 60 Q0 -20 130 60', fill: 'none', ...ink({ stroke: C.cream, 'stroke-width': 22 }) }, g);
     el('path', { d: 'M-120 -40 Q0 -140 120 -40 M-130 10 Q0 -80 130 10 M-130 60 Q0 -20 130 60', fill: 'none', ...ink({ 'stroke-width': 5 }) }, g);
     el('path', { d: 'M0 -110 L0 90', ...ink({ 'stroke-width': 16, stroke: C.cream }) }, g); el('path', { d: 'M-20 -30 L20 -10 L-10 10 L30 30', fill: 'none', ...ink({ stroke: C.red, 'stroke-width': 8 }) }, g); },
+  book(g) { el('path', { d: 'M-230 -150 Q-115 -185 0 -150 L0 170 Q-115 135 -230 170 Z', fill: C.cream, ...ink() }, g); el('path', { d: 'M230 -150 Q115 -185 0 -150 L0 170 Q115 135 230 170 Z', fill: C.cream, ...ink() }, g);
+    for (let i = 0; i < 6; i++) { el('path', { d: `M-200 ${-110 + i * 40} q20 -12 40 0 t40 0 t40 0 t40 0`, fill: 'none', ...ink({ 'stroke-width': 4 }) }, g); }
+    el('path', { d: 'M110 60 q-30 -60 0 -110 q30 50 0 110 M110 60 L110 120 M110 90 q-40 -10 -50 -40 M110 90 q40 -10 50 -40', fill: C.hi2, ...ink({ 'stroke-width': 5 }) }, g); },
+  gear(g, x, y, r, teeth, col) { const q = el('g', { transform: `translate(${x} ${y})` }, g); let d = '';
+    for (let i = 0; i < teeth * 2; i++) { const a = i / (teeth * 2) * Math.PI * 2, rr = i % 2 ? r : r * 1.18; d += `${i ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }
+    el('path', { d: d + 'Z', fill: col || C.hi, ...ink({ 'stroke-width': 6 }) }, q); el('circle', { r: r * 0.35, fill: C.ink }, q); return q; },
+  dial(g) { el('circle', { r: 190, fill: C.cream, ...ink() }, g); el('circle', { r: 130, fill: 'none', ...ink({ 'stroke-width': 4, 'stroke-dasharray': '10 12' }) }, g);
+    el('circle', { cx: 0, cy: -150, r: 30, fill: C.hi, ...ink({ 'stroke-width': 5 }) }, g); el('circle', { cx: 120, cy: 60, r: 26, fill: C.paper, ...ink({ 'stroke-width': 5 }) }, g);
+    el('circle', { cx: 112, cy: 56, r: 22, fill: C.ink }, g); el('path', { d: 'M0 0 L0 -120 M0 0 L95 50', ...ink({ 'stroke-width': 9 }) }, g); },
+  trees(g, k = 1) { for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + (i % 2) * 0.06, r0 = 70 + (i % 3) * 12, r1 = 230 + (i % 4) * 18;
+      const d = `M${(Math.cos(a) * r0).toFixed(1)} ${(Math.sin(a) * r0 * 0.75).toFixed(1)} L${(Math.cos(a) * r1).toFixed(1)} ${(Math.sin(a) * r1 * 0.75).toFixed(1)}`;
+      el('path', { d, ...ink({ 'stroke-width': 22 }) }, g); el('path', { d, ...ink({ stroke: C.wood, 'stroke-width': 12 }) }, g); }
+    el('circle', { r: 26, fill: C.red, ...ink({ 'stroke-width': 5 }) }, g); },
+  burst(g) { for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; el('path', { d: `M${Math.cos(a) * 40} ${Math.sin(a) * 40} L${Math.cos(a) * 230} ${Math.sin(a) * 230}`, ...ink({ stroke: C.hi, 'stroke-width': 14 }) }, g); }
+    el('circle', { r: 60, fill: C.hi, ...ink() }, g); },
+  dune(g) { el('path', { d: 'M-300 120 Q-150 -40 0 60 Q150 -60 300 80 L300 200 L-300 200 Z', fill: C.hi, ...ink() }, g);
+    el('path', { d: 'M-260 -60 q60 -40 120 0 t120 0 M-100 -140 q60 -40 120 0 t120 0', fill: 'none', ...ink({ stroke: C.wood, 'stroke-width': 10 }) }, g); },
+  spears(g, n = 7) { for (let i = 0; i < n; i++) { const x = -270 + i * 90; el('path', { d: `M${x} 120 L${x} -150`, ...ink({ 'stroke-width': 6 }) }, g); el('path', { d: `M${x - 14} -150 L${x} -195 L${x + 14} -150 Z`, fill: C.stone, ...ink({ 'stroke-width': 5 }) }, g); P.person(g, x, 120, 0.7); } },
+  glyphs(g) { el('rect', { x: -260, y: -170, width: 520, height: 340, rx: 10, fill: C.cream, ...ink() }, g);
+    const gl = ['M0 0 q20 -30 40 0 q-20 30 -40 0', 'M0 -20 L0 20 M-15 0 q15 -25 30 0', 'M-10 20 q10 -50 20 0 q10 -30 20 0', 'M0 -20 q30 0 0 20 q-30 20 0 20'];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) el('path', { d: gl[(r * 6 + c * 5) % 4], transform: `translate(${-200 + c * 80} ${-90 + r * 90})`, fill: 'none', ...ink({ 'stroke-width': 6 }) }, g); },
+  nocrater(g) { el('ellipse', { rx: 230, ry: 80, fill: C.wood, ...ink({ 'stroke-dasharray': '22 16' }) }, g); el('path', { d: 'M-170 -150 L170 150 M170 -150 L-170 150', ...ink({ stroke: C.red, 'stroke-width': 22 }) }, g); },
+  storm(g) { for (let i = 0; i < 6; i++) el('path', { d: `M-280 ${-150 + i * 60} q140 -50 280 0 t280 0`, fill: 'none', ...ink({ stroke: C.wood, 'stroke-width': 12 }) }, g); },
   bag(g) { el('path', { d: 'M-240 -300 L240 -300 L260 320 L-260 320 Z', fill: 'rgba(255,255,255,0.10)', stroke: C.cream, 'stroke-width': 5, opacity: .8 }, g);
     el('rect', { x: -240, y: -300, width: 480, height: 40, fill: C.red, opacity: .9 }, g);
     txt(g, 'EVIDENCE', { x: 0, y: -268, 'font-size': 30, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle', 'letter-spacing': 8 }); },
@@ -208,7 +231,7 @@ function buildAll() {
     const objG = el('g', { filter: 'url(#boil)' }, bagG); K.hook(objG);
     const year = chars(g, K.year, { x: 540, y: 400, size: 230, family: F.bagel, fill: C.hi, anchor: 'middle', shadow: { fill: C.red, dx: 10, dy: 10 } });
     const st = stampEl(g, 'UNSOLVED', { size: 120, color: C.red });
-    const titleLines = K.title.map((s, i) => chars(g, s, { x: 540, y: 1430 + i * 100, size: 92, family: F.slab, fill: C.cream, anchor: 'middle', shadow: { fill: C.red, dx: 6, dy: 6 } }));
+    const titleLines = K.title.map((s, i) => chars(g, s, { x: 540, y: 1430 + i * 100, size: K.titleSize || 92, family: F.slab, fill: C.cream, anchor: 'middle', shadow: { fill: C.red, dx: 6, dy: 6 } }));
     SHAKES.push([0.9, 22, 0.35]); FLASHES.push(0.9);
     return (t) => {
       tf(bagG, 540, lerp(1300, 900, E.back(seg(t, 0, 0.45))), 1, -3 + Math.sin(t * 1.3) * 1.5);

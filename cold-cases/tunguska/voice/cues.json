@@ -1,0 +1,47 @@
+{
+ "dur": 24.65,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 3.901,
+   "text": "1908: *80 million trees* flattened in Siberia",
+   "t1": 4.501
+  },
+  {
+   "id": "v2",
+   "t0": 4.151,
+   "vo_end": 7.749,
+   "text": "Over *2,000 km²* knocked flat",
+   "t1": 8.349
+  },
+  {
+   "id": "v3",
+   "t0": 7.999,
+   "vo_end": 12.725,
+   "text": "Europe's night skies glowed *bright enough to read*",
+   "t1": 13.325
+  },
+  {
+   "id": "v4",
+   "t0": 12.975,
+   "vo_end": 15.751,
+   "text": "No crater. No rock. *Nothing.*",
+   "t1": 16.351
+  },
+  {
+   "id": "v5",
+   "t0": 16.151,
+   "vo_end": 20.045,
+   "text": "Meteor, comet, or something else? *A, B or C?*",
+   "t1": 20.645
+  },
+  {
+   "id": "v6",
+   "t0": 20.445,
+   "vo_end": 22.449,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 24.049
+  }
+ ]
+}

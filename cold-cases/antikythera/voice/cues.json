@@ -1,0 +1,47 @@
+{
+ "dur": 24.56,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 3.608,
+   "text": "A computer in a shipwreck. *2,000 years old.*",
+   "t1": 4.208
+  },
+  {
+   "id": "v2",
+   "t0": 3.858,
+   "vo_end": 8.064,
+   "text": "~30 bronze gears in a *shoebox-sized* case",
+   "t1": 8.664
+  },
+  {
+   "id": "v3",
+   "t0": 8.314,
+   "vo_end": 11.767,
+   "text": "It could track the sun, the moon *and eclipses*",
+   "t1": 12.367
+  },
+  {
+   "id": "v4",
+   "t0": 12.017,
+   "vo_end": 16.003,
+   "text": "Nothing this complex again for *1,000+ years*",
+   "t1": 16.603
+  },
+  {
+   "id": "v5",
+   "t0": 16.403,
+   "vo_end": 19.959,
+   "text": "Archimedes, Hipparchus, or *an unknown genius?*",
+   "t1": 20.559
+  },
+  {
+   "id": "v6",
+   "t0": 20.359,
+   "vo_end": 22.363,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 23.963
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "id": "v1",
+  "text": "Fifty thousand soldiers marched into the desert, and vanished.",
+  "sub": "50,000 soldiers. *Vanished.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "50,000 soldiers marched into the desert and vanished."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. Twenty-five centuries ago, a Persian king sent them to an oasis in Egypt.",
+  "sub": "Sent by a Persian king, *about 525 BC*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. 25 centuries ago, a Persian king sent them to an oasis in Egypt."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. Herodotus wrote that a sandstorm buried them all.",
+  "sub": "Herodotus: *a sandstorm buried them*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. No trace of the army has ever been found.",
+  "sub": "No trace has *ever been found*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v5",
+  "text": "What happened? Was it a sandstorm? A battle? Or did it never happen?",
+  "sub": "Sandstorm, battle, or *never happened?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

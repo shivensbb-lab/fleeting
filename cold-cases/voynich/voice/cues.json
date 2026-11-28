@@ -1,0 +1,47 @@
+{
+ "dur": 23.16,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 3.427,
+   "text": "600 years old. *Nobody can read it.*",
+   "t1": 4.027
+  },
+  {
+   "id": "v2",
+   "t0": 3.677,
+   "vo_end": 7.859,
+   "text": "Carbon dating: *early 1400s*",
+   "t1": 8.459
+  },
+  {
+   "id": "v3",
+   "t0": 8.109,
+   "vo_end": 11.331,
+   "text": "An alphabet that matches *no known language*",
+   "t1": 11.931
+  },
+  {
+   "id": "v4",
+   "t0": 11.581,
+   "vo_end": 14.766,
+   "text": "Plants that grow *nowhere on Earth*",
+   "t1": 15.366
+  },
+  {
+   "id": "v5",
+   "t0": 15.166,
+   "vo_end": 18.561,
+   "text": "Hoax, lost language, or code? *A, B or C?*",
+   "t1": 19.161
+  },
+  {
+   "id": "v6",
+   "t0": 18.961,
+   "vo_end": 20.965,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 22.565
+  }
+ ]
+}
