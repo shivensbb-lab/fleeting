@@ -1,0 +1,76 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F0EDDF;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#1B2A1F;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#1B2A1F; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#1B2A1F; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #F0A32F;
+  background-image: radial-gradient(#F0A32F 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #E1442F; border-radius:14px; color:#E1442F;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex2" data-width="1080" data-height="1920">
+
+    <div class="bg paper" id="e2-bg"></div>
+    <div class="bg" id="e2-flood" style="background:#1B2A1F;opacity:0"></div>
+    <div id="e2-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e2-num" style="left:330px;top:120px">02</div>
+      <div class="tag mono" id="e2-tag">EXHIBIT 02 · <span id="e2-date">JUNE 1908</span></div>
+      <div class="head" id="e2-head" style="top:350px;font-size:84px"><span class="w" id="e2-w0">Skies</span> <span class="w" id="e2-w1">over</span> <span class="w" id="e2-w2">Europe</span> <span class="w" id="e2-w3" style="color:#E1442F">glowed</span></div>
+      <svg width="1080" height="1920">
+        <defs><linearGradient id="e2-g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F0A32F"/><stop offset=".55" stop-color="#F6C873"/><stop offset="1" stop-color="#3C7DB8"/></linearGradient>
+          <clipPath id="e2-clip"><rect x="140" y="640" width="800" height="400" rx="26"/></clipPath></defs>
+        <g clip-path="url(#e2-clip)">
+          <rect x="140" y="640" width="800" height="400" fill="#1B2A1F"/>
+          <rect id="e2-glow" x="140" y="640" width="800" height="400" fill="url(#e2-g)" opacity="0"/>
+          <g id="e2-stars"><circle cx="369.4" cy="718.6" r="2.2" fill="#FBF8EC"/><circle cx="480.7" cy="859.8" r="2.5" fill="#FBF8EC"/><circle cx="389.4" cy="793.9" r="2.3" fill="#FBF8EC"/><circle cx="838.4" cy="677.9" r="4.4" fill="#FBF8EC"/><circle cx="627.1" cy="694.6" r="2.6" fill="#FBF8EC"/><circle cx="840.8" cy="731.5" r="2.6" fill="#FBF8EC"/><circle cx="679.2" cy="894.1" r="4.0" fill="#FBF8EC"/><circle cx="259.5" cy="768.4" r="4.8" fill="#FBF8EC"/><circle cx="795.0" cy="670.7" r="4.0" fill="#FBF8EC"/><circle cx="213.6" cy="785.0" r="4.9" fill="#FBF8EC"/><circle cx="381.8" cy="802.8" r="4.6" fill="#FBF8EC"/><circle cx="718.4" cy="839.5" r="3.6" fill="#FBF8EC"/><circle cx="637.7" cy="815.2" r="4.8" fill="#FBF8EC"/><circle cx="268.5" cy="674.6" r="3.6" fill="#FBF8EC"/><circle cx="216.8" cy="766.7" r="3.0" fill="#FBF8EC"/><circle cx="323.8" cy="750.8" r="4.1" fill="#FBF8EC"/><circle cx="532.8" cy="725.8" r="3.6" fill="#FBF8EC"/><circle cx="496.1" cy="777.2" r="3.4" fill="#FBF8EC"/><circle cx="287.4" cy="746.4" r="2.1" fill="#FBF8EC"/><circle cx="189.5" cy="876.2" r="4.7" fill="#FBF8EC"/><circle cx="270.9" cy="857.6" r="4.8" fill="#FBF8EC"/><circle cx="630.0" cy="768.5" r="3.9" fill="#FBF8EC"/><circle cx="754.0" cy="889.8" r="4.3" fill="#FBF8EC"/><circle cx="312.9" cy="768.6" r="3.9" fill="#FBF8EC"/><circle cx="299.6" cy="851.8" r="4.3" fill="#FBF8EC"/><circle cx="242.2" cy="772.5" r="4.5" fill="#FBF8EC"/><circle cx="904.6" cy="893.7" r="3.0" fill="#FBF8EC"/><circle cx="223.4" cy="763.8" r="2.5" fill="#FBF8EC"/><circle cx="763.6" cy="796.3" r="4.8" fill="#FBF8EC"/><circle cx="456.2" cy="798.5" r="5.0" fill="#FBF8EC"/><circle cx="727.1" cy="725.1" r="4.0" fill="#FBF8EC"/><circle cx="790.2" cy="762.6" r="4.8" fill="#FBF8EC"/><circle cx="538.4" cy="894.7" r="3.8" fill="#FBF8EC"/><circle cx="284.0" cy="670.0" r="4.0" fill="#FBF8EC"/><circle cx="457.2" cy="863.2" r="3.9" fill="#FBF8EC"/><circle cx="682.7" cy="818.2" r="2.7" fill="#FBF8EC"/><circle cx="859.4" cy="839.4" r="4.3" fill="#FBF8EC"/><circle cx="272.0" cy="730.4" r="4.6" fill="#FBF8EC"/><circle cx="667.7" cy="801.3" r="4.8" fill="#FBF8EC"/><circle cx="436.5" cy="721.1" r="2.8" fill="#FBF8EC"/></g>
+          <path d="M140,1040 L140,950 L230,950 L270,900 L310,950 L400,950 L400,870 L440,870 L440,930 L560,930 L610,880 L660,930 L780,930 L780,840 L820,810 L860,840 L860,940 L940,940 L940,1040 Z" fill="#1B2A1F"/>
+          <g id="e2-paper"><rect x="610" y="890" width="190" height="130" rx="6" fill="#FBF8EC" stroke="#1B2A1F" stroke-width="4"/>
+            <line x1="630" y1="918" x2="780" y2="918" stroke="#1B2A1F" stroke-width="5"/><line x1="630" y1="936" x2="750" y2="936" stroke="#1B2A1F" stroke-width="5"/><line x1="630" y1="954" x2="780" y2="954" stroke="#1B2A1F" stroke-width="5"/><line x1="630" y1="972" x2="750" y2="972" stroke="#1B2A1F" stroke-width="5"/><line x1="630" y1="990" x2="780" y2="990" stroke="#1B2A1F" stroke-width="5"/><line x1="630" y1="1008" x2="750" y2="1008" stroke="#1B2A1F" stroke-width="5"/></g>
+        </g>
+        <rect x="140" y="640" width="800" height="400" rx="26" fill="none" stroke="#1B2A1F" stroke-width="8"/>
+      </svg>
+      <div class="stamp" id="e2-stamp" style="left:170px;top:985px;font-size:52px">BRIGHT AT MIDNIGHT</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.976;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e2-cam', { x: 1250 }, { x: 0, duration: 0.42, ease: 'expo.out' }, 0);
+    tl.fromTo('#e2-tag', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.15);
+    tl.fromTo('#e2-date', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.910);
+    wordsIn('#e2-w0', 2.270); wordsIn('#e2-w1', 2.380); wordsIn('#e2-w2', 2.670); wordsIn('#e2-w3', 2.950);
+    tl.fromTo('#e2-stars', { opacity: 1 }, { opacity: 0.15, duration: 1.0, ease: 'power2.inOut' }, 2.320);
+    tl.fromTo('#e2-glow', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'power2.inOut' }, 2.320);
+    slam('#e2-stamp', 2.600, -5); shake('#e2-cam', 2.600, 10);
+    tl.fromTo('#e2-paper', { y: 170 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 3.790);
+    // colour flood: the ground turns to night while the window holds; exhibit 3 opens on ink
+    tl.to('#e2-flood', { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 4.556);
+    tl.to('#e2-head .w, #e2-tag, #e2-num, #e2-stamp', { opacity: 0, duration: 0.25, ease: 'power3.in' }, 4.556);
+    tl.to('#e2-cam svg', { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power3.in' }, 4.806);
+
+    window.__timelines["ex2"] = tl;
+  </script>
+</template>

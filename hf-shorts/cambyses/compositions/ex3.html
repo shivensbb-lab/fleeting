@@ -1,0 +1,63 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F4E7CC;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#3A2412;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#3A2412; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#3A2412; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E8B04A;
+  background-image: radial-gradient(#E8B04A 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D8432C; border-radius:14px; color:#D8432C;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex3" data-width="1080" data-height="1920">
+
+    <div class="bg inkbg"></div>
+    <div id="e3-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e3-num" style="left:330px;top:120px;opacity:.4">03</div>
+      <div class="tag mono" id="e3-tag" style="color:#E8B04A">EXHIBIT 03 · THE SEARCH</div>
+      <div class="head" id="e3-head" style="top:345px;font-size:96px;color:#FFF5E0"><span class="w" id="e3-w0">No trace</span><br><span class="w" id="e3-w1">ever</span> <span class="w" id="e3-w2" style="color:#D8432C">found</span></div>
+      <svg width="1080" height="1920">
+        <defs><clipPath id="e3-beam"><circle id="e3-lens" cx="160" cy="880" r="150"/></clipPath></defs>
+        <path id="e3-d0" d="M0,1920 L0,867.7 L90.0,889.6 L180.0,872.2 L270.0,871.9 L360.0,841.3 L450.0,826.9 L540.0,856.1 L630.0,861.5 L720.0,882.8 L810.0,890.9 L900.0,853.2 L990.0,846.5 L1080.0,837.9 L1080,1920 Z" fill="#5A3A1E"/>
+        <g clip-path="url(#e3-beam)"><path id="e3-d1" d="M0,1920 L0,867.7 L90.0,889.6 L180.0,872.2 L270.0,871.9 L360.0,841.3 L450.0,826.9 L540.0,856.1 L630.0,861.5 L720.0,882.8 L810.0,890.9 L900.0,853.2 L990.0,846.5 L1080.0,837.9 L1080,1920 Z" fill="#8A6A40"/></g>
+        <circle id="e3-ring" cx="160" cy="880" r="150" fill="none" stroke="#E8B04A" stroke-width="6"/>
+      </svg>
+      <div class="stamp light" id="e3-stamp" style="left:420px;top:970px;background:#3A2412">NOTHING</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.016;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e3-tag', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.12);
+    tl.fromTo('#e3-num', { opacity: 0, x: 60 }, { opacity: .4, x: 0, duration: 0.9, ease: 'expo.out' }, 0.05);
+    // a search lens sweeps the dunes and turns up only sand
+    tl.fromTo('#e3-lens, #e3-ring', { attr: { cx: 160 } }, { attr: { cx: 920 }, duration: 2.6, ease: 'power1.inOut' }, 0.2);
+    tl.fromTo('#e3-lens, #e3-ring', { attr: { cy: 880 } }, { keyframes: [{ attr: { cy: 960 }, duration: 1.3, ease: 'sine.inOut' }, { attr: { cy: 900 }, duration: 1.3, ease: 'sine.inOut' }] }, 0.2);
+    wordsIn('#e3-w0', 0.910); wordsIn('#e3-w1', 2.110); wordsIn('#e3-w2', 2.570);
+    slam('#e3-stamp', 1.600, 6); shake('#e3-cam', 1.600, 10);
+
+    window.__timelines["ex3"] = tl;
+  </script>
+</template>

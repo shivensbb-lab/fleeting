@@ -1,0 +1,58 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F4E7CC;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#3A2412;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#3A2412; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#3A2412; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E8B04A;
+  background-image: radial-gradient(#E8B04A 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D8432C; border-radius:14px; color:#D8432C;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+
+    .chip { display:inline-block; width:120px; height:120px; border-radius:20px; color:#FFF5E0; font-size:84px; line-height:120px; text-align:center; margin:0 14px; box-shadow: 8px 8px 0 #3A2412; }</style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+
+    <div class="bg paper"></div>
+    <div id="en-cam" style="position:absolute;inset:0">
+      <div class="tag mono" id="en-tag">CASE No.0525BC-LA</div>
+      <div class="head" id="en-head" style="top:360px;font-size:112px"><span class="w" id="en-w0">Case</span> <span class="w" id="en-w1">still</span> <span class="w" id="en-w2" style="color:#D8432C">open</span></div>
+      <div class="stamp" id="en-stamp" style="left:170px;top:720px;font-size:84px;border-width:12px">CASE OPEN</div>
+      <div class="mono" id="en-cta" style="position:absolute;left:120px;width:768px;top:900px;text-align:center;font-size:44px;color:#3A2412">YOUR VERDICT? COMMENT</div>
+      <div id="en-chips" style="position:absolute;left:120px;width:768px;top:975px;text-align:center">
+        <span class="chip" id="en-a" style="background:#D8432C">A</span><span class="chip" id="en-b" style="background:#2F7F9E">B</span><span class="chip" id="en-c" style="background:#E8B04A;color:#3A2412">C</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.204;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#en-tag', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13 }, 0.02);
+    wordsIn('#en-head .w', 0.04, 0.09);
+    slam('#en-stamp', 0.500, -7); shake('#en-cam', 0.500, 18);
+    tl.fromTo('#en-cta', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out' }, 1.240);
+    tl.fromTo('#en-a, #en-b, #en-c', { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.8)', stagger: 0.12 }, 1.590);
+
+    window.__timelines["end"] = tl;
+  </script>
+</template>

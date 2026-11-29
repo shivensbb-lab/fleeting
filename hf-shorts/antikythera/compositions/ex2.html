@@ -1,0 +1,83 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#EFEBDD;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#123238;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#123238; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#123238; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #D9A441;
+  background-image: radial-gradient(#D9A441 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #E0533A; border-radius:14px; color:#E0533A;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex2" data-width="1080" data-height="1920">
+
+    <div class="bg paper" id="e2-bg"></div>
+    <div class="bg" id="e2-flood" style="background:#123238;opacity:0"></div>
+    <div id="e2-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e2-num" style="left:330px;top:120px">02</div>
+      <div class="tag mono" id="e2-tag">EXHIBIT 02</div>
+      <div class="head" id="e2-head" style="top:345px;font-size:78px"><span class="w" id="e2-w0">Sun</span><span class="w" id="e2-d0" style="color:#D9A441">·</span><span class="w" id="e2-w1">moon</span><span class="w" id="e2-d1" style="color:#D9A441">·</span><span class="w" id="e2-w2" style="color:#E0533A">eclipses</span></div>
+      <svg width="1080" height="1920" id="e2-svg">
+        <g id="e2-dial">
+          <circle cx="540" cy="830" r="262" fill="#FBF7EA" stroke="#123238" stroke-width="8"/>
+          <g id="e2-ring"><line x1="754.0" y1="830.0" x2="780.0" y2="830.0" stroke="#123238" stroke-width="5"/><line x1="765.1" y1="849.7" x2="779.1" y2="850.9" stroke="#123238" stroke-width="3"/><line x1="762.6" y1="869.2" x2="776.4" y2="871.7" stroke="#123238" stroke-width="3"/><line x1="758.3" y1="888.5" x2="771.8" y2="892.1" stroke="#123238" stroke-width="3"/><line x1="752.4" y1="907.3" x2="765.5" y2="912.1" stroke="#123238" stroke-width="3"/><line x1="744.8" y1="925.5" x2="757.5" y2="931.4" stroke="#123238" stroke-width="3"/><line x1="725.3" y1="937.0" x2="747.8" y2="950.0" stroke="#123238" stroke-width="5"/><line x1="725.1" y1="959.6" x2="736.6" y2="967.7" stroke="#123238" stroke-width="3"/><line x1="713.1" y1="975.3" x2="723.9" y2="984.3" stroke="#123238" stroke-width="3"/><line x1="699.8" y1="989.8" x2="709.7" y2="999.7" stroke="#123238" stroke-width="3"/><line x1="685.3" y1="1003.1" x2="694.3" y2="1013.9" stroke="#123238" stroke-width="3"/><line x1="669.6" y1="1015.1" x2="677.7" y2="1026.6" stroke="#123238" stroke-width="3"/><line x1="647.0" y1="1015.3" x2="660.0" y2="1037.8" stroke="#123238" stroke-width="5"/><line x1="635.5" y1="1034.8" x2="641.4" y2="1047.5" stroke="#123238" stroke-width="3"/><line x1="617.3" y1="1042.4" x2="622.1" y2="1055.5" stroke="#123238" stroke-width="3"/><line x1="598.5" y1="1048.3" x2="602.1" y2="1061.8" stroke="#123238" stroke-width="3"/><line x1="579.2" y1="1052.6" x2="581.7" y2="1066.4" stroke="#123238" stroke-width="3"/><line x1="559.7" y1="1055.1" x2="560.9" y2="1069.1" stroke="#123238" stroke-width="3"/><line x1="540.0" y1="1044.0" x2="540.0" y2="1070.0" stroke="#123238" stroke-width="5"/><line x1="520.3" y1="1055.1" x2="519.1" y2="1069.1" stroke="#123238" stroke-width="3"/><line x1="500.8" y1="1052.6" x2="498.3" y2="1066.4" stroke="#123238" stroke-width="3"/><line x1="481.5" y1="1048.3" x2="477.9" y2="1061.8" stroke="#123238" stroke-width="3"/><line x1="462.7" y1="1042.4" x2="457.9" y2="1055.5" stroke="#123238" stroke-width="3"/><line x1="444.5" y1="1034.8" x2="438.6" y2="1047.5" stroke="#123238" stroke-width="3"/><line x1="433.0" y1="1015.3" x2="420.0" y2="1037.8" stroke="#123238" stroke-width="5"/><line x1="410.4" y1="1015.1" x2="402.3" y2="1026.6" stroke="#123238" stroke-width="3"/><line x1="394.7" y1="1003.1" x2="385.7" y2="1013.9" stroke="#123238" stroke-width="3"/><line x1="380.2" y1="989.8" x2="370.3" y2="999.7" stroke="#123238" stroke-width="3"/><line x1="366.9" y1="975.3" x2="356.1" y2="984.3" stroke="#123238" stroke-width="3"/><line x1="354.9" y1="959.6" x2="343.4" y2="967.7" stroke="#123238" stroke-width="3"/><line x1="354.7" y1="937.0" x2="332.2" y2="950.0" stroke="#123238" stroke-width="5"/><line x1="335.2" y1="925.5" x2="322.5" y2="931.4" stroke="#123238" stroke-width="3"/><line x1="327.6" y1="907.3" x2="314.5" y2="912.1" stroke="#123238" stroke-width="3"/><line x1="321.7" y1="888.5" x2="308.2" y2="892.1" stroke="#123238" stroke-width="3"/><line x1="317.4" y1="869.2" x2="303.6" y2="871.7" stroke="#123238" stroke-width="3"/><line x1="314.9" y1="849.7" x2="300.9" y2="850.9" stroke="#123238" stroke-width="3"/><line x1="326.0" y1="830.0" x2="300.0" y2="830.0" stroke="#123238" stroke-width="5"/><line x1="314.9" y1="810.3" x2="300.9" y2="809.1" stroke="#123238" stroke-width="3"/><line x1="317.4" y1="790.8" x2="303.6" y2="788.3" stroke="#123238" stroke-width="3"/><line x1="321.7" y1="771.5" x2="308.2" y2="767.9" stroke="#123238" stroke-width="3"/><line x1="327.6" y1="752.7" x2="314.5" y2="747.9" stroke="#123238" stroke-width="3"/><line x1="335.2" y1="734.5" x2="322.5" y2="728.6" stroke="#123238" stroke-width="3"/><line x1="354.7" y1="723.0" x2="332.2" y2="710.0" stroke="#123238" stroke-width="5"/><line x1="354.9" y1="700.4" x2="343.4" y2="692.3" stroke="#123238" stroke-width="3"/><line x1="366.9" y1="684.7" x2="356.1" y2="675.7" stroke="#123238" stroke-width="3"/><line x1="380.2" y1="670.2" x2="370.3" y2="660.3" stroke="#123238" stroke-width="3"/><line x1="394.7" y1="656.9" x2="385.7" y2="646.1" stroke="#123238" stroke-width="3"/><line x1="410.4" y1="644.9" x2="402.3" y2="633.4" stroke="#123238" stroke-width="3"/><line x1="433.0" y1="644.7" x2="420.0" y2="622.2" stroke="#123238" stroke-width="5"/><line x1="444.5" y1="625.2" x2="438.6" y2="612.5" stroke="#123238" stroke-width="3"/><line x1="462.7" y1="617.6" x2="457.9" y2="604.5" stroke="#123238" stroke-width="3"/><line x1="481.5" y1="611.7" x2="477.9" y2="598.2" stroke="#123238" stroke-width="3"/><line x1="500.8" y1="607.4" x2="498.3" y2="593.6" stroke="#123238" stroke-width="3"/><line x1="520.3" y1="604.9" x2="519.1" y2="590.9" stroke="#123238" stroke-width="3"/><line x1="540.0" y1="616.0" x2="540.0" y2="590.0" stroke="#123238" stroke-width="5"/><line x1="559.7" y1="604.9" x2="560.9" y2="590.9" stroke="#123238" stroke-width="3"/><line x1="579.2" y1="607.4" x2="581.7" y2="593.6" stroke="#123238" stroke-width="3"/><line x1="598.5" y1="611.7" x2="602.1" y2="598.2" stroke="#123238" stroke-width="3"/><line x1="617.3" y1="617.6" x2="622.1" y2="604.5" stroke="#123238" stroke-width="3"/><line x1="635.5" y1="625.2" x2="641.4" y2="612.5" stroke="#123238" stroke-width="3"/><line x1="647.0" y1="644.7" x2="660.0" y2="622.2" stroke="#123238" stroke-width="5"/><line x1="669.6" y1="644.9" x2="677.7" y2="633.4" stroke="#123238" stroke-width="3"/><line x1="685.3" y1="656.9" x2="694.3" y2="646.1" stroke="#123238" stroke-width="3"/><line x1="699.8" y1="670.2" x2="709.7" y2="660.3" stroke="#123238" stroke-width="3"/><line x1="713.1" y1="684.7" x2="723.9" y2="675.7" stroke="#123238" stroke-width="3"/><line x1="725.1" y1="700.4" x2="736.6" y2="692.3" stroke="#123238" stroke-width="3"/><line x1="725.3" y1="723.0" x2="747.8" y2="710.0" stroke="#123238" stroke-width="5"/><line x1="744.8" y1="734.5" x2="757.5" y2="728.6" stroke="#123238" stroke-width="3"/><line x1="752.4" y1="752.7" x2="765.5" y2="747.9" stroke="#123238" stroke-width="3"/><line x1="758.3" y1="771.5" x2="771.8" y2="767.9" stroke="#123238" stroke-width="3"/><line x1="762.6" y1="790.8" x2="776.4" y2="788.3" stroke="#123238" stroke-width="3"/><line x1="765.1" y1="810.3" x2="779.1" y2="809.1" stroke="#123238" stroke-width="3"/></g>
+          <circle cx="540" cy="830" r="170" fill="none" stroke="#123238" stroke-width="3" stroke-dasharray="6 10"/>
+          <g id="e2-sunp"><line x1="540" y1="830" x2="540" y2="640" stroke="#123238" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="540" cy="640" r="34" fill="#D9A441" stroke="#123238" stroke-width="5"/></g>
+          <g id="e2-moonp"><line x1="540" y1="830" x2="540" y2="710" stroke="#123238" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="540" cy="710" r="24" fill="#1E4C54" stroke="#FBF7EA" stroke-width="4"/></g>
+          <circle cx="540" cy="830" r="20" fill="#123238"/>
+        </g>
+        <g id="e2-ecl" opacity="0">
+          <circle id="e2-corona" cx="540" cy="830" r="150" fill="none" stroke="#D9A441" stroke-width="16"/>
+          <circle cx="540" cy="830" r="128" fill="#D9A441"/>
+          <circle id="e2-moon" cx="540" cy="830" r="130" fill="#123238"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 3.703;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    // the whip lands from the right, blurred by the render-time motion blur
+    tl.fromTo('#e2-cam', { x: 1250 }, { x: 0, duration: 0.42, ease: 'expo.out' }, 0);
+    tl.fromTo('#e2-tag', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.15);
+    wordsIn('#e2-w0', 1.450); wordsIn('#e2-d0, #e2-w1', 1.840, .05); wordsIn('#e2-d1, #e2-w2', 2.640, .05);
+    spin('#e2-ring', 0, -14, '540 830');
+    spin('#e2-sunp', -24.48, 8.85, '540 830');
+    spin('#e2-moonp', -327.30, 118.28, '540 830');
+    // at alignment the dial gives way to the eclipse itself
+    tl.to('#e2-dial', { opacity: 0, scale: 0.8, svgOrigin: '540 830', filter: 'blur(6px)', duration: 0.25, ease: 'power3.in' }, 2.870);
+    tl.fromTo('#e2-ecl', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 2.970);
+    tl.fromTo('#e2-moon', { attr: { cx: 210 } }, { attr: { cx: 540 }, duration: 0.75, ease: 'power2.inOut' }, 2.970);
+    tl.fromTo('#e2-corona', { attr: { r: 128 }, opacity: 0 }, { attr: { r: 158 }, opacity: 1, duration: 0.35, ease: 'expo.out' }, 3.670);
+    // colour flood: the ground turns to ink while the eclipse holds; exhibit 3 opens on ink
+    tl.to('#e2-flood', { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 3.283);
+    tl.to('#e2-head .w, #e2-tag, #e2-num', { opacity: 0, duration: 0.25, ease: 'power3.in' }, 3.283);
+    tl.to('#e2-ecl', { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power3.in' }, 3.533);
+
+    window.__timelines["ex2"] = tl;
+  </script>
+</template>

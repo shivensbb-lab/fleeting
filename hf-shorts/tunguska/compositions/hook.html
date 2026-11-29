@@ -1,0 +1,112 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F0EDDF;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#1B2A1F;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#1B2A1F; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#1B2A1F; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #F0A32F;
+  background-image: radial-gradient(#F0A32F 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #E1442F; border-radius:14px; color:#E1442F;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+    <div class="bg paper"></div>
+    <div class="bg" id="hk-flash" style="background:#FBF8EC;opacity:0"></div>
+    <div id="hk-cam" style="position:absolute;inset:0">
+      <svg width="1080" height="1920" id="hk-svg">
+        <circle id="hk-blast" cx="540" cy="700" r="60" fill="#F0A32F" opacity="0"/>
+        <rect x="100" y="1008" width="880" height="10" rx="5" fill="#1B2A1F"/>
+        <g id="hk-t0"><rect x="143.6" y="874.1" width="8" height="25.9" fill="#1B2A1F"/><polygon points="147.6,800.5 117.7,880.1 177.5,880.1" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t1"><rect x="209.6" y="869.3" width="8" height="30.7" fill="#1B2A1F"/><polygon points="213.6,782.1 178.2,876.4 249.0,876.4" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t2"><rect x="247.0" y="870.8" width="8" height="29.2" fill="#1B2A1F"/><polygon points="251.0,787.9 217.4,877.6 284.6,877.6" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t3"><rect x="306.3" y="871.8" width="8" height="28.2" fill="#1B2A1F"/><polygon points="310.3,791.5 277.7,878.3 342.9,878.3" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t4"><rect x="354.6" y="873.4" width="8" height="26.6" fill="#1B2A1F"/><polygon points="358.6,797.5 327.9,879.5 389.3,879.5" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t5"><rect x="407.1" y="868.6" width="8" height="31.4" fill="#1B2A1F"/><polygon points="411.1,779.3 374.9,875.9 447.3,875.9" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t6"><rect x="461.1" y="869.2" width="8" height="30.8" fill="#1B2A1F"/><polygon points="465.1,781.7 429.6,876.3 500.6,876.3" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t7"><rect x="505.0" y="871.4" width="8" height="28.6" fill="#1B2A1F"/><polygon points="509.0,789.9 476.0,878.0 542.0,878.0" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t8"><rect x="558.9" y="871.2" width="8" height="28.8" fill="#1B2A1F"/><polygon points="562.9,789.2 529.7,877.8 596.1,877.8" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t9"><rect x="613.5" y="871.2" width="8" height="28.8" fill="#1B2A1F"/><polygon points="617.5,789.3 584.3,877.9 650.7,877.9" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t10"><rect x="671.7" y="875.5" width="8" height="24.5" fill="#1B2A1F"/><polygon points="675.7,805.8 647.5,881.2 703.9,881.2" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t11"><rect x="720.5" y="870.6" width="8" height="29.4" fill="#1B2A1F"/><polygon points="724.5,787.0 690.6,877.4 758.4,877.4" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t12"><rect x="761.5" y="870.4" width="8" height="29.6" fill="#1B2A1F"/><polygon points="765.5,786.3 731.4,877.3 799.6,877.3" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t13"><rect x="825.8" y="872.2" width="8" height="27.8" fill="#1B2A1F"/><polygon points="829.8,793.3 797.8,878.7 861.8,878.7" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t14"><rect x="874.2" y="868.4" width="8" height="31.6" fill="#1B2A1F"/><polygon points="878.2,778.5 841.7,875.7 914.7,875.7" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t15"><rect x="919.4" y="872.8" width="8" height="27.2" fill="#1B2A1F"/><polygon points="923.4,795.3 892.0,879.1 954.8,879.1" fill="#6E8C70" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t16"><rect x="162.1" y="915.7" width="8" height="34.3" fill="#1B2A1F"/><polygon points="166.1,818.1 126.5,923.6 205.7,923.6" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t17"><rect x="212.8" y="917.7" width="8" height="32.3" fill="#1B2A1F"/><polygon points="216.8,825.6 179.5,925.1 254.1,925.1" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t18"><rect x="274.7" y="909.8" width="8" height="40.2" fill="#1B2A1F"/><polygon points="278.7,795.3 232.3,919.1 325.1,919.1" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t19"><rect x="328.2" y="912.7" width="8" height="37.3" fill="#1B2A1F"/><polygon points="332.2,806.5 289.1,921.3 375.3,921.3" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t20"><rect x="393.7" y="911.1" width="8" height="38.9" fill="#1B2A1F"/><polygon points="397.7,800.2 352.8,920.0 442.6,920.0" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t21"><rect x="449.0" y="911.2" width="8" height="38.8" fill="#1B2A1F"/><polygon points="453.0,800.7 408.2,920.1 497.8,920.1" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t22"><rect x="509.3" y="919.7" width="8" height="30.3" fill="#1B2A1F"/><polygon points="513.3,833.5 478.3,926.7 548.3,926.7" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t23"><rect x="564.0" y="913.6" width="8" height="36.4" fill="#1B2A1F"/><polygon points="568.0,809.8 525.9,922.0 610.1,922.0" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t24"><rect x="618.0" y="910.3" width="8" height="39.7" fill="#1B2A1F"/><polygon points="622.0,797.4 576.2,919.5 667.8,919.5" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t25"><rect x="679.7" y="917.8" width="8" height="32.2" fill="#1B2A1F"/><polygon points="683.7,826.0 646.5,925.2 720.9,925.2" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t26"><rect x="740.9" y="912.1" width="8" height="37.9" fill="#1B2A1F"/><polygon points="744.9,804.2 701.2,920.8 788.6,920.8" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t27"><rect x="791.6" y="918.5" width="8" height="31.5" fill="#1B2A1F"/><polygon points="795.6,829.0 759.3,925.8 831.9,925.8" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t28"><rect x="852.7" y="910.6" width="8" height="39.4" fill="#1B2A1F"/><polygon points="856.7,798.3 811.2,919.7 902.2,919.7" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t29"><rect x="915.4" y="918.3" width="8" height="31.7" fill="#1B2A1F"/><polygon points="919.4,828.0 882.8,925.6 956.0,925.6" fill="#4A6B4F" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t30"><rect x="167.9" y="969.1" width="8" height="40.9" fill="#1B2A1F"/><polygon points="171.9,852.7 124.7,978.5 219.1,978.5" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t31"><rect x="232.1" y="966.3" width="8" height="43.7" fill="#1B2A1F"/><polygon points="236.1,841.8 185.7,976.4 286.5,976.4" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t32"><rect x="293.4" y="968.8" width="8" height="41.2" fill="#1B2A1F"/><polygon points="297.4,851.5 249.9,978.3 344.9,978.3" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t33"><rect x="363.9" y="968.3" width="8" height="41.7" fill="#1B2A1F"/><polygon points="367.9,849.7 319.8,977.9 416.0,977.9" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t34"><rect x="428.7" y="966.2" width="8" height="43.8" fill="#1B2A1F"/><polygon points="432.7,841.5 382.2,976.3 483.2,976.3" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t35"><rect x="503.0" y="972.1" width="8" height="37.9" fill="#1B2A1F"/><polygon points="507.0,864.1 463.2,980.8 550.8,980.8" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t36"><rect x="577.9" y="965.3" width="8" height="44.7" fill="#1B2A1F"/><polygon points="581.9,838.1 530.3,975.6 633.5,975.6" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t37"><rect x="645.2" y="961.2" width="8" height="48.8" fill="#1B2A1F"/><polygon points="649.2,822.2 592.9,972.4 705.5,972.4" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t38"><rect x="706.4" y="970.3" width="8" height="39.7" fill="#1B2A1F"/><polygon points="710.4,857.4 664.6,979.5 756.2,979.5" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t39"><rect x="779.5" y="970.2" width="8" height="39.8" fill="#1B2A1F"/><polygon points="783.5,856.8 737.5,979.4 829.5,979.4" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t40"><rect x="845.0" y="963.5" width="8" height="46.5" fill="#1B2A1F"/><polygon points="849.0,831.0 795.3,974.2 902.7,974.2" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g><g id="hk-t41"><rect x="918.8" y="962.5" width="8" height="47.5" fill="#1B2A1F"/><polygon points="922.8,827.5 868.0,973.5 977.6,973.5" fill="#2E4734" stroke="#1B2A1F" stroke-width="3" stroke-linejoin="round"/></g>
+        <circle id="hk-door" cx="540" cy="700" r="0" fill="#FBF8EC"/>
+      </svg>
+      <div class="tag mono" id="hk-tag">CASE No.1908-TG · <span style="color:#E1442F">UNSOLVED</span></div>
+      <div class="head" id="hk-title" style="top:340px;font-size:92px"><span class="w" id="hk-w0">Something</span> <span class="w" id="hk-w1" style="color:#E1442F">flattened</span> <span class="w" id="hk-w2">Siberia</span></div>
+      <div class="head" id="hk-big" style="top:330px;text-align:center">
+        <div id="hk-80" style="font-size:250px;line-height:.9;color:#E1442F">80</div>
+        <div id="hk-mt" class="mono" style="font-size:58px;margin-top:6px">MILLION TREES</div></div>
+      <div class="stamp" id="hk-stamp" style="left:600px;top:680px;font-size:54px">1908</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.151;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    slam('#hk-stamp', 0.9, -8); shake('#hk-cam', 0.9, 12);
+    // the blast: a flash, the fireball, then every tree goes down away from it
+    tl.fromTo('#hk-flash', { opacity: 0 }, { immediateRender: false, keyframes: [{ opacity: .9, duration: .06 }, { opacity: 0, duration: .5, ease: 'power2.out' }] }, 1.220);
+    tl.fromTo('#hk-blast', { attr: { r: 20 }, opacity: 1 }, { immediateRender: false, attr: { r: 240 }, opacity: 0, duration: 0.9, ease: 'expo.out' }, 1.220);
+    tl.fromTo('#hk-t0', { rotation: 0, svgOrigin: '147.6 900' }, { rotation: -78.3, svgOrigin: '147.6 900', duration: 0.34, ease: 'power3.in' }, 1.762);
+    tl.fromTo('#hk-t1', { rotation: 0, svgOrigin: '213.6 900' }, { rotation: -78.7, svgOrigin: '213.6 900', duration: 0.34, ease: 'power3.in' }, 1.734);
+    tl.fromTo('#hk-t2', { rotation: 0, svgOrigin: '251.0 900' }, { rotation: -81.6, svgOrigin: '251.0 900', duration: 0.34, ease: 'power3.in' }, 1.718);
+    tl.fromTo('#hk-t3', { rotation: 0, svgOrigin: '310.3 900' }, { rotation: -81.4, svgOrigin: '310.3 900', duration: 0.34, ease: 'power3.in' }, 1.693);
+    tl.fromTo('#hk-t4', { rotation: 0, svgOrigin: '358.6 900' }, { rotation: -87.4, svgOrigin: '358.6 900', duration: 0.34, ease: 'power3.in' }, 1.672);
+    tl.fromTo('#hk-t5', { rotation: 0, svgOrigin: '411.1 900' }, { rotation: -83.4, svgOrigin: '411.1 900', duration: 0.34, ease: 'power3.in' }, 1.650);
+    tl.fromTo('#hk-t6', { rotation: 0, svgOrigin: '465.1 900' }, { rotation: -83.7, svgOrigin: '465.1 900', duration: 0.34, ease: 'power3.in' }, 1.627);
+    tl.fromTo('#hk-t7', { rotation: 0, svgOrigin: '509.0 900' }, { rotation: -83.7, svgOrigin: '509.0 900', duration: 0.34, ease: 'power3.in' }, 1.608);
+    tl.fromTo('#hk-t8', { rotation: 0, svgOrigin: '562.9 900' }, { rotation: 83.7, svgOrigin: '562.9 900', duration: 0.34, ease: 'power3.in' }, 1.605);
+    tl.fromTo('#hk-t9', { rotation: 0, svgOrigin: '617.5 900' }, { rotation: 83.7, svgOrigin: '617.5 900', duration: 0.34, ease: 'power3.in' }, 1.628);
+    tl.fromTo('#hk-t10', { rotation: 0, svgOrigin: '675.7 900' }, { rotation: 81.8, svgOrigin: '675.7 900', duration: 0.34, ease: 'power3.in' }, 1.653);
+    tl.fromTo('#hk-t11', { rotation: 0, svgOrigin: '724.5 900' }, { rotation: 87.2, svgOrigin: '724.5 900', duration: 0.34, ease: 'power3.in' }, 1.674);
+    tl.fromTo('#hk-t12', { rotation: 0, svgOrigin: '765.5 900' }, { rotation: 86.1, svgOrigin: '765.5 900', duration: 0.34, ease: 'power3.in' }, 1.691);
+    tl.fromTo('#hk-t13', { rotation: 0, svgOrigin: '829.8 900' }, { rotation: 80.0, svgOrigin: '829.8 900', duration: 0.34, ease: 'power3.in' }, 1.719);
+    tl.fromTo('#hk-t14', { rotation: 0, svgOrigin: '878.2 900' }, { rotation: 85.5, svgOrigin: '878.2 900', duration: 0.34, ease: 'power3.in' }, 1.739);
+    tl.fromTo('#hk-t15', { rotation: 0, svgOrigin: '923.4 900' }, { rotation: 84.7, svgOrigin: '923.4 900', duration: 0.34, ease: 'power3.in' }, 1.759);
+    tl.fromTo('#hk-t16', { rotation: 0, svgOrigin: '166.1 950' }, { rotation: -87.6, svgOrigin: '166.1 950', duration: 0.34, ease: 'power3.in' }, 1.630);
+    tl.fromTo('#hk-t17', { rotation: 0, svgOrigin: '216.8 950' }, { rotation: -82.6, svgOrigin: '216.8 950', duration: 0.34, ease: 'power3.in' }, 1.608);
+    tl.fromTo('#hk-t18', { rotation: 0, svgOrigin: '278.7 950' }, { rotation: -87.3, svgOrigin: '278.7 950', duration: 0.34, ease: 'power3.in' }, 1.582);
+    tl.fromTo('#hk-t19', { rotation: 0, svgOrigin: '332.2 950' }, { rotation: -83.0, svgOrigin: '332.2 950', duration: 0.34, ease: 'power3.in' }, 1.559);
+    tl.fromTo('#hk-t20', { rotation: 0, svgOrigin: '397.7 950' }, { rotation: -83.2, svgOrigin: '397.7 950', duration: 0.34, ease: 'power3.in' }, 1.531);
+    tl.fromTo('#hk-t21', { rotation: 0, svgOrigin: '453.0 950' }, { rotation: -83.0, svgOrigin: '453.0 950', duration: 0.34, ease: 'power3.in' }, 1.507);
+    tl.fromTo('#hk-t22', { rotation: 0, svgOrigin: '513.3 950' }, { rotation: -79.0, svgOrigin: '513.3 950', duration: 0.34, ease: 'power3.in' }, 1.481);
+    tl.fromTo('#hk-t23', { rotation: 0, svgOrigin: '568.0 950' }, { rotation: 78.8, svgOrigin: '568.0 950', duration: 0.34, ease: 'power3.in' }, 1.482);
+    tl.fromTo('#hk-t24', { rotation: 0, svgOrigin: '622.0 950' }, { rotation: 82.1, svgOrigin: '622.0 950', duration: 0.34, ease: 'power3.in' }, 1.505);
+    tl.fromTo('#hk-t25', { rotation: 0, svgOrigin: '683.7 950' }, { rotation: 86.8, svgOrigin: '683.7 950', duration: 0.34, ease: 'power3.in' }, 1.531);
+    tl.fromTo('#hk-t26', { rotation: 0, svgOrigin: '744.9 950' }, { rotation: 83.8, svgOrigin: '744.9 950', duration: 0.34, ease: 'power3.in' }, 1.557);
+    tl.fromTo('#hk-t27', { rotation: 0, svgOrigin: '795.6 950' }, { rotation: 79.5, svgOrigin: '795.6 950', duration: 0.34, ease: 'power3.in' }, 1.579);
+    tl.fromTo('#hk-t28', { rotation: 0, svgOrigin: '856.7 950' }, { rotation: 83.4, svgOrigin: '856.7 950', duration: 0.34, ease: 'power3.in' }, 1.605);
+    tl.fromTo('#hk-t29', { rotation: 0, svgOrigin: '919.4 950' }, { rotation: 85.7, svgOrigin: '919.4 950', duration: 0.34, ease: 'power3.in' }, 1.632);
+    tl.fromTo('#hk-t30', { rotation: 0, svgOrigin: '171.9 1010' }, { rotation: -78.1, svgOrigin: '171.9 1010', duration: 0.34, ease: 'power3.in' }, 1.477);
+    tl.fromTo('#hk-t31', { rotation: 0, svgOrigin: '236.1 1010' }, { rotation: -84.3, svgOrigin: '236.1 1010', duration: 0.34, ease: 'power3.in' }, 1.450);
+    tl.fromTo('#hk-t32', { rotation: 0, svgOrigin: '297.4 1010' }, { rotation: -78.4, svgOrigin: '297.4 1010', duration: 0.34, ease: 'power3.in' }, 1.424);
+    tl.fromTo('#hk-t33', { rotation: 0, svgOrigin: '367.9 1010' }, { rotation: -81.9, svgOrigin: '367.9 1010', duration: 0.34, ease: 'power3.in' }, 1.393);
+    tl.fromTo('#hk-t34', { rotation: 0, svgOrigin: '432.7 1010' }, { rotation: -79.9, svgOrigin: '432.7 1010', duration: 0.34, ease: 'power3.in' }, 1.366);
+    tl.fromTo('#hk-t35', { rotation: 0, svgOrigin: '507.0 1010' }, { rotation: -85.3, svgOrigin: '507.0 1010', duration: 0.34, ease: 'power3.in' }, 1.334);
+    tl.fromTo('#hk-t36', { rotation: 0, svgOrigin: '581.9 1010' }, { rotation: 85.2, svgOrigin: '581.9 1010', duration: 0.34, ease: 'power3.in' }, 1.338);
+    tl.fromTo('#hk-t37', { rotation: 0, svgOrigin: '649.2 1010' }, { rotation: 86.1, svgOrigin: '649.2 1010', duration: 0.34, ease: 'power3.in' }, 1.367);
+    tl.fromTo('#hk-t38', { rotation: 0, svgOrigin: '710.4 1010' }, { rotation: 82.6, svgOrigin: '710.4 1010', duration: 0.34, ease: 'power3.in' }, 1.393);
+    tl.fromTo('#hk-t39', { rotation: 0, svgOrigin: '783.5 1010' }, { rotation: 82.4, svgOrigin: '783.5 1010', duration: 0.34, ease: 'power3.in' }, 1.424);
+    tl.fromTo('#hk-t40', { rotation: 0, svgOrigin: '849.0 1010' }, { rotation: 82.3, svgOrigin: '849.0 1010', duration: 0.34, ease: 'power3.in' }, 1.452);
+    tl.fromTo('#hk-t41', { rotation: 0, svgOrigin: '922.8 1010' }, { rotation: 82.2, svgOrigin: '922.8 1010', duration: 0.34, ease: 'power3.in' }, 1.483);
+    shake('#hk-cam', 1.340, 16);
+    wordsOut('#hk-title .w', 1.420);
+    tl.fromTo('#hk-80', { opacity: 0, scale: 0.86, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 1.720);
+    tl.fromTo('#hk-mt', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power4.out' }, 2.040);
+    // zoom through the blast point: its cream core becomes exhibit 1's ground
+    tl.to('#hk-tag, #hk-big, #hk-stamp', { opacity: 0, filter: 'blur(10px)', duration: 0.18, ease: 'power3.in' }, 3.801);
+    tl.to('#hk-door', { attr: { r: 1500 }, duration: 0.3, ease: 'power3.in' }, 3.851);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
