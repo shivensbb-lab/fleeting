@@ -1,0 +1,55 @@
+[
+ {
+  "id": "v1",
+  "text": "This clay disc is over three thousand five hundred years old. Nobody can read it.",
+  "sub": "*3,500 years old.* Unreadable.",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "This clay disk is over 3,500 years old. Nobody can read it."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. It was dug up in nineteen oh eight, in a palace on Crete.",
+  "sub": "Found in *1908*, in a palace on Crete",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. It was dug up in 1908 in a palace on Crete."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. Two hundred and forty one signs, pressed in with stamps, like early printing.",
+  "sub": "*241 signs*, stamped like printing",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit two. 241 signs, pressed in with stamps, like early printing."
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. Forty five different symbols, and no other text like it has ever been found.",
+  "sub": "45 symbols. *No other text like it.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. 45 different symbols, and no other text like it has ever been found."
+ },
+ {
+  "id": "v5",
+  "text": "A prayer? A calendar? Or a clever fake?",
+  "sub": "A prayer, a calendar, or *a fake?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

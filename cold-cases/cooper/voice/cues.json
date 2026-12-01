@@ -1,0 +1,47 @@
+{
+ "dur": 26.64,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 4.274,
+   "text": "Jumped with *$200,000*. Never found.",
+   "t1": 4.874
+  },
+  {
+   "id": "v2",
+   "t0": 4.524,
+   "vo_end": 8.626,
+   "text": "1971: *four parachutes* and the money",
+   "t1": 9.226
+  },
+  {
+   "id": "v3",
+   "t0": 8.876,
+   "vo_end": 13.043,
+   "text": "Out the back stairs, *into the night*",
+   "t1": 13.643
+  },
+  {
+   "id": "v4",
+   "t0": 13.293,
+   "vo_end": 18.25,
+   "text": "1980: *$5,800* of it found by a river",
+   "t1": 18.85
+  },
+  {
+   "id": "v5",
+   "t0": 18.65,
+   "vo_end": 22.041,
+   "text": "Died, escaped, or *hiding in plain sight?*",
+   "t1": 22.641
+  },
+  {
+   "id": "v6",
+   "t0": 22.441,
+   "vo_end": 24.445,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 26.045
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+[
+ {
+  "id": "v1",
+  "text": "In nineteen hundred, three lighthouse keepers vanished from a tiny island.",
+  "sub": "1900: three keepers *vanished*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "In 1900, three lighthouse keepers vanished from a tiny island."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. The last entry on their slate was written on the fifteenth of December.",
+  "sub": "Last entry: *15 December*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. The last entry on their slate was written on the 15th of December."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. Two sets of oilskins were gone. The third man's were still hanging.",
+  "sub": "Two oilskins gone. *One left behind.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit two. Two sets of oil skins were gone. The third man's were still hanging."
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. A storm had smashed things over a hundred feet above the sea.",
+  "sub": "Storm damage *100+ feet up*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. A storm had smashed things over a hundred feet above the sea."
+ },
+ {
+  "id": "v5",
+  "text": "Swept away by a wave? Did one fall in? Or something else?",
+  "sub": "A wave, a fall, or *something else?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

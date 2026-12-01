@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:'Archivo Black', sans-serif; }
+    .cap { position:absolute; left:120px; width:768px; top:1110px; text-align:center; }
+    .pill { display:inline-block; background:rgba(18,50,56,.94); color:#FFF6E6; font-size:42px; line-height:1.18; padding:14px 26px 16px; border-radius:18px; text-transform:uppercase; }
+    .cw { display:inline-block; }</style>
+  <div id="root" data-composition-id="caps" data-width="1080" data-height="1920">
+        <div class="cap clip" id="cap0" data-start="0.080" data-duration="3.598" data-track-index="0"><div class="pill" id="cap0-p"><span class="cw" style="">A</span> <span class="cw" style="">room</span> <span class="cw" style="">made</span> <span class="cw" style="">of</span> <span class="cw" style="">amber.</span> <span class="cw" style="color:#E89B2C">Vanished.</span></div></div>
+    <div class="cap clip" id="cap1" data-start="3.678" data-duration="4.757" data-track-index="0"><div class="pill" id="cap1-p"><span class="cw" style="color:#E89B2C">6</span> <span class="cw" style="color:#E89B2C">tonnes</span> <span class="cw" style="">of</span> <span class="cw" style="">amber,</span> <span class="cw" style="">a</span> <span class="cw" style="">royal</span> <span class="cw" style="">gift</span></div></div>
+    <div class="cap clip" id="cap2" data-start="8.435" data-duration="5.302" data-track-index="0"><div class="pill" id="cap2-p"><span class="cw" style="">1941:</span> <span class="cw" style="">taken</span> <span class="cw" style="">apart</span> <span class="cw" style="">in</span> <span class="cw" style="color:#E89B2C">36</span> <span class="cw" style="color:#E89B2C">hours</span></div></div>
+    <div class="cap clip" id="cap3" data-start="13.737" data-duration="5.231" data-track-index="0"><div class="pill" id="cap3-p"><span class="cw" style="">Last</span> <span class="cw" style="">seen:</span> <span class="cw" style="color:#E89B2C">Königsberg,</span> <span class="cw" style="color:#E89B2C">1945</span></div></div>
+    <div class="cap clip" id="cap4" data-start="18.968" data-duration="3.268" data-track-index="0"><div class="pill" id="cap4-p"><span class="cw" style="">Burned,</span> <span class="cw" style="">hidden,</span> <span class="cw" style="">or</span> <span class="cw" style="color:#E89B2C">sunk?</span></div></div>
+    <div class="cap clip" id="cap5" data-start="22.236" data-duration="4.204" data-track-index="0"><div class="pill" id="cap5-p"><span class="cw" style="">Case</span> <span class="cw" style="">still</span> <span class="cw" style="">open.</span> <span class="cw" style="color:#E89B2C">Your</span> <span class="cw" style="color:#E89B2C">verdict?</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#cap0 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 0.100);
+    tl.to('#cap0-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 3.528);
+    tl.fromTo('#cap1 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 3.698);
+    tl.to('#cap1-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 8.285);
+    tl.fromTo('#cap2 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 8.455);
+    tl.to('#cap2-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 13.587);
+    tl.fromTo('#cap3 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 13.757);
+    tl.to('#cap3-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 18.818);
+    tl.fromTo('#cap4 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 18.988);
+    tl.to('#cap4-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 22.086);
+    tl.fromTo('#cap5 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 22.256);
+    tl.to('#cap5-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 26.290);
+    window.__timelines["caps"] = tl;
+  </script>
+</template>

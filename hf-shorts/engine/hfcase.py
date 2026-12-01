@@ -195,7 +195,10 @@ def build_caps():
         for p in parts:
             hi = p.startswith('*')
             for w in p.strip('*').split():
-                words.append((w, hi))
+                if words and not any(ch.isalnum() for ch in w):   # a lone '.' after a *highlight* sticks to the word before it
+                    words[-1] = (words[-1][0] + w, words[-1][1])
+                else:
+                    words.append((w, hi))
         spans = ' '.join(f'<span class="cw" style="{"color:" + C["brass"] if h else ""}">{w}</span>' for w, h in words)
         groups.append(f'<div class="cap clip" id="cap{i}" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" data-track-index="0"><div class="pill" id="cap{i}-p">{spans}</div></div>')
         script.append(f"    tl.fromTo('#cap{i} .cw', {{ opacity: 0, filter: 'blur(6px)' }}, {{ opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }}, {t0 + 0.02:.3f});")

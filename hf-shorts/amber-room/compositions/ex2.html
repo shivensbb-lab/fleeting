@@ -1,0 +1,66 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F3E6CF;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#2B1A10;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#2B1A10; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#2B1A10; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E89B2C;
+  background-image: radial-gradient(#E89B2C 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #C8402E; border-radius:14px; color:#C8402E;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex2" data-width="1080" data-height="1920">
+
+    <div class="bg paper"></div>
+    <div class="bg" id="e2-flood" style="background:#2B1A10;opacity:0"></div>
+    <div id="e2-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e2-num" style="left:330px;top:120px">02</div>
+      <div class="tag mono" id="e2-tag">EXHIBIT 02 · CATHERINE PALACE</div>
+      <div class="head" id="e2-head" style="top:345px;font-size:84px"><span class="w" id="e2-w0" style="color:#C8402E">1941:</span> <span class="w" id="e2-w1">taken apart</span><br><span class="w" id="e2-w2">in</span> <span class="w" id="e2-w3" style="color:#C8402E">36 hours</span></div>
+      <svg width="1080" height="1920">
+        <rect x="230" y="620" width="620" height="345" fill="#3A2416"/>
+        <g class="e2-pn" id="e2-p0"><polygon points="250,640 430,640 430,732 250,732" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="270,650 410,650 410,722 270,722" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="340" cy="686" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p1"><polygon points="450,640 630,640 630,732 450,732" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="470,650 610,650 610,722 470,722" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="540" cy="686" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p2"><polygon points="650,640 830,640 830,732 650,732" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="670,650 810,650 810,722 670,722" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="740" cy="686" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p3"><polygon points="250,745 430,745 430,837 250,837" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="270,755 410,755 410,827 270,827" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="340" cy="791" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p4"><polygon points="450,745 630,745 630,837 450,837" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="470,755 610,755 610,827 470,827" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="540" cy="791" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p5"><polygon points="650,745 830,745 830,837 650,837" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="670,755 810,755 810,827 670,827" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="740" cy="791" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p6"><polygon points="250,850 430,850 430,942 250,942" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="270,860 410,860 410,932 270,932" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="340" cy="896" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p7"><polygon points="450,850 630,850 630,942 450,942" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="470,860 610,860 610,932 470,932" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="540" cy="896" r="10" fill="#F6C46A"/></g><g class="e2-pn" id="e2-p8"><polygon points="650,850 830,850 830,942 650,942" fill="#C9731C" stroke="#2B1A10" stroke-width="4"/><polygon points="670,860 810,860 810,932 670,932" fill="#E89B2C" stroke="#F6C46A" stroke-width="5"/><circle cx="740" cy="896" r="10" fill="#F6C46A"/></g>
+        <g id="e2-crates"><rect x="250" y="985" width="180" height="90" rx="6" fill="#8A6A48" stroke="#2B1A10" stroke-width="5"/><line x1="250" y1="1030" x2="430" y2="1030" stroke="#2B1A10" stroke-width="4"/><rect x="450" y="985" width="180" height="90" rx="6" fill="#8A6A48" stroke="#2B1A10" stroke-width="5"/><line x1="450" y1="1030" x2="630" y2="1030" stroke="#2B1A10" stroke-width="4"/><rect x="650" y="985" width="180" height="90" rx="6" fill="#8A6A48" stroke="#2B1A10" stroke-width="5"/><line x1="650" y1="1030" x2="830" y2="1030" stroke="#2B1A10" stroke-width="4"/></g>
+      </svg>
+      <div class="stamp light" id="e2-stamp" style="left:380px;top:740px;font-size:60px;background:#F3E6CF">LOOTED</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.302;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e2-cam', { x: 1250 }, { x: 0, duration: 0.42, ease: 'expo.out' }, 0);
+    tl.fromTo('#e2-tag', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.15);
+    wordsIn('#e2-w0', 0.930); wordsIn('#e2-w1', 2.920); wordsIn('#e2-w2, #e2-w3', 3.760);
+    tl.fromTo('#e2-crates', { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, 1.580);
+    // panel by panel the wall is stripped and packed into the crates below
+    tl.to('.e2-pn', { y: (i) => 360 - Math.floor(i / 3) * 105, x: (i) => 0, scale: 0.45, transformOrigin: '50% 100%', opacity: 0, duration: 0.42, ease: 'power3.in', stagger: 0.17 }, 2.180);
+    slam('#e2-stamp', 2.400, 6); shake('#e2-cam', 2.400, 10);
+    tl.to('#e2-flood', { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 4.882);
+    tl.to('#e2-head .w, #e2-tag, #e2-num, #e2-stamp', { opacity: 0, duration: 0.25, ease: 'power3.in' }, 4.882);
+    tl.to('#e2-cam svg', { opacity: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power3.in' }, 5.132);
+
+    window.__timelines["ex2"] = tl;
+  </script>
+</template>

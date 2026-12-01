@@ -1,0 +1,47 @@
+{
+ "dur": 25.32,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 3.92,
+   "text": "1900: three keepers *vanished*",
+   "t1": 4.52
+  },
+  {
+   "id": "v2",
+   "t0": 4.17,
+   "vo_end": 8.323,
+   "text": "Last entry: *15 December*",
+   "t1": 8.923
+  },
+  {
+   "id": "v3",
+   "t0": 8.573,
+   "vo_end": 12.711,
+   "text": "Two oilskins gone. *One left behind.*",
+   "t1": 13.311
+  },
+  {
+   "id": "v4",
+   "t0": 12.961,
+   "vo_end": 17.089,
+   "text": "Storm damage *100+ feet up*",
+   "t1": 17.689
+  },
+  {
+   "id": "v5",
+   "t0": 17.489,
+   "vo_end": 20.713,
+   "text": "A wave, a fall, or *something else?*",
+   "t1": 21.313
+  },
+  {
+   "id": "v6",
+   "t0": 21.113,
+   "vo_end": 23.117,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 24.717
+  }
+ ]
+}

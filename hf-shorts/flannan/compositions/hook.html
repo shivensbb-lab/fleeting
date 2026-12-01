@@ -1,0 +1,70 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#ECEAE0;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#14263A;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#14263A; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#14263A; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E9B949;
+  background-image: radial-gradient(#E9B949 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D9483B; border-radius:14px; color:#D9483B;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+    <div class="bg" style="background:#ECEAE0"></div>
+    <div id="hk-cam" style="position:absolute;inset:0">
+      <svg width="1080" height="1920">
+        <polygon id="hk-beam" points="540,668 1440,558 1440,778" fill="#E9B949" opacity=".28"/>
+        <path d="M300,1060 L380,990 L470,1000 L620,995 L700,980 L800,1060 Z" fill="#24425E"/>
+        <path d="M495,708 L585,708 L612,1010 L468,1010 Z" fill="#F8F6EE" stroke="#14263A" stroke-width="6"/>
+        <rect x="492" y="698" width="96" height="14" fill="#14263A"/>
+        <rect x="505" y="640" width="70" height="58" fill="#24425E"/>
+        <path d="M500,640 L540,606 L580,640 Z" fill="#D9483B"/>
+        <circle id="hk-lamp" cx="540" cy="668" r="17" fill="#E9B949"/>
+        <g id="hk-k0"><circle cx="640" cy="950.0" r="9.0" fill="#14263A"/><rect x="631.0" y="960.0" width="18.0" height="36.0" rx="6.0" fill="#14263A"/></g><g id="hk-k1"><circle cx="676" cy="944.0" r="9.0" fill="#14263A"/><rect x="667.0" y="954.0" width="18.0" height="36.0" rx="6.0" fill="#14263A"/></g><g id="hk-k2"><circle cx="712" cy="938.0" r="9.0" fill="#14263A"/><rect x="703.0" y="948.0" width="18.0" height="36.0" rx="6.0" fill="#14263A"/></g>
+        <g id="hk-sea"><path id="hk-w0" d="M0,1920 L0,1045 Q-55.0,1033 0.0,1045 Q55.0,1057 110.0,1045 Q165.0,1033 220.0,1045 Q275.0,1057 330.0,1045 Q385.0,1033 440.0,1045 Q495.0,1057 550.0,1045 Q605.0,1033 660.0,1045 Q715.0,1057 770.0,1045 Q825.0,1033 880.0,1045 Q935.0,1057 990.0,1045 Q1045.0,1033 1100.0,1045 Q1155.0,1057 1210.0,1045 Q1265.0,1033 1320.0,1045 Q1375.0,1057 1430.0,1045 Q1485.0,1033 1540.0,1045 Q1595.0,1057 1650.0,1045 Q1705.0,1033 1760.0,1045 Q1815.0,1057 1870.0,1045 Q1925.0,1033 1980.0,1045 Q2035.0,1057 2090.0,1045 Q2145.0,1033 2200.0,1045 L2200,1920 Z" fill="#2F6A93"/></g>
+        <circle id="hk-door" cx="540" cy="668" r="0" fill="#F8F6EE"/>
+      </svg>
+      <div class="tag mono" id="hk-tag">CASE No.1900-FI · <span style="color:#D9483B">UNSOLVED</span></div>
+      <div class="head" id="hk-title" style="top:340px;font-size:96px"><span class="w" id="hk-w0">Three</span> <span class="w" id="hk-w1">keepers</span> <span class="w" id="hk-w2" style="color:#D9483B">vanished</span></div>
+      <div class="stamp" id="hk-stamp" style="left:120px;top:870px;font-size:54px">1900</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.170;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    // the lamp keeps turning all through the case
+    tl.fromTo('#hk-beam', { rotation: -30, svgOrigin: '540 668' }, { rotation: 160, svgOrigin: '540 668', duration: D, ease: 'none' }, 0);
+    tl.fromTo('#hk-sea', { x: 0 }, { x: -220, duration: D, ease: 'none' }, 0);
+    slam('#hk-stamp', 0.9, -8); shake('#hk-cam', 0.9, 12);
+    // on "vanished" the three figures are gone, one after another
+    tl.to('#hk-k0, #hk-k1, #hk-k2', { opacity: 0, filter: 'blur(6px)', y: -14, duration: 0.22, ease: 'power3.in', stagger: 0.14 }, 2.190);
+    // zoom through the lamp: its light becomes exhibit 1's ground
+    tl.to('#hk-tag, #hk-title, #hk-stamp', { opacity: 0, filter: 'blur(10px)', duration: 0.18, ease: 'power3.in' }, 3.760);
+    tl.to('#hk-door', { attr: { r: 1700 }, duration: 0.34, ease: 'power3.in' }, 3.810);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

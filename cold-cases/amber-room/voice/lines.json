@@ -1,0 +1,55 @@
+[
+ {
+  "id": "v1",
+  "text": "A whole room made of amber vanished at the end of World War Two.",
+  "sub": "A room made of amber. *Vanished.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "A whole room made of amber vanished at the end of World War II."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. Six tonnes of amber, a gift to Peter the Great in seventeen sixteen.",
+  "sub": "*6 tonnes* of amber, a royal gift",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. Six tons of amber, a gift to Peter the Great in 1716."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. In nineteen forty one, German soldiers took it apart in thirty six hours.",
+  "sub": "1941: taken apart in *36 hours*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit two. In 1941, German soldiers took it apart in 36 hours."
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. Its crates were last seen in a castle in Konigsberg, in nineteen forty five.",
+  "sub": "Last seen: *Königsberg, 1945*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. Its crates were last seen in a castle in Königsberg in 1945."
+ },
+ {
+  "id": "v5",
+  "text": "Burned in the war? Hidden in a bunker? Or sunk on a ship?",
+  "sub": "Burned, hidden, or *sunk?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

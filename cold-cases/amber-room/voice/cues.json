@@ -1,0 +1,47 @@
+{
+ "dur": 26.44,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 3.428,
+   "text": "A room made of amber. *Vanished.*",
+   "t1": 4.028
+  },
+  {
+   "id": "v2",
+   "t0": 3.678,
+   "vo_end": 8.185,
+   "text": "*6 tonnes* of amber, a royal gift",
+   "t1": 8.785
+  },
+  {
+   "id": "v3",
+   "t0": 8.435,
+   "vo_end": 13.487,
+   "text": "1941: taken apart in *36 hours*",
+   "t1": 14.087
+  },
+  {
+   "id": "v4",
+   "t0": 13.737,
+   "vo_end": 18.568,
+   "text": "Last seen: *K\u00f6nigsberg, 1945*",
+   "t1": 19.168
+  },
+  {
+   "id": "v5",
+   "t0": 18.968,
+   "vo_end": 21.836,
+   "text": "Burned, hidden, or *sunk?*",
+   "t1": 22.436
+  },
+  {
+   "id": "v6",
+   "t0": 22.236,
+   "vo_end": 24.24,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 25.84
+  }
+ ]
+}

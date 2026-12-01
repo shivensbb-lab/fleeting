@@ -1,0 +1,67 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#F3E6CF;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#2B1A10;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#2B1A10; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#2B1A10; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E89B2C;
+  background-image: radial-gradient(#E89B2C 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #C8402E; border-radius:14px; color:#C8402E;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex3" data-width="1080" data-height="1920">
+
+    <div class="bg inkbg"></div>
+    <div id="e3-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e3-num" style="left:330px;top:120px;opacity:.4">03</div>
+      <div class="tag mono" id="e3-tag" style="color:#E89B2C">EXHIBIT 03 · NOW KALININGRAD</div>
+      <div class="head" id="e3-head" style="top:345px;font-size:84px;color:#FFF6E6"><span class="w" id="e3-w0">Last seen:</span><br><span class="w" id="e3-w1" style="color:#E89B2C">Königsberg,</span> <span class="w" id="e3-w2" style="color:#C8402E">1945</span></div>
+      <svg width="1080" height="1920">
+        <path id="e3-castle" d="M150,1040 L150,760 L190,760 L190,730 L230,730 L230,760 L270,760 L270,640 L300,640 L300,610 L340,610 L340,640 L370,640 L370,760 L710,760 L710,640 L740,640 L740,610 L780,610 L780,640 L810,640 L810,760 L850,760 L850,730 L890,730 L890,760 L930,760 L930,1040 Z" fill="#4A2E1A" stroke="#E89B2C" stroke-width="5"/>
+        <rect x="380" y="860" width="290" height="180" fill="#1E120A"/>
+        <rect id="e3-glow" x="380" y="860" width="290" height="180" fill="#E89B2C" opacity=".25"/>
+        <g class="e3-c" id="e3-c0"><rect x="400" y="960" width="120" height="80" rx="6" fill="#8A6A48" stroke="#FFF6E6" stroke-width="4"/><line x1="400" y1="960" x2="520" y2="1040" stroke="#FFF6E6" stroke-width="3"/></g><g class="e3-c" id="e3-c1"><rect x="530" y="960" width="120" height="80" rx="6" fill="#8A6A48" stroke="#FFF6E6" stroke-width="4"/><line x1="530" y1="960" x2="650" y2="1040" stroke="#FFF6E6" stroke-width="3"/></g><g class="e3-c" id="e3-c2"><rect x="465" y="880" width="120" height="80" rx="6" fill="#8A6A48" stroke="#FFF6E6" stroke-width="4"/><line x1="465" y1="880" x2="585" y2="960" stroke="#FFF6E6" stroke-width="3"/></g>
+        <text id="e3-q" x="525" y="980" text-anchor="middle" font-family="Archivo Black" font-size="110" fill="#C8402E" opacity="0">?</text>
+      </svg>
+      <div class="stamp light" id="e3-stamp" style="left:560px;top:655px;background:#2B1A10">MISSING</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.631;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e3-tag', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.12);
+    tl.fromTo('#e3-num', { opacity: 0, x: 60 }, { opacity: .4, x: 0, duration: 0.9, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#e3-castle', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }, 0.1);
+    tl.fromTo('.e3-c', { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out', stagger: 0.1 }, 0.960);
+    wordsIn('#e3-w0', 1.510); wordsIn('#e3-w1', 2.840); wordsIn('#e3-w2', 3.730);
+    slam('#e3-stamp', 1.800, 6); shake('#e3-cam', 1.800, 10);
+    // the light in the castle goes out and the crates with it
+    tl.to('#e3-glow', { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 3.480);
+    tl.to('.e3-c', { opacity: 0, filter: 'blur(6px)', duration: 0.3, ease: 'power3.in', stagger: 0.12 }, 3.580);
+    tl.fromTo('#e3-q', { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2.2)' }, 4.080);
+
+    window.__timelines["ex3"] = tl;
+  </script>
+</template>

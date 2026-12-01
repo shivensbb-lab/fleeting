@@ -1,0 +1,47 @@
+{
+ "dur": 25.08,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 4.259,
+   "text": "*3,500 years old.* Unreadable.",
+   "t1": 4.859
+  },
+  {
+   "id": "v2",
+   "t0": 4.509,
+   "vo_end": 8.036,
+   "text": "Found in *1908*, in a palace on Crete",
+   "t1": 8.636
+  },
+  {
+   "id": "v3",
+   "t0": 8.286,
+   "vo_end": 12.85,
+   "text": "*241 signs*, stamped like printing",
+   "t1": 13.45
+  },
+  {
+   "id": "v4",
+   "t0": 13.1,
+   "vo_end": 17.915,
+   "text": "45 symbols. *No other text like it.*",
+   "t1": 18.515
+  },
+  {
+   "id": "v5",
+   "t0": 18.315,
+   "vo_end": 20.48,
+   "text": "A prayer, a calendar, or *a fake?*",
+   "t1": 21.08
+  },
+  {
+   "id": "v6",
+   "t0": 20.88,
+   "vo_end": 22.884,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 24.484
+  }
+ ]
+}

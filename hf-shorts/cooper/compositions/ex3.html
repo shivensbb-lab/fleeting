@@ -1,0 +1,66 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#EEE9DD;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#1A1E2E;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#1A1E2E; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#1A1E2E; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E0A63A;
+  background-image: radial-gradient(#E0A63A 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D7443A; border-radius:14px; color:#D7443A;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex3" data-width="1080" data-height="1920">
+
+    <div class="bg inkbg"></div>
+    <div id="e3-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e3-num" style="left:330px;top:120px;opacity:.4">03</div>
+      <div class="tag mono" id="e3-tag" style="color:#E0A63A">EXHIBIT 03 · COLUMBIA RIVER</div>
+      <div class="head" id="e3-head" style="top:345px;font-size:92px;color:#FAF6EC"><span class="w" id="e3-w0">1980:</span> <span class="w" id="e3-w1" style="color:#D7443A">$5,800</span><br><span class="w" id="e3-w2">by a river</span></div>
+      <svg width="1080" height="1920">
+        <path id="e3-river" d="M0,640 C300,700 700,620 1080,690 L1080,820 C700,760 340,860 0,800 Z" fill="#4A78B8"/>
+        <path d="M0,800 C340,860 700,760 1080,820 L1080,1100 L0,1100 Z" fill="#B99A68"/>
+        <g class="e3-b"><rect x="230" y="880" width="150" height="70" rx="8" fill="#5E8C5A" stroke="#FAF6EC" stroke-width="4" transform="rotate(-8 305 915)"/><rect x="292" y="880" width="26" height="70" fill="#FAF6EC" opacity=".8" transform="rotate(-8 305 915)"/></g><g class="e3-b"><rect x="420" y="905" width="150" height="70" rx="8" fill="#5E8C5A" stroke="#FAF6EC" stroke-width="4" transform="rotate(6 495 940)"/><rect x="482" y="905" width="26" height="70" fill="#FAF6EC" opacity=".8" transform="rotate(6 495 940)"/></g><g class="e3-b"><rect x="330" y="960" width="150" height="70" rx="8" fill="#5E8C5A" stroke="#FAF6EC" stroke-width="4" transform="rotate(-3 405 995)"/><rect x="392" y="960" width="26" height="70" fill="#FAF6EC" opacity=".8" transform="rotate(-3 405 995)"/></g>
+        <path id="e3-sand" d="M150,1100 L150,960 C260,900 520,920 640,980 L660,1100 Z" fill="#B99A68"/>
+        <g id="e3-kid"><circle cx="760" cy="900.0" r="16.0" fill="#1A1E2E"/><rect x="746.0" y="916.0" width="28.0" height="52.0" rx="8.0" fill="#1A1E2E"/></g>
+      </svg>
+      <div class="stamp light" id="e3-stamp" style="left:560px;top:690px;background:#1A1E2E">FOUND</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.757;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e3-tag', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.12);
+    tl.fromTo('#e3-num', { opacity: 0, x: 60 }, { opacity: .4, x: 0, duration: 0.9, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#e3-river', { x: 0 }, { x: -40, duration: 5, ease: 'sine.inOut' }, 0);
+    wordsIn('#e3-w0', 0.950); wordsIn('#e3-w1', 2.340); wordsIn('#e3-w2', 4.510);
+    // a kid digs at the bank: the sand slides away and the bundles come up
+    tl.fromTo('#e3-kid', { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 1.540);
+    tl.to('#e3-sand', { y: 160, opacity: 0, duration: 0.6, ease: 'power2.in' }, 1.940);
+    tl.fromTo('.e3-b', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out', stagger: 0.12 }, 2.190);
+    slam('#e3-stamp', 1.800, 6); shake('#e3-cam', 1.800, 10);
+
+    window.__timelines["ex3"] = tl;
+  </script>
+</template>

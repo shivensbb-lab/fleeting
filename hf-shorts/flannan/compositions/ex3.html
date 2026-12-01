@@ -1,0 +1,67 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#ECEAE0;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#14263A;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#14263A; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#14263A; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #E9B949;
+  background-image: radial-gradient(#E9B949 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D9483B; border-radius:14px; color:#D9483B;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex3" data-width="1080" data-height="1920">
+
+    <div class="bg inkbg"></div>
+    <div id="e3-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e3-num" style="left:330px;top:120px;opacity:.4">03</div>
+      <div class="tag mono" id="e3-tag" style="color:#E9B949">EXHIBIT 03 · WEST LANDING</div>
+      <div class="head" id="e3-head" style="top:345px;font-size:92px;color:#F8F6EE"><span class="w" id="e3-w0">Smashed</span><br><span class="w" id="e3-w1" style="color:#D9483B">100+ ft</span> <span class="w" id="e3-w2">up</span></div>
+      <svg width="1080" height="1920">
+        <path d="M620,640 L980,610 L980,1100 L560,1100 L600,900 Z" fill="#24425E"/>
+        <rect x="610" y="632" width="370" height="10" fill="#F8F6EE" opacity=".5"/>
+        <g id="e3-box"><rect x="690" y="582" width="70" height="50" rx="6" fill="#E9B949" stroke="#F8F6EE" stroke-width="4"/></g>
+        <line x1="150" y1="1060" x2="150" y2="640" stroke="#F8F6EE" stroke-width="4"/>
+        <line x1="140" y1="1060" x2="175" y2="1060" stroke="#F8F6EE" stroke-width="4"/><text x="186" y="1070" font-family="JetBrains Mono" font-weight="700" font-size="28" fill="#F8F6EE">0 FT</text><line x1="140" y1="869" x2="175" y2="869" stroke="#F8F6EE" stroke-width="4"/><text x="186" y="879" font-family="JetBrains Mono" font-weight="700" font-size="28" fill="#F8F6EE">50 FT</text><line x1="140" y1="640" x2="175" y2="640" stroke="#F8F6EE" stroke-width="4"/><text x="186" y="650" font-family="JetBrains Mono" font-weight="700" font-size="28" fill="#F8F6EE">110 FT</text>
+        <g id="e3-wave"><path d="M100,1060 C160,900 240,700 380,640 C470,600 560,620 600,660 C540,650 500,700 520,760 C560,860 600,960 640,1060 Z" fill="#2F6A93" opacity=".95"/></g>
+        <g id="e3-sea"><path id="e3-w0" d="M0,1920 L0,1060 Q-55.0,1046 0.0,1060 Q55.0,1074 110.0,1060 Q165.0,1046 220.0,1060 Q275.0,1074 330.0,1060 Q385.0,1046 440.0,1060 Q495.0,1074 550.0,1060 Q605.0,1046 660.0,1060 Q715.0,1074 770.0,1060 Q825.0,1046 880.0,1060 Q935.0,1074 990.0,1060 Q1045.0,1046 1100.0,1060 Q1155.0,1074 1210.0,1060 Q1265.0,1046 1320.0,1060 Q1375.0,1074 1430.0,1060 Q1485.0,1046 1540.0,1060 Q1595.0,1074 1650.0,1060 Q1705.0,1046 1760.0,1060 Q1815.0,1074 1870.0,1060 Q1925.0,1046 1980.0,1060 Q2035.0,1074 2090.0,1060 Q2145.0,1046 2200.0,1060 L2200,1920 Z" fill="#2F6A93"/></g>
+      </svg>
+      <div class="stamp light" id="e3-stamp" style="left:480px;top:820px;font-size:50px;background:#14263A">110 FT UP</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.928;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e3-tag', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.12);
+    tl.fromTo('#e3-num', { opacity: 0, x: 60 }, { opacity: .4, x: 0, duration: 0.9, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#e3-sea', { x: 0 }, { x: -300, duration: 5, ease: 'none' }, 0);
+    // the storm sea climbs the cliff to the ledge, knocks the box, and falls back
+    tl.fromTo('#e3-wave', { scaleY: 0.08, svgOrigin: '370 1060' }, { keyframes: [{ scaleY: 1.05, duration: 0.75, ease: 'power2.out' }, { scaleY: 0.08, duration: 0.9, ease: 'power2.in' }], svgOrigin: '370 1060' }, 0.760);
+    tl.to('#e3-box', { x: 120, rotation: 24, svgOrigin: '725 632', duration: 0.4, ease: 'power3.out' }, 1.460);
+    wordsIn('#e3-w0', 1.490); wordsIn('#e3-w1', 2.620); wordsIn('#e3-w2', 3.230);
+    slam('#e3-stamp', 1.800, 6); shake('#e3-cam', 1.800, 10);
+
+    window.__timelines["ex3"] = tl;
+  </script>
+</template>

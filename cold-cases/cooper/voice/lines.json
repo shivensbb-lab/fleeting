@@ -1,0 +1,54 @@
+[
+ {
+  "id": "v1",
+  "text": "A hijacker jumped from a plane with two hundred thousand dollars. Never found.",
+  "sub": "Jumped with *$200,000*. Never found.",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "A hijacker jumped from a plane with $200,000. Never found."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. Nineteen seventy one. He asked for four parachutes and the money.",
+  "sub": "1971: *four parachutes* and the money",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. 1971. He asked for four parachutes and the money."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. He jumped from the back stairs into a rainy night over the forest.",
+  "sub": "Out the back stairs, *into the night*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. In nineteen eighty, a kid found five thousand eight hundred dollars of it by a river.",
+  "sub": "1980: *$5,800* of it found by a river",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. In 1980, a kid found $5,800 of it by a river."
+ },
+ {
+  "id": "v5",
+  "text": "Did he die in the jump? Get away? Or was he hiding in plain sight?",
+  "sub": "Died, escaped, or *hiding in plain sight?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

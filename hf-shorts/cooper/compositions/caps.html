@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:'Archivo Black', sans-serif; }
+    .cap { position:absolute; left:120px; width:768px; top:1110px; text-align:center; }
+    .pill { display:inline-block; background:rgba(18,50,56,.94); color:#FAF6EC; font-size:42px; line-height:1.18; padding:14px 26px 16px; border-radius:18px; text-transform:uppercase; }
+    .cw { display:inline-block; }</style>
+  <div id="root" data-composition-id="caps" data-width="1080" data-height="1920">
+        <div class="cap clip" id="cap0" data-start="0.080" data-duration="4.444" data-track-index="0"><div class="pill" id="cap0-p"><span class="cw" style="">Jumped</span> <span class="cw" style="">with</span> <span class="cw" style="color:#E0A63A">$200,000.</span> <span class="cw" style="">Never</span> <span class="cw" style="">found.</span></div></div>
+    <div class="cap clip" id="cap1" data-start="4.524" data-duration="4.352" data-track-index="0"><div class="pill" id="cap1-p"><span class="cw" style="">1971:</span> <span class="cw" style="color:#E0A63A">four</span> <span class="cw" style="color:#E0A63A">parachutes</span> <span class="cw" style="">and</span> <span class="cw" style="">the</span> <span class="cw" style="">money</span></div></div>
+    <div class="cap clip" id="cap2" data-start="8.876" data-duration="4.417" data-track-index="0"><div class="pill" id="cap2-p"><span class="cw" style="">Out</span> <span class="cw" style="">the</span> <span class="cw" style="">back</span> <span class="cw" style="">stairs,</span> <span class="cw" style="color:#E0A63A">into</span> <span class="cw" style="color:#E0A63A">the</span> <span class="cw" style="color:#E0A63A">night</span></div></div>
+    <div class="cap clip" id="cap3" data-start="13.293" data-duration="5.357" data-track-index="0"><div class="pill" id="cap3-p"><span class="cw" style="">1980:</span> <span class="cw" style="color:#E0A63A">$5,800</span> <span class="cw" style="">of</span> <span class="cw" style="">it</span> <span class="cw" style="">found</span> <span class="cw" style="">by</span> <span class="cw" style="">a</span> <span class="cw" style="">river</span></div></div>
+    <div class="cap clip" id="cap4" data-start="18.650" data-duration="3.791" data-track-index="0"><div class="pill" id="cap4-p"><span class="cw" style="">Died,</span> <span class="cw" style="">escaped,</span> <span class="cw" style="">or</span> <span class="cw" style="color:#E0A63A">hiding</span> <span class="cw" style="color:#E0A63A">in</span> <span class="cw" style="color:#E0A63A">plain</span> <span class="cw" style="color:#E0A63A">sight?</span></div></div>
+    <div class="cap clip" id="cap5" data-start="22.441" data-duration="4.199" data-track-index="0"><div class="pill" id="cap5-p"><span class="cw" style="">Case</span> <span class="cw" style="">still</span> <span class="cw" style="">open.</span> <span class="cw" style="color:#E0A63A">Your</span> <span class="cw" style="color:#E0A63A">verdict?</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#cap0 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 0.100);
+    tl.to('#cap0-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 4.374);
+    tl.fromTo('#cap1 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 4.544);
+    tl.to('#cap1-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 8.726);
+    tl.fromTo('#cap2 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 8.896);
+    tl.to('#cap2-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 13.143);
+    tl.fromTo('#cap3 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 13.313);
+    tl.to('#cap3-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 18.500);
+    tl.fromTo('#cap4 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 18.670);
+    tl.to('#cap4-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 22.291);
+    tl.fromTo('#cap5 .cw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power4.out', stagger: 0.067 }, 22.461);
+    tl.to('#cap5-p', { opacity: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power3.in' }, 26.490);
+    window.__timelines["caps"] = tl;
+  </script>
+</template>
