@@ -1,0 +1,23 @@
+# GTA 6 Unhinged: autopilot
+
+The user approved full autonomy (2026-12-06): no per-clip approvals. Runs 4 times a day (01:41, 13:41, 17:41, 21:41 UTC), one post per run.
+Branch `claude/quirky-brown-yqeldd`; stage upload files on `yt-upload-tmp` (scratchpad clone `ytstage`, push by URL). Composio workbench session "than".
+
+## Hard rules (from the guide, never relaxed)
+- No paying, signing up or upgrading anything. No DMs or messages to anyone. No profile changes beyond what the user asked for.
+- Never imply official status. No leaks, exploits, sexual content, slurs, animal cruelty, story spoilers or cutscenes. No VTubers, no tiny facecams.
+- Credit every clip (on screen and in the description). A removal request from a streamer or the user: make the video private the same day and log it in `takedowns.md`.
+- Never post the same source clip twice (`posted.jsonl` is the ledger; check `source_url` before cutting).
+- At most one post per run, at least 2.5 h apart. No post within 2 h of a profile edit.
+- API keys stay in env vars, never printed.
+
+## Each run
+1. **Post.** Take the first entry in `posts.json` with no `youtube_id` and whose `slot` is not in the future (or the run's time if no slot). Stage its mp4 + `posts.json` on yt-upload-tmp if not already there, then in the workbench: download from raw.githubusercontent.com/shivensbb-lab/fleeting/<sha>/gta6/, `upload_local_file`, `YOUTUBE_MULTIPART_UPLOAD_VIDEO` (categoryId 20 Gaming, public), then POST /commentThreads with `comment`. Write `youtube_id` and `posted_at` into `posts.json` and append a line to `posted.jsonl`. On quotaExceeded: leave it for the next run after 08:00 UTC.
+2. **Score.** vidIQ `vidiq_get_videos_by_ids` for every posted id (no YouTube quota). Append to `scoreboard.csv`: date, id, streamer, hook, views, likes, comments, hours since post. Retention from YouTube Analytics v2 once a day. Write what wins/loses (hook style, streamer, length) into `learning.md`, and bias picks toward it.
+3. **Keep the queue at 3+.** If fewer than 3 unposted entries remain:
+   - `python3 tools/scout.py 24 40 > <scratch>/clips/cand.json` (GTA 6 category clips only), skip anything already in `posted.jsonl`.
+   - Download the best candidates (views, short, clear funny payoff), `tools/sheet.sh` contact sheets, look at them. Reject cutscenes, missions, VTubers, menus, anything against the rules.
+   - Write `clips/U-NNN.json` (facecam/game crops from a frame, teaser = payoff 2-4 s, hook text gives context in under 6 words with "GTA 6", one slow-mo, punchline), render with `/root/lemo-opuscar/.venv/bin/python tools/clip.py clips/U-NNN.json`, check a frame sheet (text clear of the face, inside y 288-1248, nothing cut off). Redo if wrong; drop the clip if it can't be fixed.
+   - Add the `posts.json` entry: lowercase friend-voice title with #gta6, description (hook line, credit with channel link, fan-page line, 3-5 hashtags), tags, an honest first-comment question. Never "official", "leak", "giveaway"; title never ends on a question.
+4. **Commit and push** specs, posts.json, ledger and scoreboard (not mp4s). Delete raw source clips in the scratchpad once posted.
+5. **Report** only on the 21:41 run: one line (posted today, best video, subs). Message the user mid-day only if something broke that blocks posting.
