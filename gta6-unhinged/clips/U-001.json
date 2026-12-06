@@ -1,0 +1,10 @@
+{
+ "src": "src-U001.mp4", "out": "U-001.mp4", "credit": "@CohhCarnage (Twitch)",
+ "source_url": "https://www.twitch.tv/cohhcarnage/clip/TsundereStrangeButterRedCoat-_LVaxY5OBjwVtBng",
+ "facecam": [0, 452, 300, 155], "game": [490, 313, 940, 767],
+ "teaser": {"start": 18.45, "end": 20.9, "text": "GTA 6 TRUCKS HOLD GRUDGES"},
+ "keep": [[11.5, 27.5]],
+ "slowmo": {"start": 18.2, "end": 19.2, "speed": 0.45},
+ "punchlines": [{"start": 21.4, "end": 25.6, "text": "RETURNED TO SENDER"}],
+ "volume": 1.0
+}
