@@ -1,0 +1,47 @@
+{
+ "dur": 25.27,
+ "cues": [
+  {
+   "id": "v1",
+   "t0": 0.08,
+   "vo_end": 4.407,
+   "text": "1945: five Navy bombers. *Vanished.*",
+   "t1": 5.007
+  },
+  {
+   "id": "v2",
+   "t0": 4.657,
+   "vo_end": 9.126,
+   "text": "Both his *compasses failed*",
+   "t1": 9.726
+  },
+  {
+   "id": "v3",
+   "t0": 9.376,
+   "vo_end": 12.675,
+   "text": "He thought: *the Florida Keys*",
+   "t1": 13.275
+  },
+  {
+   "id": "v4",
+   "t0": 12.925,
+   "vo_end": 17.527,
+   "text": "The rescue plane *vanished too*",
+   "t1": 18.127
+  },
+  {
+   "id": "v5",
+   "t0": 17.927,
+   "vo_end": 20.667,
+   "text": "Out of fuel, lost, or *something else?*",
+   "t1": 21.267
+  },
+  {
+   "id": "v6",
+   "t0": 21.067,
+   "vo_end": 23.071,
+   "text": "Case still open. *Your verdict?*",
+   "t1": 24.671
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#ECE7DA;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#14213D;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#14213D; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#14213D; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #F2B33D;
+  background-image: radial-gradient(#F2B33D 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D8442F; border-radius:14px; color:#D8442F;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="ex1" data-width="1080" data-height="1920">
+
+    <div class="bg" style="background:#FAF7EF"></div>
+    <div id="e1-cam" style="position:absolute;inset:0">
+      <div class="numeral" data-layout-ignore id="e1-num" style="left:330px;top:120px">01</div>
+      <div class="tag mono" id="e1-tag">EXHIBIT 01 · THE RADIO</div>
+      <div class="head" id="e1-head" style="top:345px;font-size:96px"><span class="w" id="e1-w0">Compasses</span><br><span class="w" id="e1-w1" style="color:#D8442F">failed</span></div>
+      <svg width="1080" height="1920">
+        <circle cx="540" cy="820" r="240" fill="#ECE7DA" stroke="#14213D" stroke-width="8"/>
+        <line x1="734.0" y1="820.0" x2="760.0" y2="820.0" stroke="#14213D" stroke-width="5"/><line x1="744.8" y1="856.1" x2="756.7" y2="858.2" stroke="#14213D" stroke-width="3"/><line x1="735.5" y1="891.1" x2="746.7" y2="895.2" stroke="#14213D" stroke-width="3"/><line x1="720.1" y1="924.0" x2="730.5" y2="930.0" stroke="#14213D" stroke-width="3"/><line x1="699.3" y1="953.7" x2="708.5" y2="961.4" stroke="#14213D" stroke-width="3"/><line x1="673.7" y1="979.3" x2="681.4" y2="988.5" stroke="#14213D" stroke-width="3"/><line x1="644.0" y1="1000.1" x2="650.0" y2="1010.5" stroke="#14213D" stroke-width="3"/><line x1="611.1" y1="1015.5" x2="615.2" y2="1026.7" stroke="#14213D" stroke-width="3"/><line x1="576.1" y1="1024.8" x2="578.2" y2="1036.7" stroke="#14213D" stroke-width="3"/><line x1="540.0" y1="1014.0" x2="540.0" y2="1040.0" stroke="#14213D" stroke-width="5"/><line x1="503.9" y1="1024.8" x2="501.8" y2="1036.7" stroke="#14213D" stroke-width="3"/><line x1="468.9" y1="1015.5" x2="464.8" y2="1026.7" stroke="#14213D" stroke-width="3"/><line x1="436.0" y1="1000.1" x2="430.0" y2="1010.5" stroke="#14213D" stroke-width="3"/><line x1="406.3" y1="979.3" x2="398.6" y2="988.5" stroke="#14213D" stroke-width="3"/><line x1="380.7" y1="953.7" x2="371.5" y2="961.4" stroke="#14213D" stroke-width="3"/><line x1="359.9" y1="924.0" x2="349.5" y2="930.0" stroke="#14213D" stroke-width="3"/><line x1="344.5" y1="891.1" x2="333.3" y2="895.2" stroke="#14213D" stroke-width="3"/><line x1="335.2" y1="856.1" x2="323.3" y2="858.2" stroke="#14213D" stroke-width="3"/><line x1="346.0" y1="820.0" x2="320.0" y2="820.0" stroke="#14213D" stroke-width="5"/><line x1="335.2" y1="783.9" x2="323.3" y2="781.8" stroke="#14213D" stroke-width="3"/><line x1="344.5" y1="748.9" x2="333.3" y2="744.8" stroke="#14213D" stroke-width="3"/><line x1="359.9" y1="716.0" x2="349.5" y2="710.0" stroke="#14213D" stroke-width="3"/><line x1="380.7" y1="686.3" x2="371.5" y2="678.6" stroke="#14213D" stroke-width="3"/><line x1="406.3" y1="660.7" x2="398.6" y2="651.5" stroke="#14213D" stroke-width="3"/><line x1="436.0" y1="639.9" x2="430.0" y2="629.5" stroke="#14213D" stroke-width="3"/><line x1="468.9" y1="624.5" x2="464.8" y2="613.3" stroke="#14213D" stroke-width="3"/><line x1="503.9" y1="615.2" x2="501.8" y2="603.3" stroke="#14213D" stroke-width="3"/><line x1="540.0" y1="626.0" x2="540.0" y2="600.0" stroke="#14213D" stroke-width="5"/><line x1="576.1" y1="615.2" x2="578.2" y2="603.3" stroke="#14213D" stroke-width="3"/><line x1="611.1" y1="624.5" x2="615.2" y2="613.3" stroke="#14213D" stroke-width="3"/><line x1="644.0" y1="639.9" x2="650.0" y2="629.5" stroke="#14213D" stroke-width="3"/><line x1="673.7" y1="660.7" x2="681.4" y2="651.5" stroke="#14213D" stroke-width="3"/><line x1="699.3" y1="686.3" x2="708.5" y2="678.6" stroke="#14213D" stroke-width="3"/><line x1="720.1" y1="716.0" x2="730.5" y2="710.0" stroke="#14213D" stroke-width="3"/><line x1="735.5" y1="748.9" x2="746.7" y2="744.8" stroke="#14213D" stroke-width="3"/><line x1="744.8" y1="783.9" x2="756.7" y2="781.8" stroke="#14213D" stroke-width="3"/><text x="540.0" y="678.0" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#D8442F">N</text><text x="698.0" y="836.0" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#14213D">E</text><text x="540.0" y="994.0" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#14213D">S</text><text x="382.0" y="836.0" text-anchor="middle" font-family="Archivo Black" font-size="44" fill="#14213D">W</text>
+        <g id="e1-needle"><polygon points="540,670 562,820 540,970 518,820" fill="#FAF7EF" stroke="#14213D" stroke-width="4"/>
+          <polygon points="540,670 562,820 518,820" fill="#D8442F"/></g>
+        <circle cx="540" cy="820" r="14" fill="#14213D"/>
+      </svg>
+      <div class="stamp" id="e1-stamp" style="left:520px;top:975px;font-size:56px">BOTH OUT</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.719;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#e1-num', { opacity: 0, x: 60 }, { opacity: .55, x: 0, duration: 0.9, ease: 'expo.out' }, 0.02);
+    tl.fromTo('#e1-tag', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15 }, 0.05);
+    wordsIn('#e1-w0', 3.150); wordsIn('#e1-w1', 3.850);
+    tl.fromTo('#e1-needle', { rotation: 0, svgOrigin: '540 820' }, { keyframes: [{ rotation: 40, duration: 0.35 }, { rotation: -70, duration: 0.3 }, { rotation: 110, duration: 0.4 }, { rotation: 20, duration: 0.25 }, { rotation: 200, duration: 0.45 }, { rotation: 150, duration: 0.3 }, { rotation: 320, duration: 0.5 }, { rotation: 290, duration: 0.3 }], ease: 'power2.inOut', svgOrigin: '540 820' }, 0.2);
+    tl.to('#e1-needle', { rotation: 268, svgOrigin: '540 820', duration: 0.9, ease: 'elastic.out(1, 0.3)' }, 3.800);
+    slam('#e1-stamp', 2.400, -6); shake('#e1-cam', 2.400, 10);
+    tl.to('#e1-cam', { x: -1250, duration: 0.3, ease: 'power3.in' }, D - 0.3);
+
+    window.__timelines["ex1"] = tl;
+  </script>
+</template>

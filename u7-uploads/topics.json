@@ -13,7 +13,8 @@
    "Ran out of fuel at sea",
    "Lost over the wrong ocean",
    "Something else"
-  ]
+  ],
+  "used": "2026-12-06"
  },
  {
   "slug": "uss-cyclops",

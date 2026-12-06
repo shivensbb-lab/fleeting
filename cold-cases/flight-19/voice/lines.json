@@ -1,0 +1,54 @@
+[
+ {
+  "id": "v1",
+  "text": "In nineteen forty five, five Navy bombers flew out over the Atlantic and vanished.",
+  "sub": "1945: five Navy bombers. *Vanished.*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.08,
+  "asr": "In 1945, five Navy bombers flew out over the Atlantic and vanished."
+ },
+ {
+  "id": "v2",
+  "text": "Exhibit one. The pilot in charge radioed that both of his compasses had failed.",
+  "sub": "Both his *compasses failed*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit one. The pilot in charge radioed that both of his compasses had failed."
+ },
+ {
+  "id": "v3",
+  "text": "Exhibit two. He thought they were over the Florida Keys. They were not.",
+  "sub": "He thought: *the Florida Keys*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25
+ },
+ {
+  "id": "v4",
+  "text": "Exhibit three. A flying boat with thirteen men went out to find them. It vanished too.",
+  "sub": "The rescue plane *vanished too*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.25,
+  "asr": "Exhibit three. A flying boat with 13 men went out to find them. It vanished too."
+ },
+ {
+  "id": "v5",
+  "text": "Out of fuel? Flying the wrong way? Or something else?",
+  "sub": "Out of fuel, lost, or *something else?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4
+ },
+ {
+  "id": "v6",
+  "text": "Case still open. What's your verdict?",
+  "sub": "Case still open. *Your verdict?*",
+  "voice": "am_onyx",
+  "speed": 1.05,
+  "pre": 0.4,
+  "asr": "Case still open. What's your verdict?"
+ }
+]

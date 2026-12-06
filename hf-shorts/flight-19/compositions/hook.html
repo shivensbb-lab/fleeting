@@ -1,0 +1,61 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Archivo Black', sans-serif; }
+.bg { position:absolute; inset:0; }
+.paper { background:#ECE7DA;
+  background-image: radial-gradient(rgba(18,50,56,.10) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.inkbg { background:#14213D;
+  background-image: radial-gradient(rgba(251,247,234,.07) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+.mono { font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.08em; }
+.tag { position:absolute; left:120px; top:300px; font-size:30px; color:#14213D; }
+.head { position:absolute; left:120px; width:768px; line-height:.95; color:#14213D; text-transform:uppercase; }
+.head .w { display:inline-block; }
+.numeral { position:absolute; font-size:520px; line-height:1; color:transparent;
+  -webkit-text-stroke: 5px #F2B33D;
+  background-image: radial-gradient(#F2B33D 3px, transparent 3.4px); background-size: 16px 16px;
+  -webkit-background-clip: text; background-clip: text; opacity:.55; }
+.stamp { position:absolute; padding:14px 30px 10px; border:9px solid #D8442F; border-radius:14px; color:#D8442F;
+  font-size:64px; line-height:1; letter-spacing:.02em; white-space:nowrap; mix-blend-mode:multiply; }
+.stamp.light { mix-blend-mode:normal; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+    <div class="bg paper"></div>
+    <div id="hk-cam" style="position:absolute;inset:0">
+      <svg width="1080" height="1920">
+        <g id="hk-sea"><path id="hk-w0" d="M0,1920 L0,990 Q-55.0,978 0.0,990 Q55.0,1002 110.0,990 Q165.0,978 220.0,990 Q275.0,1002 330.0,990 Q385.0,978 440.0,990 Q495.0,1002 550.0,990 Q605.0,978 660.0,990 Q715.0,1002 770.0,990 Q825.0,978 880.0,990 Q935.0,1002 990.0,990 Q1045.0,978 1100.0,990 Q1155.0,1002 1210.0,990 Q1265.0,978 1320.0,990 Q1375.0,1002 1430.0,990 Q1485.0,978 1540.0,990 Q1595.0,1002 1650.0,990 Q1705.0,978 1760.0,990 Q1815.0,1002 1870.0,990 Q1925.0,978 1980.0,990 Q2035.0,1002 2090.0,990 Q2145.0,978 2200.0,990 L2200,1920 Z" fill="#2F6A93"/></g>
+        <g id="hk-fl"><g id="hk-p0"><ellipse cx="330" cy="800" rx="72.0" ry="15.0" fill="#14213D"/><path d="M270.0,794.0 L246.0,761.0 L264.0,761.0 L291.0,791.0 Z" fill="#14213D"/><ellipse cx="336.0" cy="806.0" rx="45.0" ry="6.0" fill="#24365E"/><ellipse cx="339.0" cy="786.5" rx="24.0" ry="10.5" fill="#2F6FA8" opacity=".8"/><circle cx="402.0" cy="800" r="7.5" fill="#F2B33D"/></g><g id="hk-p1"><ellipse cx="240" cy="740" rx="72.0" ry="15.0" fill="#14213D"/><path d="M180.0,734.0 L156.0,701.0 L174.0,701.0 L201.0,731.0 Z" fill="#14213D"/><ellipse cx="246.0" cy="746.0" rx="45.0" ry="6.0" fill="#24365E"/><ellipse cx="249.0" cy="726.5" rx="24.0" ry="10.5" fill="#2F6FA8" opacity=".8"/><circle cx="312.0" cy="740" r="7.5" fill="#F2B33D"/></g><g id="hk-p2"><ellipse cx="240" cy="860" rx="72.0" ry="15.0" fill="#14213D"/><path d="M180.0,854.0 L156.0,821.0 L174.0,821.0 L201.0,851.0 Z" fill="#14213D"/><ellipse cx="246.0" cy="866.0" rx="45.0" ry="6.0" fill="#24365E"/><ellipse cx="249.0" cy="846.5" rx="24.0" ry="10.5" fill="#2F6FA8" opacity=".8"/><circle cx="312.0" cy="860" r="7.5" fill="#F2B33D"/></g><g id="hk-p3"><ellipse cx="150" cy="680" rx="72.0" ry="15.0" fill="#14213D"/><path d="M90.0,674.0 L66.0,641.0 L84.0,641.0 L111.0,671.0 Z" fill="#14213D"/><ellipse cx="156.0" cy="686.0" rx="45.0" ry="6.0" fill="#24365E"/><ellipse cx="159.0" cy="666.5" rx="24.0" ry="10.5" fill="#2F6FA8" opacity=".8"/><circle cx="222.0" cy="680" r="7.5" fill="#F2B33D"/></g><g id="hk-p4"><ellipse cx="150" cy="920" rx="72.0" ry="15.0" fill="#14213D"/><path d="M90.0,914.0 L66.0,881.0 L84.0,881.0 L111.0,911.0 Z" fill="#14213D"/><ellipse cx="156.0" cy="926.0" rx="45.0" ry="6.0" fill="#24365E"/><ellipse cx="159.0" cy="906.5" rx="24.0" ry="10.5" fill="#2F6FA8" opacity=".8"/><circle cx="222.0" cy="920" r="7.5" fill="#F2B33D"/></g></g>
+        <circle id="hk-door" cx="560" cy="800" r="0" fill="#FAF7EF"/>
+      </svg>
+      <div class="tag mono" id="hk-tag">CASE No.1945-F19 · <span style="color:#D8442F">UNSOLVED</span></div>
+      <div class="head" id="hk-title" style="top:340px;font-size:100px"><span class="w" id="hk-w0">5 bombers</span><br><span class="w" id="hk-w1" style="color:#D8442F">vanished</span></div>
+      <div class="stamp light" id="hk-stamp" style="left:560px;top:1010px;font-size:54px;background:#ECE7DA">1945</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 4.657;
+
+    const wordsIn = (sel, at, gap = 0.08) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out', stagger: gap }, at);
+    const wordsOut = (sel, at, gap = 0.04) => tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.14, ease: 'power3.in', stagger: gap }, at);
+    const slam = (sel, at, rot = -8) => {
+      tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot - 6 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.2, ease: 'power4.in' }, at - 0.2);
+    };
+    const shake = (sel, at, amp = 14) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [
+      { x: amp, y: -amp * .6, duration: .035 }, { x: -amp * .8, y: amp * .5, duration: .035 },
+      { x: amp * .45, y: -amp * .3, duration: .04 }, { x: 0, y: 0, duration: .05 }], ease: 'none' }, at);
+    const spin = (sel, from, to, origin) => tl.fromTo(sel, { rotation: from, svgOrigin: origin }, { rotation: to, svgOrigin: origin, duration: D, ease: 'none' }, 0);
+
+    tl.fromTo('#hk-fl', { x: 0 }, { x: 420, duration: D, ease: 'none' }, 0);
+    tl.fromTo('#hk-sea', { x: 0 }, { x: -260, duration: D, ease: 'none' }, 0);
+    slam('#hk-stamp', 0.9, -8); shake('#hk-cam', 0.9, 12);
+    // on "vanished" the formation dissolves one plane at a time, back to front
+    tl.to('#hk-p4, #hk-p3, #hk-p2, #hk-p1, #hk-p0', { opacity: 0, filter: 'blur(8px)', duration: 0.24, ease: 'power3.in', stagger: 0.1 }, 3.780);
+    tl.to('#hk-tag, #hk-title, #hk-stamp', { opacity: 0, filter: 'blur(10px)', duration: 0.18, ease: 'power3.in' }, 4.247);
+    tl.to('#hk-door', { attr: { r: 1700 }, duration: 0.34, ease: 'power3.in' }, 4.297);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
