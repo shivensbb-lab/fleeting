@@ -27,8 +27,19 @@ def cat(c):   # the clip's Twitch category (the flat list doesn't carry it)
         c['category'] = ''
     return c
 GAME = 'grand theft auto vi'
-with ThreadPoolExecutor(12) as ex:
-    checked = list(ex.map(cat, keep[:int(sys.argv[3]) if len(sys.argv) > 3 else 300]))
+# stage 1: which streamers are on GTA 6 right now? (category of each streamer's 3 newest fresh clips)
+by = {}
+for c in sorted(keep, key=lambda c: -c['timestamp']):
+    by.setdefault(c['streamer'], []).append(c)
+probe = [c for v in by.values() for c in v[:3]]
+with ThreadPoolExecutor(16) as ex:
+    probe = list(ex.map(cat, probe))
+active = {c['streamer'] for c in probe if c['category'].lower() == GAME}
+print('# on GTA 6:', sorted(active), file=sys.stderr)
+# stage 2: categories of all fresh clips from those streamers, most viewed first
+cand = [c for c in keep if c['streamer'] in active and 'category' not in c][:int(sys.argv[3]) if len(sys.argv) > 3 else 300]
+with ThreadPoolExecutor(16) as ex:
+    checked = probe + list(ex.map(cat, cand))
 from collections import Counter
 print('# categories:', Counter(c['category'] for c in checked).most_common(8), file=sys.stderr)
 keep = [c for c in checked if c['category'].lower() == GAME]

@@ -1,0 +1,42 @@
+{
+ "src": "src-U002.mp4",
+ "out": "U-002.mp4",
+ "credit": "@BobbyPoffGaming (Twitch)",
+ "source_url": "https://www.twitch.tv/bobbypoffgaming/clip/EmpathicUgliestPheasantStoneLightning-OKvlIgBagwmMNmoI",
+ "facecam": [
+  24,
+  540,
+  350,
+  182
+ ],
+ "game": [
+  440,
+  40,
+  1200,
+  1000
+ ],
+ "teaser": {
+  "start": 8.3,
+  "end": 11.6,
+  "text": "GTA 6 PROPELLERS ARE STILL ON"
+ },
+ "keep": [
+  [
+   4.0,
+   13.5
+  ]
+ ],
+ "slowmo": {
+  "start": 8.5,
+  "end": 9.2,
+  "speed": 0.45
+ },
+ "punchlines": [
+  {
+   "start": 11.0,
+   "end": 13.5,
+   "text": "FLIGHT CANCELLED"
+  }
+ ],
+ "volume": 1.0
+}

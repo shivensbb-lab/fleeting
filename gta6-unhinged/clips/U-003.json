@@ -1,0 +1,42 @@
+{
+ "src": "src-U003.mp4",
+ "out": "U-003.mp4",
+ "credit": "@BobbyPoffGaming (Twitch)",
+ "source_url": "https://www.twitch.tv/bobbypoffgaming/clip/AmazingAbstemiousPoultryKippa-ukfb9-hdxksPSFoJ",
+ "facecam": [
+  30,
+  535,
+  340,
+  176
+ ],
+ "game": [
+  420,
+  40,
+  1200,
+  1000
+ ],
+ "teaser": {
+  "start": 7.3,
+  "end": 10.6,
+  "text": "GTA 6 FISH ARE BUILT DIFFERENT"
+ },
+ "keep": [
+  [
+   2.5,
+   14.5
+  ]
+ ],
+ "slowmo": {
+  "start": 7.4,
+  "end": 8.2,
+  "speed": 0.45
+ },
+ "punchlines": [
+  {
+   "start": 11.0,
+   "end": 14.5,
+   "text": "THE FISH CAUGHT HIM"
+  }
+ ],
+ "volume": 1.0
+}
