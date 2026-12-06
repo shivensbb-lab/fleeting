@@ -1,0 +1,7 @@
+{"src": "src-e03.mp4", "out": "U-004.mp4", "credit": "@YourRAGEGaming (Twitch)",
+ "source_url": "https://www.twitch.tv/yourragegaming/clip/TriumphantFairKleePRChase-PuCW6OrBeVLhJpE5",
+ "facecam": [1440, 745, 480, 335], "game": [300, 280, 1140, 800],
+ "teaser": {"start": 26.9, "end": 29.0, "text": "GTA 6 PHOTO MODE HAS CONSEQUENCES"},
+ "keep": [[11.0, 23.0], [25.2, 29.6]],
+ "slowmo": {"start": 26.9, "end": 27.6, "speed": 0.45},
+ "punchlines": [{"start": 28.0, "end": 29.6, "text": "WORTH IT FOR THE PIC"}]}
