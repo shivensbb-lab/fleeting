@@ -8,3 +8,9 @@
 - U-003 (fish caught him) hit 716 views in 4 h, 179 views/h, outlier score 12: the fastest start so far. U-001 needed about 6 h to reach that.
 - Pattern confirmed: role reversal or irony payoffs ("the X got him instead") beat plain deaths. Prefer clips where the world turns on the player.
 - Quota note: by 17:41 the day's quota covered the upload but not the comment. Two uploads plus scans use up the day. Keep extra API calls to a minimum.
+
+## 2026-12-07 21:45
+- U-004 (photo shoot) reached 592 views in 4 h at 197 views/h, the best 4-hour start yet, with 3.5% engagement. A setup-then-ruined story ("perfect X, then Y had other plans") works as well as role reversal.
+- U-003 is slowing (874 at 8 h). Shorts decay fast, so steady posting matters more than any single clip.
+- Channel: 23 subscribers, 1,217 views. Subscribers haven't moved yet; once the queue is solid, consider an end-card or subscribe line in the comment.
+- The upload tool (Composio multipart) still worked at 21:42 after commentThreads hit quota. Uploads look like they run on a separate quota, so the comment is the step that gets queued.

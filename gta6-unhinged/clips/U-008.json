@@ -1,0 +1,9 @@
+{
+ "src": "src-h06.mp4", "out": "U-008.mp4", "credit": "@cohhcarnage (Twitch)",
+ "facecam": [0,425,430,240], "game": [440,0,1180,1080],
+ "teaser": {"start": 12.2, "end": 15.0, "text": "GTA 6 TAXIS DON'T BRAKE"},
+ "keep": [[7.0, 22.0]],
+ "slowmo": {"start": 11.2, "end": 12.2, "speed": 0.5},
+ "punchlines": [{"start": 18.0, "end": 22.0, "text": "WALKED IT OFF"}],
+ "volume": 1.0
+}
