@@ -26,7 +26,7 @@ tmp = tempfile.mkdtemp(prefix='clip_')
 run = lambda *a: subprocess.run(list(a), check=True, capture_output=True)
 
 def esc(t):  # drawtext escaping
-    return t.replace('\\', '\\\\').replace(':', r'\:').replace("'", r"\'").replace('%', r'\%')
+    return t.replace('\\', '\\\\').replace(':', r'\:').replace("'", '’').replace('%', r'\%')
 
 # 1. stacked full-length master: facecam on top, gameplay below, both cropped to fill
 fx, fy, fw, fh = spec['facecam']; gx, gy, gw, gh = spec['game']
