@@ -1,0 +1,7 @@
+{"src": "src-g02.mp4", "out": "U-006.mp4", "credit": "@IShowSpeed (Twitch)",
+ "source_url": "https://www.twitch.tv/ishowspeed/clip/PoorFantasticCatDatBoi-oXL-42Bot7KuXIwo",
+ "facecam": [10, 460, 380, 240], "game": [400, 0, 1300, 1040],
+ "teaser": {"start": 16.8, "end": 19.2, "text": "GTA 6 SCOOTER GETAWAY"},
+ "keep": [[5.0, 8.0], [13.5, 24.0], [29.0, 32.5]],
+ "slowmo": {"start": 16.9, "end": 17.6, "speed": 0.45},
+ "punchlines": [{"start": 29.6, "end": 32.5, "text": "GETAWAY DENIED"}]}
