@@ -1,0 +1,9 @@
+{
+ "src": "src-h00.mp4", "out": "U-007.mp4", "credit": "@dansgaming (Twitch)",
+ "facecam": [40,492,450,234], "game": [480,0,1440,940],
+ "teaser": {"start": 5.2, "end": 7.6, "text": "GTA 6 KARMA IS INSTANT"},
+ "keep": [[0.5, 11.0], [16.0, 19.6]],
+ "slowmo": {"start": 5.4, "end": 6.2, "speed": 0.5},
+ "punchlines": [{"start": 16.2, "end": 19.6, "text": "HE TOOK IT RIGHT BACK"}],
+ "volume": 1.0
+}
