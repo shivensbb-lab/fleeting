@@ -27,3 +27,5 @@
 ## 2026-12-08 17:45
 - The comment quota ran out again by 17:42. The day's spend was 3 pending comments, 1 upload, 1 comment and 2 videos.list calls. Keep videos.list for real diagnostics and use vidIQ for stats.
 - U-007 (karma carjack) got 548 views in 4 h. That's a normal start; role reversal keeps holding up.
+
+- 2026-12-08 21:45: U-007 (karma carjack) 888 views in 8h, highest VPH yet (127) — instant-karma payoffs climb fastest. U-006 scooter leads overall (1,342). Channel 23 subs / 4.7k views. U-005 still 0.
