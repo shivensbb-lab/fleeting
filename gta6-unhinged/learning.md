@@ -23,3 +23,7 @@
 - U-005 (Fanum guardrail): processed and public, but 0 views at 16 h. That pattern is a Content ID or reused-content block, not a slow start. Fanum and other big-streamer clips get reposted heavily and are likely fingerprinted. Don't take Fanum clips until we know why; the user can see the claim in Studio under Content > Restrictions.
 - U-006 (IShowSpeed scooter): 1,113 views at 12 h, so big streamers aren't blocked in general.
 - Views level off at around 900–1,200 per Short by 24 h. To get past that we need a breakout. Keep picking role-reversal and setup-ruined stories.
+
+## 2026-12-08 17:45
+- The comment quota ran out again by 17:42. The day's spend was 3 pending comments, 1 upload, 1 comment and 2 videos.list calls. Keep videos.list for real diagnostics and use vidIQ for stats.
+- U-007 (karma carjack) got 548 views in 4 h. That's a normal start; role reversal keeps holding up.

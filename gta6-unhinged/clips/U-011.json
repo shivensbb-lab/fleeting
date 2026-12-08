@@ -1,0 +1,9 @@
+{
+ "src": "src-r01.mp4", "out": "U-011.mp4", "credit": "@BobbyPoffGaming (Twitch)",
+ "facecam": [25,540,355,200], "game": [400,200,1300,880],
+ "teaser": {"start": 6.8, "end": 9.0, "text": "GTA 6 SIDE MIRRORS ARE LETHAL"},
+ "keep": [[1.5, 13.5]],
+ "slowmo": {"start": 6.9, "end": 7.9, "speed": 0.5},
+ "punchlines": [{"start": 10.5, "end": 13.5, "text": "THE VEST SAID NO"}],
+ "volume": 1.0
+}
