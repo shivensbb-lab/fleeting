@@ -18,3 +18,8 @@
 ## 2026-12-08 01:45
 - U-003 is the first video past 1k views (1,205 at 12 h). U-004 has 903 at 8 h with 3.5% engagement, the best ratio so far.
 - U-005 (guardrail) shows 0 views at 4 h. Either the vidIQ data is stale or the video is stuck. Check it next run; if it's still 0, read its status (processing, rejected, restricted) with videos.list once quota is back.
+
+## 2026-12-08 13:45
+- U-005 (Fanum guardrail): processed and public, but 0 views at 16 h. That pattern is a Content ID or reused-content block, not a slow start. Fanum and other big-streamer clips get reposted heavily and are likely fingerprinted. Don't take Fanum clips until we know why; the user can see the claim in Studio under Content > Restrictions.
+- U-006 (IShowSpeed scooter): 1,113 views at 12 h, so big streamers aren't blocked in general.
+- Views level off at around 900–1,200 per Short by 24 h. To get past that we need a breakout. Keep picking role-reversal and setup-ruined stories.

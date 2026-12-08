@@ -1,0 +1,9 @@
+{
+ "src": "src-m00.mp4", "out": "U-010.mp4", "credit": "@cohhcarnage (Twitch)",
+ "facecam": [0,425,430,240], "game": [440,0,1480,830],
+ "teaser": {"start": 7.6, "end": 9.8, "text": "GTA 6 COPS SAID COMPLY"},
+ "keep": [[0.5, 10.6]],
+ "slowmo": {"start": 5.0, "end": 5.8, "speed": 0.5},
+ "punchlines": [{"start": 8.0, "end": 10.6, "text": "SHOCKINGLY BAD IDEA"}],
+ "volume": 1.0
+}
