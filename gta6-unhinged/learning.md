@@ -14,3 +14,7 @@
 - U-003 is slowing (874 at 8 h). Shorts decay fast, so steady posting matters more than any single clip.
 - Channel: 23 subscribers, 1,217 views. Subscribers haven't moved yet; once the queue is solid, consider an end-card or subscribe line in the comment.
 - The upload tool (Composio multipart) still worked at 21:42 after commentThreads hit quota. Uploads look like they run on a separate quota, so the comment is the step that gets queued.
+
+## 2026-12-08 01:45
+- U-003 is the first video past 1k views (1,205 at 12 h). U-004 has 903 at 8 h with 3.5% engagement, the best ratio so far.
+- U-005 (guardrail) shows 0 views at 4 h. Either the vidIQ data is stale or the video is stuck. Check it next run; if it's still 0, read its status (processing, rejected, restricted) with videos.list once quota is back.
