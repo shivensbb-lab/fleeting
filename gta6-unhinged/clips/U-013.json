@@ -1,0 +1,9 @@
+{
+ "src": "src-v03.mp4", "out": "U-013.mp4", "credit": "@EsfandTV (Twitch)",
+ "facecam": [1907,1017,653,423], "game": [480,0,1413,1013],
+ "teaser": {"start": 37.0, "end": 39.5, "text": "GTA 6 WHEELS ARE OPTIONAL"},
+ "keep": [[0.5, 5.5], [31.0, 40.0]],
+ "slowmo": {"start": 37.2, "end": 38.2, "speed": 0.5},
+ "punchlines": [{"start": 38.4, "end": 40.0, "text": "STILL DRIVABLE"}],
+ "volume": 1.0
+}
