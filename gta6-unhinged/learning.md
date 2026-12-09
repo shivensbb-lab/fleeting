@@ -31,3 +31,5 @@
 - 2026-12-08 21:45: U-007 (karma carjack) 888 views in 8h, highest VPH yet (127) — instant-karma payoffs climb fastest. U-006 scooter leads overall (1,342). Channel 23 subs / 4.7k views. U-005 still 0.
 
 - 2026-12-09 01:45: U-009 (shroud) 0 views after 4h — same pattern as U-005 (Fanum): likely a claim/block on big-creator footage. Hold off on shroud clips until it moves. U-008 stalled at ~157. U-007 slowing (907).
+
+- 2026-12-09 13:45: U-010 (Cohh tased carjack) 921 in 12h — cop/carjack payoffs keep hitting ~900+. U-009 shroud confirmed dead (1 view in 16h): skip shroud like Fanum. U-008 taxi stuck at 174 — plain crash without a setup underperforms. Morning slot (after 08:00) clears the comment backlog fine.
