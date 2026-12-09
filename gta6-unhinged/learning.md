@@ -35,3 +35,4 @@
 - 2026-12-09 13:45: U-010 (Cohh tased carjack) 921 in 12h — cop/carjack payoffs keep hitting ~900+. U-009 shroud confirmed dead (1 view in 16h): skip shroud like Fanum. U-008 taxi stuck at 174 — plain crash without a setup underperforms. Morning slot (after 08:00) clears the comment backlog fine.
 
 - 2026-12-09 17:45: U-011 (BobbyPoff side mirror, instant-karma) hit 1,268 views in 4 h — fastest start yet (422 vph). Sudden-death/karma payoffs keep winning.
+- 2026-12-09 21:45: channel 24 subs / 7,323 views. U-011 now 1,604 (top video), U-012 wheelie 861 in 4 h (287 vph) — Cohh crash/karma clips reliably reach ~900+.
