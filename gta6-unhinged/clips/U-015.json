@@ -1,0 +1,41 @@
+{
+  "src": "src-w03.mp4",
+  "out": "U-015.mp4",
+  "credit": "@CohhCarnage (Twitch)",
+  "facecam": [
+    0,
+    620,
+    590,
+    370
+  ],
+  "game": [
+    600,
+    0,
+    1960,
+    1300
+  ],
+  "teaser": {
+    "start": 9.2,
+    "end": 11.4,
+    "text": "GTA 6 STUNT JUMPS HIT DIFFERENT"
+  },
+  "keep": [
+    [
+      0.3,
+      15.1
+    ]
+  ],
+  "slowmo": {
+    "start": 9.2,
+    "end": 10.2,
+    "speed": 0.5
+  },
+  "punchlines": [
+    {
+      "start": 12.4,
+      "end": 15.1,
+      "text": "STUCK THE LANDING (ON A POLE)"
+    }
+  ],
+  "volume": 1.0
+}
