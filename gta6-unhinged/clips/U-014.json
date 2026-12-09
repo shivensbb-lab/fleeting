@@ -1,0 +1,45 @@
+{
+  "src": "src-w00.mp4",
+  "out": "U-014.mp4",
+  "credit": "@CohhCarnage (Twitch)",
+  "facecam": [
+    0,
+    620,
+    590,
+    370
+  ],
+  "game": [
+    600,
+    0,
+    1960,
+    1300
+  ],
+  "teaser": {
+    "start": 46.2,
+    "end": 48.6,
+    "text": "GTA 6 COPS DON'T BRAKE"
+  },
+  "keep": [
+    [
+      37,
+      41.8
+    ],
+    [
+      44.3,
+      55
+    ]
+  ],
+  "slowmo": {
+    "start": 46.2,
+    "end": 47.2,
+    "speed": 0.5
+  },
+  "punchlines": [
+    {
+      "start": 52.4,
+      "end": 55,
+      "text": "WASTED BY A BUMPER"
+    }
+  ],
+  "volume": 1.0
+}
