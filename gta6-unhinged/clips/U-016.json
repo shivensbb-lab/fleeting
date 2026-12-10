@@ -1,0 +1,45 @@
+{
+  "src": "src-x00.mp4",
+  "out": "U-016.mp4",
+  "credit": "@CohhCarnage (Twitch)",
+  "facecam": [
+    0,
+    620,
+    590,
+    370
+  ],
+  "game": [
+    600,
+    0,
+    1960,
+    1300
+  ],
+  "teaser": {
+    "start": 13.2,
+    "end": 15.6,
+    "text": "GTA 6 BIKES VS SUVS"
+  },
+  "keep": [
+    [
+      10.5,
+      23
+    ],
+    [
+      33.2,
+      36.6
+    ]
+  ],
+  "slowmo": {
+    "start": 13.2,
+    "end": 14.2,
+    "speed": 0.5
+  },
+  "punchlines": [
+    {
+      "start": 33.2,
+      "end": 36.6,
+      "text": "NPC RATED HIS DRIVING 1 STAR"
+    }
+  ],
+  "volume": 1.0
+}
