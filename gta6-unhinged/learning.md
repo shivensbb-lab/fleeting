@@ -37,3 +37,5 @@
 - 2026-12-09 17:45: U-011 (BobbyPoff side mirror, instant-karma) hit 1,268 views in 4 h — fastest start yet (422 vph). Sudden-death/karma payoffs keep winning.
 - 2026-12-09 21:45: channel 24 subs / 7,323 views. U-011 now 1,604 (top video), U-012 wheelie 861 in 4 h (287 vph) — Cohh crash/karma clips reliably reach ~900+.
 - 2026-12-10 13:45: every post since U-010 cleared 1,000 views within ~12 h; U-014 (cops finish the job) has the best like rate (1.4%). Morning run cleared 3 pending comments.
+- 2026-12-10 21:45: channel 25 subs / 13,149 views. U-015 stunt-jump pole best like rate yet (1.8%).
+- 2026-12-10 21:41: upload itself hit 429 "Video Uploads per day" on the shared Composio project (not just the comment quota). U-017 left queued; uploads also reset at 08:00 UTC, so the 01:41 run will likely fail too — post at 13:41.
