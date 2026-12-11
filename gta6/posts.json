@@ -339,10 +339,11 @@
     "comment": "rate this landing out of 10 👇",
     "streamer": "cohhcarnage",
     "source_url": "https://www.twitch.tv/cohhcarnage/clip/UninterestedEntertainingCheddarKappaPride-GQR6vb6HKiF_feih",
-    "status": "queued",
-    "youtube_id": null,
-    "posted_at": null,
-    "comment_id": null
+    "status": "posted",
+    "youtube_id": "0fy_YKMFXPg",
+    "posted_at": "2026-12-11T17:50:00Z",
+    "comment_id": null,
+    "pending": "comment"
   },
   {
     "id": "U-019",
