@@ -45,3 +45,4 @@
 - 2026-12-11 13:50 scout: rejected b00 (dark/menu), b01 (hallway walk), b03 (shootout), b04 (Nick stranger mission + camera on Lucia), b05 (cutscene). Took b02 → U-018 (Cohh crosswalk crash, cut before driver/tourist profanity at ~22s). Queue: 1.
 - 2026-12-11 14:05 scout 2: rejected e00 (bank heist + blood), e02 (gallery walk), e03 (YRG mission scene), e04 (shootout). Took e01 → U-019 (Cohh rooftop parachute → wasted); game crop ends at y=1230 to hide a profane cop subtitle. Queue: 2 (U-018, U-019).
 - 2026-12-11 17:41: upload of U-018 was blocked by the session's permission check (not a YouTube error); vidIQ credits are exhausted, so no scoring until the user tops up (never buy). Queue unchanged: U-018, U-019.
+- 2026-12-11 17:50: U-018 posted as 0fy_YKMFXPg on retry; comment hit quotaExceeded → pending, post after 08:00 UTC.
