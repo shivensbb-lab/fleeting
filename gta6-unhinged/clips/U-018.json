@@ -1,0 +1,12 @@
+{
+  "src": "src-b02.mp4",
+  "out": "U-018.mp4",
+  "credit": "@CohhCarnage (Twitch)",
+  "facecam": [0, 410, 600, 370],
+  "game": [600, 0, 1960, 1300],
+  "teaser": {"start": 3.4, "end": 6.0, "text": "GTA 6 CROSSWALKS ARE A TRAP"},
+  "keep": [[2.0, 20.5]],
+  "slowmo": {"start": 3.6, "end": 5.0, "speed": 0.5},
+  "punchlines": [{"start": 9.5, "end": 14.0, "text": "BOTH OF US WENT OVER THE WALL"}],
+  "volume": 1.0
+}

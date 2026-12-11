@@ -42,3 +42,4 @@
 - 2026-12-11 01:45: upload still 429 (daily video-insert cap); U-017 held for 13:41. Scout dry: penta/ishowspeed clips were missions, cutscenes or menus — rejected.
 
 - 2026-12-11 13:45: U-017 (Cohh supercar fire) posted as mctXZSeCn28 once the daily upload cap reset; comment went up too. Channel 25 subs / 15,526 views. U-015 and U-016 now ~1.2k each; growth past ~1.2k is slow for every post, so subs (not views) are the bottleneck — keep pushing comment-bait CTAs. Queue empty after this post.
+- 2026-12-11 13:50 scout: rejected b00 (dark/menu), b01 (hallway walk), b03 (shootout), b04 (Nick stranger mission + camera on Lucia), b05 (cutscene). Took b02 → U-018 (Cohh crosswalk crash, cut before driver/tourist profanity at ~22s). Queue: 1.
