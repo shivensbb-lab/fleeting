@@ -1,0 +1,12 @@
+{
+  "src": "src-e01.mp4",
+  "out": "U-019.mp4",
+  "credit": "@CohhCarnage (Twitch)",
+  "facecam": [0, 560, 580, 370],
+  "game": [640, 0, 1860, 1230],
+  "teaser": {"start": 5.8, "end": 8.6, "text": "GTA 6 ROOFTOP ESCAPE ATTEMPT"},
+  "keep": [[1.5, 14.0]],
+  "slowmo": {"start": 6.0, "end": 7.2, "speed": 0.5},
+  "punchlines": [{"start": 8.6, "end": 13.5, "text": "FREEDOM LASTED 2 SECONDS"}],
+  "volume": 1.0
+}
