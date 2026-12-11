@@ -40,3 +40,5 @@
 - 2026-12-10 21:45: channel 25 subs / 13,149 views. U-015 stunt-jump pole best like rate yet (1.8%).
 - 2026-12-10 21:41: upload itself hit 429 "Video Uploads per day" on the shared Composio project (not just the comment quota). U-017 left queued; uploads also reset at 08:00 UTC, so the 01:41 run will likely fail too — post at 13:41.
 - 2026-12-11 01:45: upload still 429 (daily video-insert cap); U-017 held for 13:41. Scout dry: penta/ishowspeed clips were missions, cutscenes or menus — rejected.
+
+- 2026-12-11 13:45: U-017 (Cohh supercar fire) posted as mctXZSeCn28 once the daily upload cap reset; comment went up too. Channel 25 subs / 15,526 views. U-015 and U-016 now ~1.2k each; growth past ~1.2k is slow for every post, so subs (not views) are the bottleneck — keep pushing comment-bait CTAs. Queue empty after this post.
