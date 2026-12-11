@@ -39,3 +39,4 @@
 - 2026-12-10 13:45: every post since U-010 cleared 1,000 views within ~12 h; U-014 (cops finish the job) has the best like rate (1.4%). Morning run cleared 3 pending comments.
 - 2026-12-10 21:45: channel 25 subs / 13,149 views. U-015 stunt-jump pole best like rate yet (1.8%).
 - 2026-12-10 21:41: upload itself hit 429 "Video Uploads per day" on the shared Composio project (not just the comment quota). U-017 left queued; uploads also reset at 08:00 UTC, so the 01:41 run will likely fail too — post at 13:41.
+- 2026-12-11 01:45: upload still 429 (daily video-insert cap); U-017 held for 13:41. Scout dry: penta/ishowspeed clips were missions, cutscenes or menus — rejected.
