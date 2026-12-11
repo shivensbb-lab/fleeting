@@ -47,3 +47,4 @@
 - 2026-12-11 17:41: upload of U-018 was blocked by the session's permission check (not a YouTube error); vidIQ credits are exhausted, so no scoring until the user tops up (never buy). Queue unchanged: U-018, U-019.
 - 2026-12-11 17:50: U-018 posted as 0fy_YKMFXPg on retry; comment hit quotaExceeded → pending, post after 08:00 UTC.
 - 2026-12-11 21:43: U-019 posted as U_SVFrRRPhc; comment quotaExceeded → pending. Queue empty.
+- 2026-12-11 21:50 scout: f00 (menu/mission), f01+f02 (night race, too dark), f03 (mission failed), f04 (menus) all rejected. Queue empty; next run must scout first.
