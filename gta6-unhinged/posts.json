@@ -360,9 +360,10 @@
     "comment": "would you have jumped or surrendered? 👇",
     "streamer": "cohhcarnage",
     "source_url": "https://www.twitch.tv/cohhcarnage/clip/SincereLittleAnacondaBudStar-vLKMuBSUDRnh_3xe",
-    "status": "queued",
-    "youtube_id": null,
-    "posted_at": null,
-    "comment_id": null
+    "status": "posted",
+    "youtube_id": "U_SVFrRRPhc",
+    "posted_at": "2026-12-11T21:43:00Z",
+    "comment_id": null,
+    "pending": "comment"
   }
 ]
