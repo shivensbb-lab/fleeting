@@ -49,3 +49,4 @@
 - 2026-12-11 21:43: U-019 posted as U_SVFrRRPhc; comment quotaExceeded → pending. Queue empty.
 - 2026-12-11 21:50 scout: f00 (menu/mission), f01+f02 (night race, too dark), f03 (mission failed), f04 (menus) all rejected. Queue empty; next run must scout first.
 - 2026-12-12 01:45 scout: g00/g01 (erobb IRL, not GTA), g02 (wheel/idle), g03 (Vinesauce jetski karma — tiny facecam, skipped per rule), g04 (Nick heli parachute, no payoff), g05 (dark night bike). No post this run (queue empty). Pending comments U-018/U-019 wait for 08:00.
+- 2026-12-12 14:20: posted pending comments on U-018/U-019; scouted h00-h05 — rejected h00 (strip club), h02/h03 (caseoh: funny but tiny facecam), h04 (fishing, no payoff), h05 (brawl). Took h01 → U-020 (Penta propane-tank explosion), posted as mh0Zf98SoSc with comment. Queue empty again.

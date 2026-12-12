@@ -1,0 +1,12 @@
+{
+  "src": "src-h01.mp4",
+  "out": "U-020.mp4",
+  "credit": "@Penta (Twitch)",
+  "facecam": [1380, 30, 530, 340],
+  "game": [0, 0, 1380, 915],
+  "teaser": {"start": 9.0, "end": 11.2, "text": "NEVER PARK NEXT TO A PROPANE TANK IN GTA 6"},
+  "keep": [[0.5, 14.5]],
+  "slowmo": {"start": 9.0, "end": 9.8, "speed": 0.5},
+  "punchlines": [{"start": 11.2, "end": 14.4, "text": "THAT ESCALATED QUICKLY"}],
+  "volume": 1.0
+}
