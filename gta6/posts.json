@@ -399,9 +399,10 @@
     "comment": "skill or luck? 👇",
     "streamer": "bobbypoffgaming",
     "source_url": "https://www.twitch.tv/bobbypoffgaming/clip/BoredFaithfulHumanOMGScoots-4SzCkA2nnTGZpF2-",
-    "status": "queued",
-    "youtube_id": null,
-    "posted_at": null,
-    "comment_id": null
+    "status": "posted",
+    "youtube_id": "P8XFvjhkhcI",
+    "posted_at": "2026-12-13T02:05:00Z",
+    "comment_id": null,
+    "pending": "comment"
   }
 ]
