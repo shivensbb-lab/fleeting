@@ -53,3 +53,5 @@
 - 2026-12-12 17:45 scout (6h window): mostly Vinesauce (tiny facecam) and erobb/caseoh (skipped). i00 YRG reckless driving rejected (runs over riders/pedestrians, small facecam). No post this run.
 - 2026-12-12 21:45 scout: Nick clips all violence vs civilians (skipped unseen); j00 Emiru (suggestive), j01 Bobby (dark club, drugs) rejected. No post. New GTA 6 clip supply is drying up on the scouted streamers — next runs should widen scout window/streamer list.
 - 2026-12-13 02:05: widened streamers.txt (+12) and scout window to 36h. Rejected k00 (penta, suggestive room), k01 (Bobby fishing, no payoff), k03 (penta on fire — kept as backup idea, not cut). Took k02 → U-021 (Bobby knife-flight plane bail), posted as P8XFvjhkhcI; comment quotaExceeded → pending. Note: scratch name k02 reused (old src-k02 symlink now points at new file; old clip already posted).
+
+- 2026-12-13T13:44 run: U-021 comment posted. U-022 (Penta on fire at gas pump, src k03) posted as Ym2koIX4LSQ. upload_local_file returns a non-string; pass the printed s3key string. Queue empty again; scouting needed next run. vidIQ still out of credits, no scoring.

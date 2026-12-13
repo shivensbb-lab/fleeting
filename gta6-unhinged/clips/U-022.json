@@ -1,0 +1,12 @@
+{
+  "src": "src-k03p.mp4",
+  "out": "U-022.mp4",
+  "credit": "@Penta (Twitch)",
+  "facecam": [1380, 30, 540, 334],
+  "game": [0, 0, 1380, 915],
+  "teaser": {"start": 9.0, "end": 11.0, "text": "HE CAUGHT FIRE NEXT TO A GTA 6 GAS PUMP"},
+  "keep": [[1.2, 13.5], [23.0, 30.0]],
+  "slowmo": {"start": 9.4, "end": 10.2, "speed": 0.5},
+  "punchlines": [{"start": 4.0, "end": 8.5, "text": "STEP 1: DON'T RUN TO THE GAS PUMPS"}, {"start": 23.2, "end": 29.9, "text": "HE'S DONE"}],
+  "volume": 1.0
+}
