@@ -58,3 +58,4 @@
 - Scout 13:41 Dec 13: queued U-023 (Bobby mini golf b2b hole in one, src m00; game box crops QR overlay and censored subs). Rejected: m01 Bobby street brawl (civilian violence), m02 Jerma (self-harm subtitle, tiny cam), Cohh finale (missions), penta 'wardrobe malfunction' (risky).
 - 2026-12-13T17:42: U-023 posted as XTxLRiOlkJk; comment quotaExceeded -> pending. Queue empty.
 - Scout 17:41 Dec 13: rejected n00 ishowspeed (suggestive room), n01 Cohh 'Priorities' (mission + pause menu), n02 YRG street (no clear payoff, wreck). Queue empty; scout wider next run.
+- 21:41 Dec 13: nothing to post (queue empty). Scouted 72h/120: pool is thin (mostly unlabeled ishowspeed/penta story clips). Rejected p00 speed taxi (no payoff), p01 speed snake-feeding-rat (animal risk), p02 kai night driving (no payoff). Idea: add more GTA-6 streamers to streamers.txt next run.
