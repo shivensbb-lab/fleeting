@@ -55,3 +55,4 @@
 - 2026-12-13 02:05: widened streamers.txt (+12) and scout window to 36h. Rejected k00 (penta, suggestive room), k01 (Bobby fishing, no payoff), k03 (penta on fire — kept as backup idea, not cut). Took k02 → U-021 (Bobby knife-flight plane bail), posted as P8XFvjhkhcI; comment quotaExceeded → pending. Note: scratch name k02 reused (old src-k02 symlink now points at new file; old clip already posted).
 
 - 2026-12-13T13:44 run: U-021 comment posted. U-022 (Penta on fire at gas pump, src k03) posted as Ym2koIX4LSQ. upload_local_file returns a non-string; pass the printed s3key string. Queue empty again; scouting needed next run. vidIQ still out of credits, no scoring.
+- Scout 13:41 Dec 13: queued U-023 (Bobby mini golf b2b hole in one, src m00; game box crops QR overlay and censored subs). Rejected: m01 Bobby street brawl (civilian violence), m02 Jerma (self-harm subtitle, tiny cam), Cohh finale (missions), penta 'wardrobe malfunction' (risky).
