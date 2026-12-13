@@ -56,3 +56,5 @@
 
 - 2026-12-13T13:44 run: U-021 comment posted. U-022 (Penta on fire at gas pump, src k03) posted as Ym2koIX4LSQ. upload_local_file returns a non-string; pass the printed s3key string. Queue empty again; scouting needed next run. vidIQ still out of credits, no scoring.
 - Scout 13:41 Dec 13: queued U-023 (Bobby mini golf b2b hole in one, src m00; game box crops QR overlay and censored subs). Rejected: m01 Bobby street brawl (civilian violence), m02 Jerma (self-harm subtitle, tiny cam), Cohh finale (missions), penta 'wardrobe malfunction' (risky).
+- 2026-12-13T17:42: U-023 posted as XTxLRiOlkJk; comment quotaExceeded -> pending. Queue empty.
+- Scout 17:41 Dec 13: rejected n00 ishowspeed (suggestive room), n01 Cohh 'Priorities' (mission + pause menu), n02 YRG street (no clear payoff, wreck). Queue empty; scout wider next run.
