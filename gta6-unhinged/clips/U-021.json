@@ -1,0 +1,12 @@
+{
+  "src": "src-k02b.mp4",
+  "out": "U-021.mp4",
+  "credit": "@BobbyPoffGaming (Twitch)",
+  "facecam": [24, 510, 356, 246],
+  "game": [440, 0, 1480, 980],
+  "teaser": {"start": 5.0, "end": 7.5, "text": "HE THREADED A PLANE BETWEEN GTA 6 SKYSCRAPERS"},
+  "keep": [[0.5, 19.3]],
+  "slowmo": {"start": 5.6, "end": 6.6, "speed": 0.5},
+  "punchlines": [{"start": 14.5, "end": 19.2, "text": "...THEN BAILED OUT ANYWAY"}],
+  "volume": 1.0
+}
