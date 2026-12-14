@@ -487,7 +487,10 @@
     "comment": "rate the landing 1-10 👇",
     "streamer": "fuslie",
     "source_url": "https://www.twitch.tv/fuslie/clip/BoxyOptimisticPineappleDogFace-VoPzJQrIh9msEDoy",
-    "status": "queued"
+    "status": "posted",
+    "youtube_id": "EkcaewT3bRQ",
+    "posted_at": "2026-12-14T17:42",
+    "pending": "comment"
   },
   {
     "id": "U-026",
@@ -506,6 +509,25 @@
     "comment": "what did he hook?? 👇",
     "streamer": "bobbypoffgaming",
     "source_url": "https://www.twitch.tv/bobbypoffgaming/clip/LightFunnyTapirPraiseIt-mrkrg57pVeqxW0AR",
+    "status": "queued"
+  },
+  {
+    "id": "U-027",
+    "file": "clips/U-027.mp4",
+    "title": "GTA 6 motorcycle physics are unreal 🏍️ #gta6 #shorts",
+    "tags": [
+      "gta 6",
+      "gta vi",
+      "fuslie",
+      "gta 6 motorcycle",
+      "gta 6 ragdoll",
+      "gta 6 funny moments",
+      "shorts"
+    ],
+    "description": "Flew over a bridge, survived, got back on the bike. Then did it again.\n\nCredit: @Fuslie (Twitch) — https://www.twitch.tv/fuslie\n\nFan page. Not affiliated with Rockstar Games. Clips are credited and edited for commentary; streamers can ask for removal any time and it will be taken down the same day.\n\n#gta6 #fuslie #gaming #funnymoments #shorts",
+    "comment": "how far did she fly? 👇",
+    "streamer": "fuslie",
+    "source_url": "https://www.twitch.tv/fuslie/clip/CoweringEnergeticSmoothieOhMyDog-EoHg6M6R6P3Le_cA",
     "status": "queued"
   }
 ]

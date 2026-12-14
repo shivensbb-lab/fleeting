@@ -1,0 +1,12 @@
+{
+  "src": "src-s00.mp4",
+  "out": "U-027.mp4",
+  "credit": "@Fuslie (Twitch)",
+  "facecam": [0, 48, 341, 500],
+  "game": [400, 0, 2160, 1430],
+  "teaser": {"start": 8.0, "end": 11.0, "text": "GTA 6 MOTORCYCLE PHYSICS ARE UNREAL"},
+  "keep": [[5.5, 16.0], [35.0, 40.5]],
+  "slowmo": {"start": 8.2, "end": 9.4, "speed": 0.5},
+  "punchlines": [{"start": 12.0, "end": 15.9, "text": "SHE SURVIVED THAT?!"}, {"start": 35.0, "end": 37.4, "text": "SO SHE GOT BACK ON..."}, {"start": 37.5, "end": 40.4, "text": "ROUND 2"}],
+  "volume": 1.0
+}
