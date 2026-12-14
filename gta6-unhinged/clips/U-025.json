@@ -1,0 +1,12 @@
+{
+  "src": "src-r01.mp4",
+  "out": "U-025.mp4",
+  "credit": "@Fuslie (Twitch)",
+  "facecam": [0, 48, 341, 500],
+  "game": [400, 0, 2160, 1430],
+  "teaser": {"start": 21.0, "end": 23.6, "text": "SHE \"LANDED\" THE PLANE IN GTA 6"},
+  "keep": [[12.5, 27.5]],
+  "slowmo": {"start": 21.5, "end": 23.0, "speed": 0.5},
+  "punchlines": [{"start": 13.0, "end": 19.0, "text": "FIRST TIME FLYING IN GTA 6"}, {"start": 23.6, "end": 27.4, "text": "PERFECT LANDING 10/10"}],
+  "volume": 1.0
+}
