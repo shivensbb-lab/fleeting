@@ -63,3 +63,4 @@
 - 13:41 Dec 14: YouTube API quotaExceeded on every call (comments, reads) though quota should have reset at 08:00 UTC: Composio's YouTube app quota is probably shared with other users. Could not post. Queued U-025 (Fuslie plane 'landing', src r01) and U-026 (Bobby boat flip, src r02). Rejected r00 Fuslie shootout (violence, dark), r03 Fuslie hitting scooter lady (civilian violence). Fuslie is a strong new source.
 - 2026-12-14T17:42: uploads via YOUTUBE_MULTIPART_UPLOAD_VIDEO still work while commentThreads (proxy and YOUTUBE_POST_COMMENT w/ channelId) are quotaExceeded. U-025 posted as EkcaewT3bRQ. Pending comments: U-023, U-024, U-025.
 - 17:41 Dec 14: queued U-027 (Fuslie motorcycle ragdoll x2, src s00). Rejected s01 Fuslie driving tutorial (weak), s02 boat ride (no payoff). Queue: U-026, U-027.
+- 2026-12-14 21:41: U-026 posted (h-_4CIgWo1A). YouTube Data API quota still exhausted for comments; 4 comments pending (U-023..U-026). Queue: U-027 only — need refill.
