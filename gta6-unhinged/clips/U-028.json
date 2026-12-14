@@ -1,0 +1,12 @@
+{
+  "src": "src-t03.mp4",
+  "out": "U-028.mp4",
+  "credit": "@Agent00 (Twitch)",
+  "facecam": [1320, 610, 600, 340],
+  "game": [0, 60, 1300, 860],
+  "teaser": {"start": 7.6, "end": 9.6, "text": "GTA 6 HELICOPTER PARKING"},
+  "keep": [[0.5, 12.5]],
+  "slowmo": {"start": 7.6, "end": 8.8, "speed": 0.5},
+  "punchlines": [{"start": 1.0, "end": 7.4, "text": "JUST PARKING AT THE AIRPORT..."}, {"start": 9.6, "end": 12.4, "text": "PARKING DENIED"}],
+  "volume": 1.0
+}
