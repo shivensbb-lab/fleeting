@@ -59,3 +59,4 @@
 - 2026-12-13T17:42: U-023 posted as XTxLRiOlkJk; comment quotaExceeded -> pending. Queue empty.
 - Scout 17:41 Dec 13: rejected n00 ishowspeed (suggestive room), n01 Cohh 'Priorities' (mission + pause menu), n02 YRG street (no clear payoff, wreck). Queue empty; scout wider next run.
 - 21:41 Dec 13: nothing to post (queue empty). Scouted 72h/120: pool is thin (mostly unlabeled ishowspeed/penta story clips). Rejected p00 speed taxi (no payoff), p01 speed snake-feeding-rat (animal risk), p02 kai night driving (no payoff). Idea: add more GTA-6 streamers to streamers.txt next run.
+- 2026-12-14T01:45: added 13 streamers to streamers.txt. U-024 (Nadia highway flip, src q00) posted as 485bc8Pv9Oo; comment pending (quota). Rejected q01 YRG boat mission, q02 crayator stealing elderly NPC's scooter (civilian violence). Pending comments: U-023, U-024. Queue empty.
