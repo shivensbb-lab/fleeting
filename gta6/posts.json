@@ -487,7 +487,10 @@
     "comment": "rate the landing 1-10 👇",
     "streamer": "fuslie",
     "source_url": "https://www.twitch.tv/fuslie/clip/BoxyOptimisticPineappleDogFace-VoPzJQrIh9msEDoy",
-    "status": "queued"
+    "status": "posted",
+    "youtube_id": "EkcaewT3bRQ",
+    "posted_at": "2026-12-14T17:42",
+    "pending": "comment"
   },
   {
     "id": "U-026",
