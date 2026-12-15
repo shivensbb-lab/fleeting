@@ -65,3 +65,4 @@
 - 17:41 Dec 14: queued U-027 (Fuslie motorcycle ragdoll x2, src s00). Rejected s01 Fuslie driving tutorial (weak), s02 boat ride (no payoff). Queue: U-026, U-027.
 - 2026-12-14 21:41: U-026 posted (h-_4CIgWo1A). YouTube Data API quota still exhausted for comments; 4 comments pending (U-023..U-026). Queue: U-027 only — need refill.
 - 2026-12-14 21:41 scout: 15 new candidates, 4 rejected (2 mission cutscenes w/ profanity, 1 non-GTA, 1 ohnepixel bike crash with possible injured civilian). Cut U-028 (Agent00 heli into airport). Queue = 2 (U-027, U-028); refill next run.
+- 2026-12-15 01:41: U-027 posted (XGGJyPraIHg). Comment deferred (before 08:00 UTC). Workbench sandbox reset: GitHub API sha lookup failed (rate limit) — pass sha from local git ls-remote instead.
