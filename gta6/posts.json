@@ -531,7 +531,10 @@
     "comment": "how far did she fly? 👇",
     "streamer": "fuslie",
     "source_url": "https://www.twitch.tv/fuslie/clip/CoweringEnergeticSmoothieOhMyDog-EoHg6M6R6P3Le_cA",
-    "status": "queued"
+    "status": "posted",
+    "youtube_id": "XGGJyPraIHg",
+    "posted_at": "2026-12-15T01:43Z",
+    "pending": "comment"
   },
   {
     "id": "U-028",
