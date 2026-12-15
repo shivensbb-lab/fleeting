@@ -1,0 +1,11 @@
+{
+  "src": "src-b01.mp4",
+  "out": "U-031.mp4",
+  "credit": "@fuslie (Twitch)",
+  "facecam": [45, 875, 430, 340],
+  "game": [480, 0, 2080, 1377],
+  "teaser": {"start": 22.0, "end": 24.5, "text": "GTA 6 NPC HAS NO RULES"},
+  "keep": [[6.0, 28.6]],
+  "punchlines": [{"start": 6.2, "end": 17.5, "text": "THIS NPC IS ON A MISSION..."}, {"start": 17.6, "end": 28.5, "text": "GAS ALL OVER THE GROUND"}],
+  "volume": 1.0
+}

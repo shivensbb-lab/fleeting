@@ -72,3 +72,4 @@
 - 2026-12-15 17:41: U-029 posted (tDA_vAEYmKA). Comments quota-blocked again (U-025, U-029 pending). Queue empty.
 - 2026-12-15 17:41 scout (leftover D3 leads, fresh dir x2): cut U-030 (Bobby pool scratch on 8-ball). Rejected: fuslie heli mission, fuslie gas-station drift (weak), fuslie bikes (no payoff), crayator heist wasted (robbery), ohnepixel strip club (sexual), ohnepixel parking lot (no payoff), fuslie Dune (non-GTA). Emoji in captions render as tofu boxes: never put emoji in clip.py text. Queue = 1.
 - 2026-12-15 21:41: posted U-030 (eY5mjjFQnYU), comment ok; U-025/U-029 comments still quotaExceeded. Queue empty.
+- 2026-12-15 night scout: rejected Bobby resort (sunbathers), Fuslie meditation (Lucia custody backstory = spoiler + fart chat), Emiru (avatar-like cam, missions), YRG thong/street fight + mission, Kai/Speed (mostly menus). Queued U-031 Fuslie gas NPC.
