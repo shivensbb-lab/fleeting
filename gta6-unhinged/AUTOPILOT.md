@@ -21,3 +21,6 @@ Branch `claude/quirky-brown-yqeldd`; stage upload files on `yt-upload-tmp` (scra
    - Add the `posts.json` entry: lowercase friend-voice title with #gta6, description (hook line, credit with channel link, fan-page line, 3-5 hashtags), tags, an honest first-comment question. Never "official", "leak", "giveaway"; title never ends on a question.
 4. **Commit and push** specs, posts.json, ledger and scoreboard (not mp4s). Delete raw source clips in the scratchpad once posted.
 5. **Report** only on the 21:41 run: one line (posted today, best video, subs). Message the user mid-day only if something broke that blocks posting.
+
+## Download rule (added 2026-12-15)
+Download every candidate into a fresh, empty folder with `yt-dlp --force-overwrites`. Before cutting, check the file's duration against `yt-dlp -j <url>`. yt-dlp silently skips a file that already exists, and an old file under a reused name once nearly got a clip credited to the wrong streamer.
