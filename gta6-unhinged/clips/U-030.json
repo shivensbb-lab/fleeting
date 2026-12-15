@@ -1,0 +1,12 @@
+{
+  "src": "src-z05.mp4",
+  "out": "U-030.mp4",
+  "credit": "@BobbyPoffGaming (Twitch)",
+  "facecam": [16, 508, 368, 256],
+  "game": [400, 30, 1500, 994],
+  "teaser": {"start": 17.0, "end": 19.0, "text": "GTA 6 POOL IS PAINFUL"},
+  "keep": [[9.0, 26.0]],
+  "slowmo": {"start": 14.5, "end": 16.5, "speed": 0.6},
+  "punchlines": [{"start": 9.2, "end": 14.4, "text": "ONE SHOT FROM WINNING..."}, {"start": 17.2, "end": 25.9, "text": "SCRATCH ON THE 8 BALL"}],
+  "volume": 1.0
+}
