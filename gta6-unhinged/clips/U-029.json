@@ -1,0 +1,12 @@
+{
+  "src": "src-y00.mp4",
+  "out": "U-029.mp4",
+  "credit": "@xQc (Twitch)",
+  "facecam": [0, 454, 396, 316],
+  "game": [420, 0, 1500, 993],
+  "teaser": {"start": 10.2, "end": 12.0, "text": "GTA 6 NIGHT LANDING"},
+  "keep": [[5.5, 15.0]],
+  "slowmo": {"start": 10.0, "end": 11.4, "speed": 0.5},
+  "punchlines": [{"start": 5.6, "end": 9.9, "text": "NIGHT FLIGHT OVER VICE CITY..."}, {"start": 12.0, "end": 14.9, "text": "THE GROUND WON"}],
+  "volume": 1.0
+}
