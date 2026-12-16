@@ -1,0 +1,12 @@
+{
+  "src": "src-g01.mp4",
+  "out": "U-035.mp4",
+  "credit": "@Jerma985 (Twitch)",
+  "facecam": [0, 853, 290, 325],
+  "game": [300, 80, 1925, 1275],
+  "teaser": {"start": 10.0, "end": 12.0, "text": "THE VAN DID A BACKFLIP"},
+  "keep": [[5.5, 15.0]],
+  "slowmo": {"start": 9.8, "end": 12.2, "speed": 0.5},
+  "punchlines": [{"start": 5.6, "end": 9.7, "text": "JUST A LITTLE NUDGE..."}, {"start": 9.8, "end": 14.9, "text": "PACKAGE DELIVERED."}],
+  "volume": 1.0
+}

@@ -91,3 +91,4 @@
 
 - 17:41 UTC Dec 16 run: post skipped, YouTube Data API quota still exhausted (403). U-033 stays first in queue; retry after 08:00 UTC.
 2026-12-16T17:49Z x8: rejected fuslie tow truck (violence vs civilian worker), fuslie compound escape (mission + profane subtitles), fuslie just-chatting (no gameplay). Queue: U-033, U-034.
+2026-12-16T21:50Z cand35/x9: kept jerma van backflip (U-035, vehicle crash). rejected: jerma crazy crash (longer cut of same moment + cops/NPC), jerma "mission accomplished" drive (nothing happens), bobby goat whisperer (dark, QR overlay, weak), jerma highway (weak replay crash). 21:41 post skipped: Data API quota still exhausted. Queue: U-033, U-034, U-035.
