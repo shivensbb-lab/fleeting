@@ -83,3 +83,4 @@
 - Subs are tiny (about 5 in a week): views are not converting. Add a follow line in the pinned comment once comment quota allows.
 - Another pipeline also posts to this channel (the lowercase titles). Check the latest upload time via yt_check before posting, so posts stay at least 2.5 h apart.
 - Channel is being renamed "Wasted Daily" (banner live; name and icon pending in Studio).
+- 2026-12-16 13:41: posted U-032 (H5t_ki3Fu1s), first lowercase-style title. All pending comments cleared (U-025, U-029, U-031). Queue empty.
