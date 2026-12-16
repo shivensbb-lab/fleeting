@@ -24,3 +24,6 @@ Branch `claude/quirky-brown-yqeldd`; stage upload files on `yt-upload-tmp` (scra
 
 ## Download rule (added 2026-12-15)
 Download every candidate into a fresh, empty folder with `yt-dlp --force-overwrites`. Before cutting, check the file's duration against `yt-dlp -j <url>`. yt-dlp silently skips a file that already exists, and an old file under a reused name once nearly got a clip credited to the wrong streamer.
+
+## Hourly check (added 2026-12-16)
+Run tools/yt_check.py in the Composio workbench (session "than"). Save a short summary to stats/<UTC time>.md only when something changed. Fold what it shows into learning.md "Performance rules", the titles of queued clips, and scout picks. No posting or commenting from the hourly check. It stays silent.

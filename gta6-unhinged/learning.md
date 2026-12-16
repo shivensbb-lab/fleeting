@@ -75,3 +75,11 @@
 - 2026-12-15 night scout: rejected Bobby resort (sunbathers), Fuslie meditation (Lucia custody backstory = spoiler + fart chat), Emiru (avatar-like cam, missions), YRG thong/street fight + mission, Kai/Speed (mostly menus). Queued U-031 Fuslie gas NPC.
 - 2026-12-16 01:41: U-031 upload blocked by the session permission check (not by YouTube); left queued. Scout: rejected Speed shower (nudity), Speed mission, Fuslie molotov mission fail, Fuslie car-at-police-station (weak). Queued U-032 Speed basketball.
 - 2026-12-16 01:50: retry allowed; posted U-031 (Lk5c07qMKfI). Comment quotaExceeded -> pending. Pending comments: U-025, U-029, U-031.
+
+## Performance rules (from yt_check, 2026-12-16)
+- Titles: lowercase, story-shaped fail lines ("tried to X in gta 6 and Y", "lost all 4 wheels in gta 6 and kept driving") hold 72-80% and pull 1-2k views. Use this shape for every new clip.
+- Avoid "He/She ... GTA 6" titles (55-57%) and the "GTA 6 X is Y" label style for low-energy clips. Quiet clips (mini golf 46%, fishing) underperform; vehicle chaos and crashes win.
+- Fresh uploads: judge by live views/hour in the first 48 h (analytics lag 2-3 days). Night-flight style clips with a slow start die (2.6 vph); open on action.
+- Subs are tiny (about 5 in a week): views are not converting. Add a follow line in the pinned comment once comment quota allows.
+- Another pipeline also posts to this channel (the lowercase titles). Check the latest upload time via yt_check before posting, so posts stay at least 2.5 h apart.
+- Channel is being renamed "Wasted Daily" (banner live; name and icon pending in Studio).
