@@ -82,6 +82,7 @@
 - Fresh uploads: judge by live views/hour in the first 48 h (analytics lag 2-3 days). Night-flight style clips with a slow start die (2.6 vph); open on action.
 - Subs are tiny (about 5 in a week): views are not converting. Add a follow line in the pinned comment once comment quota allows.
 - Another pipeline also posts to this channel (the lowercase titles). Check the latest upload time via yt_check before posting, so posts stay at least 2.5 h apart.
+- 2026-12-16 14:52: first lowercase-title upload (Speed hoop) opened at 175 views/h vs about 45/h for the best label-style title. Keep every new title lowercase and story-shaped; prefer big-name streamers (Speed, xQc, Kai) when the clip qualifies.
 - Channel is being renamed "Wasted Daily" (banner live; name and icon pending in Studio).
 - 2026-12-16 13:41: posted U-032 (H5t_ki3Fu1s), first lowercase-style title. All pending comments cleared (U-025, U-029, U-031). Queue empty.
 - 2026-12-16 scout: rejected YRG couch scene (sexual), YRG plane cabin fight (mission), Speed x3 (missions/cutscene), YRG club cutscene. Queued U-033 YRG wheelie wipeout (cropped above burned-in profane captions).
