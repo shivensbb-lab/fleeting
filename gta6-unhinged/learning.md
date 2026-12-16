@@ -90,3 +90,4 @@
 2026-12-16T17:47Z cand34: kept jerma hot dog (U-034). rejected: jerma crazy taxi (mission dialogue, censored caption), jerma comedy of errors (cop violence/robbery), fuslie airboat (mission + gore), fuslie gas (too close to U-031), fuslie GTA VI JOURNEY x4 + pacifist/just great not checked (time).
 
 - 17:41 UTC Dec 16 run: post skipped, YouTube Data API quota still exhausted (403). U-033 stays first in queue; retry after 08:00 UTC.
+2026-12-16T17:49Z x8: rejected fuslie tow truck (violence vs civilian worker), fuslie compound escape (mission + profane subtitles), fuslie just-chatting (no gameplay). Queue: U-033, U-034.
