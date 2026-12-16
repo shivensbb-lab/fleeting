@@ -1,0 +1,11 @@
+{
+  "src": "src-e01.mp4",
+  "out": "U-034.mp4",
+  "credit": "@Jerma985 (Twitch)",
+  "facecam": [0, 853, 293, 320],
+  "game": [300, 0, 1948, 1290],
+  "teaser": {"start": 12.0, "end": 14.0, "text": "THE HOT DOG DIET WORKS"},
+  "keep": [[1.0, 16.8]],
+  "punchlines": [{"start": 1.2, "end": 9.9, "text": "BOXERS. ONE HOT DOG. NO PLAN."}, {"start": 10.0, "end": 16.7, "text": "HEALTH BUFFED. HE WAS RIGHT."}],
+  "volume": 1.0
+}

@@ -87,3 +87,6 @@
 - 2026-12-16 13:41: posted U-032 (H5t_ki3Fu1s), first lowercase-style title. All pending comments cleared (U-025, U-029, U-031). Queue empty.
 - 2026-12-16 scout: rejected YRG couch scene (sexual), YRG plane cabin fight (mission), Speed x3 (missions/cutscene), YRG club cutscene. Queued U-033 YRG wheelie wipeout (cropped above burned-in profane captions).
 - 2026-12-16 15:52: Data API quota fully spent by mid-afternoon (both pipelines share it: each upload costs about 1,600 of 10,000 units). Expect about 6 uploads/day max across BOTH sessions; if an upload hits quotaExceeded, keep it queued and retry after 08:00 UTC.
+2026-12-16T17:47Z cand34: kept jerma hot dog (U-034). rejected: jerma crazy taxi (mission dialogue, censored caption), jerma comedy of errors (cop violence/robbery), fuslie airboat (mission + gore), fuslie gas (too close to U-031), fuslie GTA VI JOURNEY x4 + pacifist/just great not checked (time).
+
+- 17:41 UTC Dec 16 run: post skipped, YouTube Data API quota still exhausted (403). U-033 stays first in queue; retry after 08:00 UTC.
