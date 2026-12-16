@@ -1,0 +1,12 @@
+{
+  "src": "src-d01.mp4",
+  "out": "U-033.mp4",
+  "credit": "@YourRAGE (Twitch)",
+  "facecam": [2110, 1000, 450, 425],
+  "game": [180, 0, 1920, 1272],
+  "teaser": {"start": 16.0, "end": 18.0, "text": "THE WHEELIE ENDED BADLY"},
+  "keep": [[4.0, 21.0]],
+  "slowmo": {"start": 15.5, "end": 17.5, "speed": 0.6},
+  "punchlines": [{"start": 4.2, "end": 15.4, "text": "CLEANEST WHEELIE IN VICE CITY..."}, {"start": 15.5, "end": 20.9, "text": "...UNTIL IT WASN'T"}],
+  "volume": 1.0
+}
