@@ -1,0 +1,12 @@
+{
+  "src": "src-c05.mp4",
+  "out": "U-032.mp4",
+  "credit": "@IShowSpeed (Twitch)",
+  "facecam": [10, 460, 380, 244],
+  "game": [400, 0, 1520, 1007],
+  "teaser": {"start": 12.0, "end": 14.0, "text": "GTA 6 HAS BASKETBALL"},
+  "keep": [[5.0, 16.0]],
+  "slowmo": {"start": 12.0, "end": 13.4, "speed": 0.6},
+  "punchlines": [{"start": 5.2, "end": 11.9, "text": "SPEED FOUND A HOOP..."}, {"start": 12.0, "end": 15.9, "text": "SPLASH. CURRY WHO?"}],
+  "volume": 1.0
+}
