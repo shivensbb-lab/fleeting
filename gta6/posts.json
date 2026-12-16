@@ -490,7 +490,7 @@
     "status": "posted",
     "youtube_id": "EkcaewT3bRQ",
     "posted_at": "2026-12-14T17:42",
-    "pending": "comment"
+    "comment_id": "UgwdjTdgFrsH46QIxup4AaABAg"
   },
   {
     "id": "U-026",
@@ -574,7 +574,7 @@
     "source": "https://www.twitch.tv/xqc/clip/CleverEagerOpossumPastaThat-w6eL-q4TaQPbV8DO",
     "youtube_id": "tDA_vAEYmKA",
     "posted_at": "2026-12-15T17:43Z",
-    "pending": "comment"
+    "comment_id": "UgzFTUkegxu62K2fya14AaABAg"
   },
   {
     "id": "U-030",
@@ -614,11 +614,11 @@
     "source": "https://www.twitch.tv/fuslie/clip/UnsightlyArtsyFlamingoCoolStoryBro-Ekjhd6spniXgG9Ed",
     "youtube_id": "Lk5c07qMKfI",
     "posted_at": "2026-12-16T01:50Z",
-    "pending": "comment"
+    "comment_id": "Ugzs7KANWzU2R0orYn94AaABAg"
   },
   {
     "id": "U-032",
-    "status": "queued",
+    "status": "posted",
     "title": "found a backyard hoop in gta 6 and went full curry 🏀 #gta6",
     "description": "IShowSpeed finds a backyard hoop in GTA 6 and channels his inner Steph Curry.\n\nCredit: @IShowSpeed (Twitch) — https://www.twitch.tv/ishowspeed\n\nFan page. Not affiliated with Rockstar Games. Clips are credited and edited for commentary; streamers can ask for removal any time and it will be taken down the same day.\n\n#gta6 #ishowspeed #gaming #funnymoments #shorts",
     "tags": [
@@ -632,6 +632,9 @@
       "shorts"
     ],
     "comment": "could you hit that shot irl? 👇",
-    "source": "https://www.twitch.tv/ishowspeed/clip/PunchyArbitraryRadicchioFloof-EfjopV84E399xJzj"
+    "source": "https://www.twitch.tv/ishowspeed/clip/PunchyArbitraryRadicchioFloof-EfjopV84E399xJzj",
+    "youtube_id": "H5t_ki3Fu1s",
+    "posted_at": "2026-12-16T13:44Z",
+    "comment_id": "Ugx9UhydkTs1GQrSQtB4AaABAg"
   }
 ]
