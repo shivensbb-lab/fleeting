@@ -97,3 +97,5 @@
 - 2026-12-17 13:41 run: posted U-033 (Htik1WpjdG4) + comment. Queue: U-034, U-035 (staged).
 2026-12-17T14:05Z cand36/x10: kept jerma scooter into orbit (U-036). Skipped fuslie strip/club clips (sexual), stripper/clerb titles. Queue: U-034, U-035, U-036.
 - 2026-12-17 15:52: U-033 (skill-then-fail wheelie, 'held X for 12 seconds… then ate the pavement') hit 220 views/h at 2 h, the best opening yet. 'Build-up then wipeout' with a number in the title is the strongest pattern so far; favour clips with a clear skill streak that ends in a crash.
+- 2026-12-17 17:41 run: posted U-034 (39CVa4oUax4) + comment. U-033 at 658 views/3 h. Queue: U-035, U-036.
+2026-12-17T17:55Z x10: kept jerma scooter rental skip + curb launch (U-037). Note: U-036/U-037 are both Jerma scooter clips; if a different clip gets queued, post it between them. Queue: U-035, U-036, U-037.

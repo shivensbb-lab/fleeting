@@ -1,0 +1,12 @@
+{
+  "src": "src-s01.mp4",
+  "out": "U-037.mp4",
+  "credit": "@Jerma985 (Twitch)",
+  "facecam": [0, 707, 330, 385],
+  "game": [360, 60, 1900, 1380],
+  "teaser": {"start": 15.5, "end": 17.5, "text": "SKIPPED THE $10 RENTAL"},
+  "keep": [[10.0, 20.3]],
+  "slowmo": {"start": 15.0, "end": 17.0, "speed": 0.5},
+  "punchlines": [{"start": 10.1, "end": 14.9, "text": "WHO PAYS $10 FOR A SCOOTER?"}, {"start": 15.0, "end": 20.2, "text": "KARMA SENT THE INVOICE."}],
+  "volume": 1.0
+}
