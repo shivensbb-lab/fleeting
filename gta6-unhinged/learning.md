@@ -94,3 +94,5 @@
 2026-12-16T21:50Z cand35/x9: kept jerma van backflip (U-035, vehicle crash). rejected: jerma crazy crash (longer cut of same moment + cops/NPC), jerma "mission accomplished" drive (nothing happens), bobby goat whisperer (dark, QR overlay, weak), jerma highway (weak replay crash). 21:41 post skipped: Data API quota still exhausted. Queue: U-033, U-034, U-035.
 2026-12-17T01:45Z 01:41 run: post skipped, Data API quota still exhausted (resets 08:00 UTC). Queue at 3 (U-033, U-034, U-035), no scouting needed.
 - 2026-12-17 08:52: confirmed after 19 h: lowercase story title (U-032) holds 60 views/h vs 15-26/h for label-style uploads of similar age; 7-day top 4 are all lowercase story titles with 64-78% watched. Rule stands. Subs flat at 29, so conversion (follow line in pinned comment) is the next lever.
+- 2026-12-17 13:41 run: posted U-033 (Htik1WpjdG4) + comment. Queue: U-034, U-035 (staged).
+2026-12-17T14:05Z cand36/x10: kept jerma scooter into orbit (U-036). Skipped fuslie strip/club clips (sexual), stripper/clerb titles. Queue: U-034, U-035, U-036.
