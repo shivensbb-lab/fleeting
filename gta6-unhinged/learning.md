@@ -100,3 +100,4 @@
 - 2026-12-17 17:41 run: posted U-034 (39CVa4oUax4) + comment. U-033 at 658 views/3 h. Queue: U-035, U-036.
 2026-12-17T17:55Z x10: kept jerma scooter rental skip + curb launch (U-037). Note: U-036/U-037 are both Jerma scooter clips; if a different clip gets queued, post it between them. Queue: U-035, U-036, U-037.
 - 2026-12-17 18:52: Data API quota exhausted again (403) after 2 uploads by this pipeline plus the other pipeline's use. The 21:41 post will likely be skipped; next post window after 08:00 UTC Dec 18.
+- 21:41 UTC Dec 17 run: post skipped, Data API quota still exhausted (403). Queue U-035, U-036, U-037 all staged; retry after 08:00 UTC.
