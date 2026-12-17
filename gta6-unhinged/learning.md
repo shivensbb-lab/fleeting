@@ -99,3 +99,4 @@
 - 2026-12-17 15:52: U-033 (skill-then-fail wheelie, 'held X for 12 seconds… then ate the pavement') hit 220 views/h at 2 h, the best opening yet. 'Build-up then wipeout' with a number in the title is the strongest pattern so far; favour clips with a clear skill streak that ends in a crash.
 - 2026-12-17 17:41 run: posted U-034 (39CVa4oUax4) + comment. U-033 at 658 views/3 h. Queue: U-035, U-036.
 2026-12-17T17:55Z x10: kept jerma scooter rental skip + curb launch (U-037). Note: U-036/U-037 are both Jerma scooter clips; if a different clip gets queued, post it between them. Queue: U-035, U-036, U-037.
+- 2026-12-17 18:52: Data API quota exhausted again (403) after 2 uploads by this pipeline plus the other pipeline's use. The 21:41 post will likely be skipped; next post window after 08:00 UTC Dec 18.
