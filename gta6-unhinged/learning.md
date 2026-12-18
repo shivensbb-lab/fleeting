@@ -79,6 +79,9 @@
 ## Performance rules (from yt_check, 2026-12-16)
 - Titles: lowercase, story-shaped fail lines ("tried to X in gta 6 and Y", "lost all 4 wheels in gta 6 and kept driving") hold 72-80% and pull 1-2k views. Use this shape for every new clip.
 - Avoid "He/She ... GTA 6" titles (55-57%) and the "GTA 6 X is Y" label style for low-energy clips. Quiet clips (mini golf 46%, fishing) underperform; vehicle chaos and crashes win.
+- (user, 2026-12-18) Week of Dec 9-15: 22,231 views, +6 subs. Best: "threaded a plane between gta 6 skyscrapers" 1,979 views, 64%. Weakest: "She landed the plane in GTA 6" 290 views, 57%.
+- Titles: always a first-person story ("threaded a plane...", "my gta 6 supercar caught fire..."). Never "GTA 6 X gone wrong", never third person ("He/She...", "jerma tried...").
+- Payoff in the first 2 seconds: the teaser must open on the peak moment itself (crash, flip, launch) from frame 1, at most 2.0 s long. Mini golf held only 47% because nothing happened up front.
 - Fresh uploads: judge by live views/hour in the first 48 h (analytics lag 2-3 days). Night-flight style clips with a slow start die (2.6 vph); open on action.
 - Subs are tiny (about 5 in a week): views are not converting. Add a follow line in the pinned comment once comment quota allows.
 - Another pipeline also posts to this channel (the lowercase titles). Check the latest upload time via yt_check before posting, so posts stay at least 2.5 h apart.
