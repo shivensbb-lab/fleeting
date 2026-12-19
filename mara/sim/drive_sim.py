@@ -173,28 +173,11 @@ def simulate_drive(data, guests, policy, month=8, start_hour=6.25, hours=3.5, ha
 
         min_app = _f(row, "MinApproachVehicle_m")
         distance = max(min_app * policy.approach_factor, 3.0)
-        breach = distance < min_app - 0.01 or vehicles >= CONSERVANCY_VEHICLE_CAP
-        closeness = max(0.0, (min_app - distance) / min_app)
-        stress = _f(row, "StressSensitivity") * (0.6 * closeness + 0.08 * vehicles + 0.4 * policy.noise)
-        stress *= 1.3 - hab
-        stress = min(stress, 1.0)
-
-        if stress > 0.8:
-            outcome, keep = "fled", 0.3
-        elif stress > 0.6:
-            outcome, keep = "moved_off", 0.6
-        else:
-            outcome, keep = "stayed", 1.0
-        proximity = min(1.3, max(0.6, (2 * min_app) / max(distance, 1.0) * 0.65))
-        light = 1.2 if (start_hour + minute / 60) < 8 or (start_hour + minute / 60) > 17 else 1.0
-        value = base * bmult * proximity * light * keep / (1 + 0.08 * vehicles)
-
-        # Habituation drifts: stress erodes it, calm sightings slowly restore it
-        if stress > 0.3:
-            hab -= 0.12 * stress
-        else:
-            hab += 0.02
-        habituation[name] = min(1.0, max(0.05, hab))
+        breach = is_breach(distance, min_app, vehicles)
+        stress = disturbance_stress(_f(row, "StressSensitivity"), hab, distance, min_app, vehicles, policy.noise)
+        outcome, keep = sighting_outcome(stress)
+        value = sighting_value(base, bmult, distance, min_app, start_hour + minute / 60, keep, vehicles)
+        habituation[name] = habituation_after(hab, stress)
 
         res.breaches += int(breach)
         res.stressed += int(stress > 0.6)
@@ -211,9 +194,8 @@ STAR_SPREAD = 2.5     # how quickly stars move away from 3 as satisfaction chang
 
 def score_guest(data, gr, res, policy, hours):
     sat = guest_satisfaction(data, gr, res, policy, hours)
-    stars = 1.0 + 4.0 / (1.0 + math.exp(-(sat - STAR_MIDPOINT) / STAR_SPREAD))
-    tip = _f(gr, "TipBaseUSD") * max(0.0, (stars - 2.5) / 2.0)
-    return round(stars, 2), round(tip, 2)
+    stars = stars_from_satisfaction(sat)
+    return round(stars, 2), round(tip_usd(_f(gr, "TipBaseUSD"), stars), 2)
 
 
 def guest_satisfaction(data, gr, res, policy, hours):
@@ -226,15 +208,11 @@ def guest_satisfaction(data, gr, res, policy, hours):
             continue
         row = data["fauna"][s.species]
         w = _f(gr, "BirdWeight") if row["Tier"] == "Bird" else _f(gr, "SightingWeight")
-        v = s.value / 100.0 * w
         bmult = _f(data["behaviour"][s.behaviour], "ValueMultiplier")
-        v += (bmult - 1.0) * 0.15 * _f(gr, "BehaviourWeight")
-        if s.species in wish and s.species not in seen:
-            v *= 1.6
-        v /= 1 + seen.get(s.species, 0)  # the third impala herd of the morning adds little
-        v -= 0.03 * s.vehicles * _f(gr, "CrowdPenalty")
-        v += 0.06 * policy.interpretation_skill * _f(gr, "InterpretationWeight")
-        v += 0.05 * _f(gr, "PhotoWeight") * (1.0 if s.outcome == "stayed" else 0.0) * min(1.0, bmult - 0.5)
+        v = guest_sighting_delta(s.value, w, bmult, _f(gr, "BehaviourWeight"),
+                                 s.species in wish and s.species not in seen, seen.get(s.species, 0), s.vehicles,
+                                 _f(gr, "CrowdPenalty"), policy.interpretation_skill, _f(gr, "InterpretationWeight"),
+                                 _f(gr, "PhotoWeight"), s.outcome == "stayed")
         if row["ThreatLevel"] in DANGEROUS and s.distance_m < 15:
             fear += 0.15
         sat += v
@@ -242,14 +220,9 @@ def guest_satisfaction(data, gr, res, policy, hours):
         longest_gap = max(longest_gap, s.minute - last_minute)
         last_minute = s.minute
     longest_gap = max(longest_gap, hours * 60 - last_minute)
-    patience = _f(gr, "PatienceMinutes")
-    if longest_gap > patience:
-        sat -= 0.25 * (longest_gap - patience) / 30.0
-    sat -= _f(gr, "BaseFear") * fear * 2.0
-    sat -= 0.12 * res.breaches * _f(gr, "InterpretationWeight")  # guests notice rule-breaking
-    sat -= 0.2 * sum(1 for s in res.sightings if s.outcome == "fled")  # watching an animal bolt from you
-    sat -= 0.3 * _f(gr, "ComfortWeight") * policy.noise  # revving, rough fast driving, shouting
-    sat -= 1.0 * _f(gr, "ComfortWeight") * res.rain       # wet, cold, stuck in mud
+    sat += guest_drive_end_delta(longest_gap, _f(gr, "PatienceMinutes"), _f(gr, "BaseFear"), fear, res.breaches,
+                                 _f(gr, "InterpretationWeight"), sum(1 for s in res.sightings if s.outcome == "fled"),
+                                 _f(gr, "ComfortWeight"), policy.noise, res.rain)
     return sat
 
 
@@ -265,6 +238,87 @@ def season(data, guests, policy, month=8, days=30, seed=0):
             log.append((day, start, stars, tips, r.breaches, r.stressed, len([s for s in r.sightings if s.value])))
     return log, hab
 
+
+
+# ---- Core maths -------------------------------------------------------------------------------------------
+# Pure functions, mirrored 1:1 in C++ (unreal/Source/MaraCore/Public/MaraScoring.h). If you change one,
+# change both and regenerate the shared test vectors: python mara/sim/make_test_vectors.py
+
+def is_breach(distance_m, min_approach_m, vehicles):
+    return distance_m < min_approach_m - 0.01 or vehicles >= CONSERVANCY_VEHICLE_CAP
+
+
+def disturbance_stress(sensitivity, habituation, distance_m, min_approach_m, vehicles, noise):
+    """0..1 stress an animal takes from one vehicle visit."""
+    closeness = max(0.0, (min_approach_m - distance_m) / min_approach_m)
+    stress = sensitivity * (0.6 * closeness + 0.08 * vehicles + 0.4 * noise)
+    stress *= 1.3 - habituation
+    return min(max(stress, 0.0), 1.0)
+
+
+def sighting_outcome(stress):
+    """(outcome, fraction of the sighting's value kept)."""
+    if stress > 0.8:
+        return "fled", 0.3
+    if stress > 0.6:
+        return "moved_off", 0.6
+    return "stayed", 1.0
+
+
+def sighting_value(base, behaviour_mult, distance_m, min_approach_m, hour, keep, vehicles):
+    proximity = min(1.3, max(0.6, (2 * min_approach_m) / max(distance_m, 1.0) * 0.65))
+    light = 1.2 if hour < 8 or hour > 17 else 1.0
+    return base * behaviour_mult * proximity * light * keep / (1 + 0.08 * vehicles)
+
+
+def habituation_after(habituation, stress):
+    """Stress erodes habituation; calm sightings slowly restore it."""
+    h = habituation - 0.12 * stress if stress > 0.3 else habituation + 0.02
+    return min(1.0, max(0.05, h))
+
+
+def stars_from_satisfaction(sat):
+    return 1.0 + 4.0 / (1.0 + math.exp(-(sat - STAR_MIDPOINT) / STAR_SPREAD))
+
+
+def tip_usd(tip_base, stars):
+    return tip_base * max(0.0, (stars - 2.5) / 2.0)
+
+
+def fault_chance(base_per_100km, km, rough_mult=1.0, mud_mult=1.0, skipped_check_mult=1.0, reliability=1.0):
+    """Probability of at least one occurrence of a fault over `km` (Poisson)."""
+    # reliability 0.92 (the hero 4x4) is the 1x reference; 0.94 -> 0.75x, 0.88 -> 1.5x
+    reliability_mult = max(0.1, (1.0 - reliability) / 0.08)
+    lam = base_per_100km * km / 100.0 * rough_mult * mud_mult * skipped_check_mult * reliability_mult
+    return 1.0 - math.exp(-lam)
+
+
+def guest_sighting_delta(value, weight, behaviour_mult, behaviour_weight, first_wishlist_sighting, times_seen_before,
+                         vehicles, crowd_penalty, interpretation_skill, interpretation_weight, photo_weight, stayed):
+    """Satisfaction one guest gets from one sighting."""
+    v = value / 100.0 * weight
+    v += (behaviour_mult - 1.0) * 0.15 * behaviour_weight
+    if first_wishlist_sighting:
+        v *= 1.6
+    v /= 1 + times_seen_before  # the third impala herd of the morning adds little
+    v -= 0.03 * vehicles * crowd_penalty
+    v += 0.06 * interpretation_skill * interpretation_weight
+    v += 0.05 * photo_weight * (1.0 if stayed else 0.0) * min(1.0, behaviour_mult - 0.5)
+    return v
+
+
+def guest_drive_end_delta(longest_gap_min, patience_min, base_fear, fear, breaches, interpretation_weight, fled,
+                          comfort_weight, noise, rain):
+    """End-of-drive adjustments: boredom, fear, rule-breaking seen, animals bolting, rough driving, weather."""
+    d = 0.0
+    if longest_gap_min > patience_min:
+        d -= 0.25 * (longest_gap_min - patience_min) / 30.0
+    d -= base_fear * fear * 2.0
+    d -= 0.12 * breaches * interpretation_weight
+    d -= 0.2 * fled
+    d -= 0.3 * comfort_weight * noise
+    d -= 1.0 * comfort_weight * rain
+    return d
 
 def _mean(xs):
     xs = list(xs)
