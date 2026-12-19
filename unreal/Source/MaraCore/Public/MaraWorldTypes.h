@@ -7,9 +7,9 @@
 UENUM(BlueprintType)
 enum class EMaraActivity : uint8
 {
-	Drive,  // in the vehicle (1 real min = 6 game min)
+	Drive,  // in the vehicle
 	Foot,   // on foot outside camp
-	Camp    // around camp (1 real min = 12 game min)
+	Camp    // around camp (the clock runs at 144x everywhere: a day is 10 real minutes; fatigue differs)
 };
 
 UENUM(BlueprintType)

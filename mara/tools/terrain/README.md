@@ -51,7 +51,7 @@ them share one height encoding (1350–2280 m). Neighbouring edges are therefore
 local space: run `mara_import_rivers.build(..., clear=False)` for each tile after the first.
 
 ```bash
-python build_mara_terrain.py --out ./out --world-tiles 2,3 3,3 4,3 2,4 3,4 4,4 2,5 3,5 4,5   # 3x3 phase 1
+python build_mara_terrain.py --out ./out --world-tiles 3,3 4,3 5,3 3,4 4,4 5,4 3,5 4,5 5,5   # 3x3 phase 1 (camp + Crossing Day)
 python build_mara_terrain.py --out ./out --world-tiles all                                    # all 81 (~160 MB)
 ```
 

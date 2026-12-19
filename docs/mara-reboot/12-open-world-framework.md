@@ -40,8 +40,8 @@ save point, which fits the "sleep ends the day" rule. An autosave for crashes ca
 |---|---|---|
 | 05:30 | Wake (or 08:00 after a collapse: `bMissedMorning`, and Mama Njeri covers your drive) | `OnNewDay(Day, bMissedMorning)` |
 | Each game hour | Schedule hooks: booking board, radio chatter, animal routines | `OnHour(Hour)` |
-| Driving | 1 real min = 6 game min; fatigue +0.06/h | `SetActivity(Drive)` |
-| In camp | 1 real min = 12 game min; fatigue +0.035/h | `SetActivity(Camp)` |
+| Driving | Clock at 144× (a day = 10 real min); fatigue +0.06/h | `SetActivity(Drive)` |
+| In camp | Same clock speed; fatigue +0.035/h | `SetActivity(Camp)` |
 | Jobs that take time | Tyre change, workshop, waiting at a crossing | `AdvanceMinutes(n)` |
 | After each drive | Average guest stars feed your **performance**, not your wallet | `RecordDrive(avgStars)` |
 | Rule broken | Fine off your next pay; serious ones block raises and exams | `AddFine(kes)`, `RecordSeriousBreach()` |
@@ -49,6 +49,24 @@ save point, which fits the "sleep ends the day" rule. An autosave for crashes ca
 | 23:00 | Saitoti and the HUD tell you to go to bed | `OnLateNight` |
 | 20:00 onward, at a bed | **Sleep** ends the day: pay (if it's the last day of the month), raises, area unlocks, save | `TryGoToBed(true)` → `OnPayday`, `OnAreaUnlocked`, `OnNewDay` |
 | 02:00, or fatigue reaches 1 | You fall asleep where you are and miss the morning drive | `OnCollapsed` → day ends anyway |
+
+### Time, distance and no fast travel (Shiv: 10-minute days, no fast travel)
+
+The clock runs at **144×** in every activity (`RealMinutesPerGameDay` = 10), so the vehicle drives at real speed while
+the clock runs fast:
+
+| | Game time | Real time | Distance at 40 km/h on a track |
+|---|---|---|---|
+| Morning drive 06:15–09:45 | 3 h 30 | **~1.5 min** | **~1 km** |
+| Waking day 05:30–22:00 | 16 h 30 | ~6.9 min | ~4.6 km |
+| A whole 24 h | 24 h | 10 min | ~6.7 km |
+| Camp → Crossing Day tile (~13 km) | **~2 days** | ~20 min | 13 km |
+
+With no fast travel, a game drive only reaches about 1 km from camp, and the Crossing Day site is a two-day trip.
+**This needs Shiv's call (asked):** did "10 min" mean **10 real minutes per game day** (built, as above) or **10
+real minutes per game hour**? The second is 6× (`RealMinutesPerGameDay` = 240), which the earlier docs used for
+driving: a morning drive lasts ~35 real minutes and reaches ~20 km, and Crossing Day is a morning's drive from camp.
+Changing it is one setting; the code and tests handle both.
 
 **Fatigue matters:** `GetSpottingMultiplier()` (1.0 rested, ~0.75 at the end of a normal day, 0.55 exhausted)
 scales your spotting range and how quickly animals are noticed. Short nights carry tiredness into the next day.
@@ -88,8 +106,10 @@ row  col: 0   1   2   3   4   5   6   7   8
   call from Mama Njeri, then a fine after a few game minutes if you stay.
 - **Off the map** (`OnLeftMap`): turn the vehicle back with a "track ends" moment.
 - **Check before placing content:** the area boundaries are approximate, the conservancy names are fictional, the
-  camp location is a placeholder, and the **Kenya–Tanzania border in the bottom rows must be checked against a
-  boundary map**.
+  **Kenya–Tanzania border in the bottom rows must be checked against a boundary map**.
+- **Ridge Camp** (where you wake and sleep) is on the river at Landscape-grid local (39,884.47 m, 31,052.68 m), in
+  cell (5,3) of the home area: setting `CampGridLocalCm`. The reserve (Talek & central plains) is just across the
+  water in row 4.
 
 ## 6. Wildlife across days
 

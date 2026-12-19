@@ -20,7 +20,10 @@ EARLIEST_BED_MINUTE = 20 * 60      # the tent bed is offered from 20:00; before 
 LATE_MINUTE = 23 * 60              # guide starts yawning; the HUD nags
 COLLAPSE_MINUTE = 26 * 60          # 02:00: you fall asleep wherever you are
 COLLAPSE_WAKE_MINUTE = 8 * 60      # ...and wake at 08:00, too late for the morning drive
-TIME_SCALE = {"drive": 6.0, "foot": 6.0, "camp": 12.0}   # game minutes per real minute
+# Shiv: an in-game day (24 h) lasts 10 real minutes, whatever you're doing. No fast travel.
+DAY_LENGTH_REAL_MINUTES = 10.0
+TIME_SCALE_ALL = 1440.0 / DAY_LENGTH_REAL_MINUTES   # 144 game minutes per real minute
+TIME_SCALE = {"drive": TIME_SCALE_ALL, "foot": TIME_SCALE_ALL, "camp": TIME_SCALE_ALL}
 
 # ---- fatigue (0 rested .. 1 exhausted) -----------------------------------------------------------------------------
 FATIGUE_PER_HOUR = {"drive": 0.06, "foot": 0.07, "camp": 0.035}
@@ -28,7 +31,10 @@ RECOVERY_PER_HOUR = 0.14           # 7 h of sleep clears ~0.98
 COLLAPSE_FATIGUE = 1.0
 
 
-def time_scale(activity):
+def time_scale(activity, day_length_real_minutes=None):
+    """Game minutes per real minute. The day length is a project setting (default 10 real minutes per 24 h)."""
+    if day_length_real_minutes is not None:
+        return 1440.0 / day_length_real_minutes
     return TIME_SCALE[activity]
 
 
@@ -108,6 +114,12 @@ def raise_earned(avg_stars, serious_breaches):
 
 def can_sit_exam(days_in_grade, avg_stars, serious_breaches, req_days, req_stars, req_max_breaches):
     return days_in_grade >= req_days and avg_stars >= req_stars - 1e-9 and serious_breaches <= req_max_breaches
+
+
+# ---- camp ----
+# Ridge Camp sits on the river (Shiv): north bank of the large river through home cell (5,3), ~150 m from the
+# channel, conservancy side; the reserve (Talek & central plains) is across the water. 35.1582 E, 1.4235 S.
+CAMP_LOCAL_CM = (3988447.0, 3105268.0)
 
 
 # ---- areas ------------------------------------------------------------------------------------------------------------

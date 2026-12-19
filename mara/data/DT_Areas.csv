@@ -1,5 +1,5 @@
 Name,DisplayName,Kind,Cells,UnlockRank,UnlockDay,UnlockCommunityGoodwill,OffRoadAllowed,NightDrivesAllowed,Notes
-HomeConservancy,Olare Ridge Conservancy (home),Conservancy,4-5/2-3,0,0,0,true,true,"Fictional conservancy around the camp; placeholder location until the camp spot is decided"
+HomeConservancy,Olare Ridge Conservancy (home),Conservancy,4-5/2-3,0,0,0,true,true,"Fictional conservancy around Ridge Camp, which sits on the north bank of the river in cell (5,3)"
 TalekCentral,Talek & central plains,Reserve,2-5/4-4,1,0,0,false,false,"Contains the Crossing Day tile (3,4). Crossing Day itself is a mentored trip before this opens"
 MusiaraNorth,Musiara & the northern river,Reserve,2-3/2-3,1,14,0,false,false,"Northern Mara River crossings"
 EasternConservancies,Eastern conservancies (neighbours),Partner,6-8/0-4,1,21,0.3,true,true,"Other operators' land: visits by reciprocal agreement. Fictional, no real conservancy names"

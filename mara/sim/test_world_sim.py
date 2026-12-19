@@ -35,6 +35,18 @@ def test_bed_only_ends_the_day_in_the_evening():
     assert w.nap(0.5, 60) < 0.5
 
 
+def test_a_day_lasts_ten_real_minutes():
+    for act in ("drive", "foot", "camp"):
+        assert math.isclose(1440 / w.time_scale(act), 10.0)
+    assert math.isclose(w.time_scale("drive", 240.0), 6.0)   # the other reading: 10 real minutes per game hour
+
+
+def test_camp_is_on_the_river_in_the_home_area():
+    cell = w.cell_from_local_cm(*w.CAMP_LOCAL_CM)
+    home = next(a for a in w.load_areas() if a["Name"] == "HomeConservancy")
+    assert cell == (5, 3) and cell in w.parse_cells(home["Cells"])
+
+
 def test_calendar_and_payday():
     assert w.date_from_day(1)[1:3] == (8, 14)           # Crossing Day, 14 August
     assert w.date_from_day(18)[1:3] == (8, 31) and w.is_payday(18)

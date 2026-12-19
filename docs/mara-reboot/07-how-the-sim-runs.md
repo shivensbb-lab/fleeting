@@ -20,8 +20,10 @@ job done well.
 
 ## 2. Home: the camp
 
-**Working name: "Ridge Camp"** (placeholder; check the final name isn't a real Mara camp before using it), on the
-fictional **Olare Ridge Conservancy**. It's modelled on the *type* of camp found in the real northern conservancies:
+**Working name: "Ridge Camp"** (check the final name isn't a real Mara camp before using it), on the
+fictional **Olare Ridge Conservancy**. **It sits on the river** (Shiv): the north bank of the big river through home
+cell (5,3), about 150 m back from the water, at 35.1582 °E, 1.4235 °S, with the reserve across the river (doc 12 §5).
+ It's modelled on the *type* of camp found in the real northern conservancies:
 
 - **10 guest tents** on raised wooden decks along a lugga edge: canvas walls, en-suite bucket or hot showers, a
   verandah facing the plains.
@@ -231,8 +233,8 @@ Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 0
 
 **A day:** the loop in GDD 07 §7.2. The morning drive is 06:15–09:45; the midday break covers the workshop, journal,
 study and chatting with guests; the afternoon drive runs 16:00–18:30; then the sundowner, dinner, the night drive
-(conservancy only) and askari escorts. Time runs about 1 real minute = 6 game minutes while driving and skips during
-downtime.
+(conservancy only) and askari escorts. **Shiv: an in-game day lasts 10 real minutes** (the clock runs at 144× in
+every activity; a project setting), and there is **no fast travel**. See doc 12 §3 for what that means for driving.
 
 **The calendar** (weights in `mara/data/DT_Seasonality.csv`):
 

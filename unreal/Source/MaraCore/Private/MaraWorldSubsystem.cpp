@@ -122,7 +122,8 @@ bool UMaraWorldSubsystem::Tick(float DeltaSeconds)
 	{
 		return true;
 	}
-	AdvanceMinutes(DeltaSeconds / 60.f * (float)MaraWorld::TimeScale(ToCore(State.Activity)));
+	const double Scale = MaraWorld::TimeScale(ToCore(State.Activity), UMaraSettings::Get()->RealMinutesPerGameDay);
+	AdvanceMinutes(DeltaSeconds / 60.f * (float)Scale);
 	return true;
 }
 

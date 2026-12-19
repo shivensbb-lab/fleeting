@@ -83,7 +83,7 @@ fit together exactly:
 ```bash
 cd mara/tools/terrain
 # Phase 1: the 3x3 block around Crossing Day (23 km square)
-python build_mara_terrain.py --out ./out --world-tiles 2,3 3,3 4,3 2,4 3,4 4,4 2,5 3,5 4,5
+python build_mara_terrain.py --out ./out --world-tiles 3,3 4,3 5,3 3,4 4,4 5,4 3,5 4,5 5,5
 # Everything
 python build_mara_terrain.py --out ./out --world-tiles all
 ```
@@ -115,7 +115,7 @@ stuff is plausible, not surveyed.
 
 | Phase | What | Rough time |
 |---|---|---|
-| **OW-1** | 3×3 tiles (23 km) around Crossing Day; World Partition; drive from camp to the crossing and back; save/load | 3–4 weeks |
+| **OW-1** | 3×3 tiles (23 km): cols 3–5, rows 3–5, holding the camp and Crossing Day; World Partition; drive from camp to the crossing and back; save/load | 3–4 weeks |
 | **OW-2** | Daily loop: booking board, morning/afternoon drives, free midday, night at camp; fuel and fatigue | 3 weeks |
 | **OW-3** | Living world: territories, the event scheduler, off-screen animal simulation, rival guides on the radio | 4–6 weeks |
 | **OW-4** | Full 9×9 map, migration over the season, more crossing sites, side work (ranger calls, research, photo jobs) | 6+ weeks |
@@ -124,10 +124,11 @@ stuff is plausible, not surveyed.
 Crossing Day stays the first thing built (doc 05). It's the quality bar, and the open world reuses everything in it:
 the vehicle, the guests, the sighting scoring, the radio and the dialogue table.
 
-## 8. Still to decide (Shiv)
+## 8. Decided (Shiv)
 
-- **Where the camp is.** It's a placeholder on the fictional Olare Ridge Conservancy, north-east of the reserve. The
-  phase-1 3×3 block assumes the camp sits within ~10 km of Crossing Day; if it's further away, the block moves.
-- **Fast travel?** A real guide can't teleport. Options: none, or "skip the drive home" once you've driven a
-  route before.
-- **Time scale.** Doc 07 has 1 real minute = 6 game minutes while driving. Open-world days may want a slider.
+- **The camp is on the river:** Ridge Camp sits on the north bank of the big river in cell (5,3), ~13 km east-north-east
+  of the Crossing Day tile, with the reserve across the water. The phase-1 3×3 block is therefore **cols 3–5, rows
+  3–5** (it holds both the camp and the Crossing Day tile).
+- **No fast travel.** Every trip is driven.
+- **A day lasts 10 real minutes** (setting `RealMinutesPerGameDay`). Doc 12 §3 lists what this means for driving
+  distances and the open question that comes with it.
