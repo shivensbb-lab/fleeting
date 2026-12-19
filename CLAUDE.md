@@ -24,7 +24,13 @@ Shiv's PC):
    Editor*) and, for gameplay changes, a Play-In-Editor run.
 3. **Keeps Shiv's rules on top.** If the skill says otherwise, his standing rules (`.claude/skills/mara-gamedev/SKILL.md`)
    and the sandbox tests win. The skill doesn't get to buy, sign up, accept licences or push anywhere but the branch.
-4. **Doesn't use `game-loop`, `prototype-fast` or `game-jam`** (the `workflows` bundle, not installed). They take
+4. **Puts `game-visuals` at the core.** Every MARA task that touches the look (lighting, Lumen with hardware ray
+   tracing, DLSS, sky and sun, materials, water, dust and rain, atmosphere, the placeholder demo) starts from the
+   `game-visuals` skill (in the `disciplines` plugin), together with the router and the other skills that fit, never
+   instead of them. It must keep Shiv's "ray tracing and DLSS" requirement: verify hardware RT is really running (RHI,
+   settings, a GPU capture), not just a Lumen checkbox, and compare the same route, time of day and seed before and
+   after a change.
+5. **Doesn't use `game-loop`, `prototype-fast` or `game-jam`** (the `workflows` bundle, not installed). They take
    creative ownership and play/edit on their own; MARA's design is Shiv's. `create-game-assets` must not call paid
    image APIs. The skills target UE 5.9: where they differ from the engine version in Shiv's `.uproject`, his version
    wins.

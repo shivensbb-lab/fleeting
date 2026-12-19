@@ -39,12 +39,31 @@ two local Pillow image tools in `create-game-assets`. Which skill for which MARA
 |---|---|
 | MaraCore C++ (UCLASS/UPROPERTY, GC-safe pointers, Build.cs, UHT and linker errors, automation tests) | `unreal-cpp-gameplay` |
 | Animal behaviour on top of the spawner (graze, flee the vehicle, hunt) | `unreal-behavior-trees` (StateTree/BT), `game-ai`, `ai-behavior-trees-utility-ai` |
-| Dust, splashes at the crossing, rain, smoke | `unreal-niagara` |
+| **Anything about the look** (light, sky, Lumen/HWRT, DLSS, materials, water, atmosphere, "make it feel like dawn") | **`game-visuals`** (core, below), then `unreal-niagara` / `shader-programming` for the engine detail |
+| Dust, splashes at the crossing, rain, smoke | `unreal-niagara` (after `game-visuals` decides the look) |
 | Driving, camera, binoculars input | `unreal-enhanced-input`, `camera-systems`, `input-systems` |
 | Blueprints for the animal actors, interaction points | `unreal-blueprints` |
 | Frame budget at 1440p with ray tracing | `performance-optimization` |
 | PCG grass and trees, the save game, HUD, ambience | `procedural-gen`, `save-systems`, `game-ui-ux`, `audio-design` |
 | Builds for testers | `unreal-packaging` |
+
+**`game-visuals` is a core skill for MARA** (Shiv's call). It's in the `disciplines` plugin, so nothing extra to
+install; reviewed at `47ad654`: a `SKILL.md`, two reference pages (`renderers.md`, `looks.md`) and an `agents/openai.yaml`
+blurb, instructions and doc links only, no scripts, hooks or network calls. Use it first for every visual task, with
+the router and the other skills:
+
+- It turns a feeling ("golden hour on the Talek", "dust behind the Kifaru", "the river should catch the sun") into
+  lighting, material, particle and render choices. Keep the project's renderer: Lumen with **hardware ray tracing**
+  and **DLSS** (Shiv's requirement, doc 06). Its own rule matches ours: a Lumen checkbox doesn't prove hardware RT;
+  check the RHI (DX12), the ray-tracing project settings and the active passes in a GPU capture.
+- Verify like it says: the same route, camera, exposure, time of day and seed with and without the change; a still,
+  a slow pan and the busiest moment (the crossing herd); then frame time at 1440p on the 5070 Ti. The sun comes from
+  `world_sim.sun_position`, so a time of day is reproducible.
+- In the cloud there's no GPU: use the placeholder demo (`mara/tools/demo`) for composition, sun direction, LOD and
+  layout checks (`node mara/tools/demo/record_demo.js --frames=...` renders stills), and say that lighting quality,
+  RT and DLSS were not checked. Its `web-game-playtest` suggestion is in a bundle we don't install; the demo's
+  recorder covers that job.
+- Where its UE 5.9 notes differ from Shiv's `.uproject` version, his version wins.
 
 When they're installed:
 

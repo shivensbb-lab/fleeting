@@ -34,7 +34,8 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   The rule in `CLAUDE.md` then makes every Claude session use **everything the skills offer for all MARA work** and
   **run code in a sandbox first** (`test_all.sh`, then a real Unreal build). ✔ check: start Claude Code in the
   `fleeting` folder, run `/plugin` (you should see unreal, disciplines, router), then ask "what are the MARA rules?";
-  it should name the skills and the sandbox-first rule.
+  it should name the skills, the sandbox-first rule and **`game-visuals` as the core skill for anything visual**
+  (it comes with `disciplines`; nothing extra to install).
 
 ## 2. Get the repo and re-run the tests (10 min)
 
