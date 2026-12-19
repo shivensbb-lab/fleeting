@@ -223,3 +223,48 @@ struct FMaraDialogueRow : public FTableRowBase
 	/** Must be checked by a native speaker before recording. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") bool NeedsReview = false;
 };
+
+/** DT_Career.csv - guide grades. Salary is the only money in the game (Shiv's rule). */
+USTRUCT(BlueprintType)
+struct FMaraCareerRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** 0 = Spotter ... 4 = Head guide. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Career") int32 Rank = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Career") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pay") int32 MonthlySalaryKES = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pay") float YearlyRaisePct = 5.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pay") int32 MaxRaiseSteps = 5;
+	/** Requirements to sit the exam INTO this grade (measured in the grade below). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Exam") int32 ExamMinDaysInGrade = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Exam") float ExamMinAvgStars = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Exam") int32 ExamMaxSeriousBreaches = 99;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Career") FString Notes;
+};
+
+UENUM(BlueprintType)
+enum class EMaraAreaKind : uint8
+{
+	Conservancy,
+	Reserve,
+	Partner
+};
+
+/** DT_Areas.csv - open-world areas on the 9x9 terrain grid; each unlocks by grade, days worked and goodwill. */
+USTRUCT(BlueprintType)
+struct FMaraAreaRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") EMaraAreaKind Kind = EMaraAreaKind::Reserve;
+	/** Grid rectangles "c0-c1/r0-r1" joined by '|' (cells of the mara_world_x{c}_y{r} tiles). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") FString Cells;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Unlock") int32 UnlockRank = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Unlock") int32 UnlockDay = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Unlock") float UnlockCommunityGoodwill = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") bool OffRoadAllowed = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") bool NightDrivesAllowed = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") FString Notes;
+};

@@ -11,6 +11,10 @@ The maths in it **is** tested.
 | `Public/MaraDriveSubsystem.h` | One game drive: `StartDrive` → `ReportSighting` per sighting → `EndDrive` gives stars/tips. Keeps per-species habituation between drives |
 | `Public/MaraVehicleStateComponent.h` | Add to the Chaos Vehicle pawn: fuel, engine on/off, noise, km, daily check, random faults by surface |
 | `Public/MaraRadioSubsystem.h` | VHF channels, code words, sighting sharing, rival share chance, network goodwill |
+| `Public/MaraWorld.h` | Open-world rules: clock, sleep and fatigue, calendar and payday, salary and fines, exams, grid cells and area unlocks, migration by season, sun position. Plain C++17, **checked against `mara/sim/world_sim.py` on 400 shared vectors** |
+| `Public/MaraWorldSubsystem.h` | The open world after Crossing Day (GameInstance subsystem): runs the clock, ends the day only on sleep (or collapse at 02:00), pays the salary on the last day of the month, unlocks areas, promotes after exams, saves every night |
+| `Public/MaraWorldTypes.h`, `Public/MaraSaveGame.h` | The saved career state |
+| `Public/MaraSunDriver.h` | Actor that turns the sky rig's DirectionalLight to the real solar position for the game clock (set the light to **Movable**) |
 
 ## Adding it to the project
 
@@ -21,6 +25,8 @@ The maths in it **is** tested.
 5. Right-click the `.uproject` → *Generate Visual Studio project files*, then build *Development Editor* in Visual
    Studio 2022.
 6. Import `mara/data/*.csv` as DataTables with the matching row structs. Set them in Project Settings → Game → MARA.
+   That includes `DT_Career` (`FMaraCareerRow`) and `DT_Areas` (`FMaraAreaRow`). Also set **Landscape Grid Origin** to
+   the world position of tile x0_y0's top-left corner (doc 12).
 
 When it first compiles there may be small fixes (include paths, UHT complaints). Ask Claude in a local session with
 the compiler output and it can fix them directly.
@@ -31,4 +37,7 @@ the compiler output and it can fix them directly.
 python mara/sim/make_test_vectors.py
 g++ -std=c++17 -O2 -I unreal/Source/MaraCore/Public unreal/Tests/mara_scoring_test.cpp -o mara_scoring_test
 ./mara_scoring_test unreal/Tests/mara_scoring_vectors.csv   # expect: 300 vectors, 0 mismatches
+python mara/sim/make_world_vectors.py
+g++ -std=c++17 -O2 -I unreal/Source/MaraCore/Public unreal/Tests/mara_world_test.cpp -o mara_world_test
+./mara_world_test unreal/Tests/mara_world_vectors.csv       # expect: 400 vectors, 0 mismatches
 ```

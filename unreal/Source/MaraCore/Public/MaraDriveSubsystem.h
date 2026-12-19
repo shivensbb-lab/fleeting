@@ -112,6 +112,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "MARA|Drive")
 	const TArray<FMaraGuestState>& GetGuests() const { return Guests; }
 
+	/** Whole habituation map, so the open-world save can keep it between sessions. */
+	UFUNCTION(BlueprintPure, Category = "MARA|Ecology")
+	TMap<FName, float> GetAllHabituation() const { return Habituation; }
+
+	UFUNCTION(BlueprintCallable, Category = "MARA|Ecology")
+	void SetAllHabituation(const TMap<FName, float>& In) { Habituation = In; }
+
 private:
 	UPROPERTY(Transient) TObjectPtr<UDataTable> FaunaTable;
 	UPROPERTY(Transient) TObjectPtr<UDataTable> SeasonTable;

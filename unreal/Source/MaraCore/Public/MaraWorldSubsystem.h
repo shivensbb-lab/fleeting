@@ -1,0 +1,172 @@
+// MARA - the open world after Crossing Day: clock, sleep, fatigue, salary, career, areas, save.
+//
+// Shiv's rules, enforced here:
+//   * the day only ends when you sleep (TryGoToBed from 20:00 in a bed, or you collapse at 02:00);
+//   * money only comes as a monthly salary, paid when you sleep on the last day of the month (fines come off it);
+//   * areas unlock over time (grade, days worked, community goodwill: DT_Areas);
+//   * one vehicle (nothing here ever grants another).
+// All maths is in MaraWorld.h, tested against mara/sim/world_sim.py. This class keeps state, reads DataTables,
+// broadcasts events and saves. It lives on the GameInstance so it survives level and World Partition streaming.
+//
+// Not compiled yet (no .uproject in this repo). Uses only Core/Engine APIs.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Containers/Ticker.h"
+#include "Subsystems/GameInstanceSubsystem.h"
+#include "MaraWorldTypes.h"
+#include "MaraWorldSubsystem.generated.h"
+
+class UDataTable;
+struct FMaraCareerRow;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMaraOnNewDay, int32, DayIndex, bool, bMissedMorning);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMaraOnPayday, int32, NetPayKES, int32, FinesDeductedKES);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnAreaEvent, FName, Area);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnHour, int32, ClockHour);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FMaraOnSimpleEvent);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnPromoted, FName, NewGrade);
+
+UCLASS()
+class MARACORE_API UMaraWorldSubsystem : public UGameInstanceSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+
+	// ---- career start / continue ----
+	/** Fresh career at day 1, 05:30 (Crossing Day morning). Does not save until the first sleep. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|World")
+	void NewCareer();
+
+	/** Loads the save slot. Returns false (and starts a new career) if there is none. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|World")
+	bool ContinueCareer();
+
+	/** Call at the end of the Crossing Day debrief: the rest of day 1 is free roam; sleep to start day 2. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|World")
+	void BeginOpenWorld();
+
+	// ---- clock ----
+	/** The clock runs only while this is true (stop it for cutscenes and menus). Pausing the game also stops it. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	void SetClockRunning(bool bRunning) { bClockRunning = bRunning; }
+
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	void SetActivity(EMaraActivity NewActivity) { State.Activity = NewActivity; }
+
+	/** Skip time (tyre change, workshop job, waiting at a crossing). Fatigue accrues as for the current activity. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	void AdvanceMinutes(float GameMinutes);
+
+	/** Ends the day if it's 20:00 or later and you're at a bed (tent, fly-camp). Returns false otherwise. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	bool TryGoToBed(bool bInBedPlace);
+
+	/** Midday rest: lowers fatigue, uses time, never ends the day. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	void Nap(float GameMinutes);
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Time")
+	float GetClockHour() const;
+
+	/** Calendar month (1..12) and day of month for the current moment (after midnight it's already the next date). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Time")
+	void GetDate(int32& OutMonth, int32& OutDayOfMonth, int32& OutDayOfYear) const;
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Time")
+	float GetSpottingMultiplier() const;
+
+	/** Rotation for the sun's DirectionalLight (Landscape X east, Y south). Below the horizon: pitch > 0. */
+	UFUNCTION(BlueprintPure, Category = "MARA|Time")
+	FRotator GetSunLightRotation(float& OutElevationDeg) const;
+
+	// ---- career, performance, money ----
+	/** After each game drive: the average stars of your guests (feeds raises and exams, never pays you). */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void RecordDrive(float AverageStars);
+
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void RecordSeriousBreach();
+
+	/** Fines are taken off the next salary. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void AddFine(int32 AmountKES);
+
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void AddCommunityGoodwill(float Delta);
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Career")
+	bool CanSitNextExam(FName& OutNextGrade) const;
+
+	/** Result of the written + practical exam (the exam itself is gameplay). Promotes on a pass. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	bool SubmitExamResult(bool bPassed);
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Career")
+	int32 GetCurrentMonthlySalary() const;
+
+	// ---- areas ----
+	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
+	bool GetCellAtWorldLocation(const FVector& WorldLocation, int32& OutCol, int32& OutRow) const;
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
+	EMaraAreaStatus GetAreaStatusAt(const FVector& WorldLocation, FName& OutArea) const;
+
+	/** Call from the player pawn every second or so. Fires OnEnteredClosedArea / OnLeftMap on transitions. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Areas")
+	void UpdatePlayerLocation(const FVector& WorldLocation);
+
+	// ---- wildlife over days ----
+	/** 0..1 how much of the migration is in this grid row today (herds arrive from the south). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Ecology")
+	float GetMigrationPresence(int32 GridRow) const;
+
+	// ---- save ----
+	UFUNCTION(BlueprintCallable, Category = "MARA|World")
+	bool SaveNow();
+
+	UFUNCTION(BlueprintPure, Category = "MARA|World")
+	const FMaraWorldState& GetState() const { return State; }
+
+	// ---- events ----
+	UPROPERTY(BlueprintAssignable) FMaraOnNewDay OnNewDay;
+	UPROPERTY(BlueprintAssignable) FMaraOnPayday OnPayday;
+	UPROPERTY(BlueprintAssignable) FMaraOnAreaEvent OnAreaUnlocked;
+	UPROPERTY(BlueprintAssignable) FMaraOnAreaEvent OnEnteredClosedArea;
+	UPROPERTY(BlueprintAssignable) FMaraOnSimpleEvent OnLeftMap;
+	UPROPERTY(BlueprintAssignable) FMaraOnHour OnHour;
+	/** 23:00 reached: the HUD and Saitoti start nagging you to go to bed. */
+	UPROPERTY(BlueprintAssignable) FMaraOnSimpleEvent OnLateNight;
+	/** You stayed up until 02:00 or ran out of energy: you fall asleep where you are and miss the morning. */
+	UPROPERTY(BlueprintAssignable) FMaraOnSimpleEvent OnCollapsed;
+	UPROPERTY(BlueprintAssignable) FMaraOnPromoted OnPromoted;
+
+private:
+	bool Tick(float DeltaSeconds);
+	void EndDay(bool bCollapsed);
+	void RefreshAreas(bool bBroadcast);
+	void BuildCellIndex();
+	const FMaraCareerRow* FindGrade(FName Grade) const;
+	FName NextGrade(int32& OutRank) const;
+	void PullHabituation();
+	void PushHabituation() const;
+
+	UPROPERTY(Transient) TObjectPtr<UDataTable> CareerTable;
+	UPROPERTY(Transient) TObjectPtr<UDataTable> AreaTable;
+	UPROPERTY(Transient) TObjectPtr<UDataTable> SeasonTable;
+
+	UPROPERTY() FMaraWorldState State;
+
+	/** (col,row) -> area name, built from DT_Areas.Cells. */
+	TMap<FIntPoint, FName> CellToArea;
+
+	FTSTicker::FDelegateHandle TickHandle;
+	bool bClockRunning = false;
+	bool bLateNotified = false;
+	FName LastPlayerArea;
+	bool bLastPlayerOnMap = true;
+};

@@ -205,8 +205,9 @@ namespace MaraWorld
 	constexpr double LonDeg = 35.045;
 	constexpr double UtcOffsetH = 3.0;
 
-	inline double Rad(double Deg) { return Deg * 3.14159265358979323846 / 180.0; }
-	inline double Deg(double Rad) { return Rad * 180.0 / 3.14159265358979323846; }
+	constexpr double Pi = 3.14159265358979323846;
+	inline double Rad(double Degrees) { return Degrees * Pi / 180.0; }
+	inline double Deg(double Radians) { return Radians * 180.0 / Pi; }
 
 	/** Approximate solar elevation/azimuth in degrees (azimuth clockwise from north). Good to ~1 degree. */
 	inline void SunPosition(double DayOfYear, double ClockHour, double& OutElevation, double& OutAzimuth,
