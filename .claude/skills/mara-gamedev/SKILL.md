@@ -97,3 +97,9 @@ When they're installed:
   species added later (insects included) comes with its own. `test_spawn_sim.py` fails if two rows point at the same
   Full actor or Mid mesh. Skeletons and animation clips **may** be shared between species as a
   starting point (Shiv, 2026-12-19), as long as each species has its own model.
+- **Claude owns and manages the whole asset pipeline** (Shiv, 2026-12-19): generation, sculpt and cleanup,
+  retopology, UVs and baking, rigging, animation, and the Unreal import check. Plan it, track it per species (doc 13
+  §8) and keep doc 13 up to date. Use several apps if that gives the best (AAA) result. Every tool or source is
+  judged with the game-dev skills (`create-game-assets` and its 3D pipeline reference, `game-visuals`,
+  `performance-optimization`) before it's used. Recommending paid tools is fine; buying, signing up and accepting
+  licences stay Shiv's call.

@@ -251,6 +251,65 @@ blending, herd behaviour) and the retargeting to all 34 species. The few hero mo
 river-crossing leap) get reference-based keyframe polish or motion data later. That gives believable herds
 everywhere and the best quality where the camera lingers.
 
+## 12. The best tool for each step, paid or free (checked 2026-12-19)
+
+Shiv's question: what's the absolute best, open source or not? Several apps are fine if the result is AAA. Claude
+manages the whole pipeline (SKILL.md standing rule). Tools were judged with the game-dev skills from his package
+(`create-game-assets` and its 3D pipeline reference, `game-visuals`, `performance-optimization`). Their gates:
+- clean topology with deformation loops at the joints;
+- UVs with even texel density;
+- **no lighting baked into the colour map**;
+- 30–80k triangles per hero animal on PC, with LODs;
+- a rig and clips checked **in the real engine**, never trusted from a render.
+
+Prices are list prices found online (USD). They vary and need checking at checkout. **Nothing has been bought.**
+
+| Step | Best (AAA studios) | Price | Best free | Gap if free |
+|---|---|---|---|---|
+| 1. Base mesh | Rodin Gen-2.5 or Meshy for hero detail. Hunyuan3D 2.1 local is close enough, because everything gets re-sculpted | Paid plans; Rodin's terms unclear (§7) | **Hunyuan3D 2.1** local, no account | Small. It's only a blockout. Its licence excludes EU/UK/South Korea: see §7 |
+| 2. Sculpt + anatomy | **ZBrush** | ~$40/month or ~$400–480/year; no perpetual licence | Blender Sculpt Mode (SculptForge on trial, §11) | Medium: ZBrush is faster at fine skin and hide detail |
+| 3. Retopology | **ZRemesher** (in ZBrush) or **Quad Remesher**, then hand fixes on legs and shoulders | Quad Remesher ~$110–140 perpetual | Blender QuadriFlow / Instant Meshes + hand fixes | Medium: more hand cleanup |
+| 4. UVs | RizomUV | price not confirmed | Blender UV tools | Small |
+| 5. Bake + texture | **Substance 3D Painter** (with **Marmoset Toolbag 5** for the cleanest bakes) | Painter $199.99 one-time on Steam (or $24.99/month); Toolbag $399 perpetual or $18.99/month | Blender bake + texture paint | **Large:** Painter's layered, smart materials are what make hide, mud and wet fur read as real |
+| 6. Fur and manes | Ornatrix or Houdini grooms → Unreal **Groom** (strands near camera, cards at distance) | paid | **Blender hair curves → Alembic → Unreal Groom** | Small to medium |
+| 7. Quadruped rig | **Maya + AdvancedSkeleton** (quadruped preset, direct Unreal export) | Maya Indie ~$330/year (Autodesk has a UAE Indie page; confirm eligibility) | **Blender + Auto-Rig Pro** ($50 full, quadruped, Unreal export), or Rigify (free) | Small with Auto-Rig Pro |
+| 8a. Keyframe animation | **Maya** (MotionMaker AI makes quadruped base motion: dog/wolf, horse) + wildlife reference footage | in Maya | Blender + reference footage | Medium: Maya's animation tools are the industry standard |
+| 8b. Motion data | No good licensable motion data for African species exists. Meshy's 127 free clips need an account; Truebones' terms are unchecked; Kirin/AiM3D (29,979 motions, 23 species) isn't released and has no licence yet | – | Meshy set (with Shiv's OK) | – |
+| 8c. In-game motion | **Unreal** (free in engine): Control Rig full-body IK, foot placement on slopes, Motion Warping, Motion Matching (works on quadrupeds once the mesh's forward axis is fixed), plus Claude's procedural layer (§11) | free | same | none |
+| 9. Final check | Unreal at the same spot, time and seed as the demo (`game-visuals` rule) | – | – | – |
+
+### Recommended pipeline (best result, several apps)
+
+**Hunyuan3D 2.1** blockout → **ZBrush** sculpt + ZRemesher → hand fixes and UVs in **Blender** → **Marmoset** bake →
+**Substance Painter** textures → **Blender** grooms → Unreal Groom → **Maya + AdvancedSkeleton** rig →
+**Maya** hero clips from reference footage → **Unreal** Control Rig, IK and Motion Matching, with Claude's
+procedural layer on top.
+
+- **Cost:** about $1,100–1,600 in year one (ZBrush + Maya Indie per year, plus one-off Painter, Quad Remesher,
+  Marmoset).
+- **Best value (most of the quality for about $250):** Blender for everything, plus **Substance Painter** ($200) and
+  **Auto-Rig Pro** ($50). Painter is the single biggest jump in realism per dollar.
+
+**Honest limits.** Paid apps don't make AAA on their own; skilled hands do.
+- **Claude can automate:** retopo, UV, bake, export and rig set-up (Blender and Maya Python), import and checks in
+  Unreal, retargeting to all 34 species, and the procedural motion.
+- **Needs a human artist:** the sculpt brushwork and the hero keyframe acting (Shiv, or a hired artist later).
+
+**Decision for Shiv:** this goes past the "$10 per model, buy nothing" rule, which was about models, not tools.
+Free route or best route is his call. Nothing gets bought or signed up for without his OK.
+
+Sources: [AI generator comparisons](https://agentpedia.codes/blog/best-ai-3d-model-generators-meshy-tripo-hunyuan3d-2026) ·
+[software prices](https://www.kiosk-library.com/3d-software-prices/) ·
+[Substance Painter options](https://artblast.co/substance-painter-free/) ·
+[Quad Remesher licences](https://exoside.com/quadremesher/quadremesher-buy/) ·
+[Auto-Rig Pro](https://superhivemarket.com/products/auto-rig-pro/faq) ·
+[AdvancedSkeleton](https://www.animationstudios.com.au/index.html) ·
+[Maya Indie (UAE)](https://www.autodesk.com/ae/campaigns/me-indie/maya-indie) ·
+[MotionMaker quadruped test](https://www.sehatdiri.com/2026/08/motionmaker-ai-biped-quadruped-maya.html) ·
+[quadruped motion matching thread](https://forums.unrealengine.com/t/quadruped-support-for-motion-matching/1334623) ·
+[Kirin / AiM3D](https://kirin-ani.github.io/) ·
+[Meshy animation library](https://www.meshy.ai/animation-library)
+
 ## 6. Before using any model (the checklist)
 
 1. **Licence allows a commercial game:** CC0, CC BY, or a Fab/Megascans licence that says so. No NC, ND or editorial.
