@@ -36,9 +36,13 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   ✔ check: same as above.
 - [ ] **MoCapAnything V2, the animation generator** (MIT, free; doc 13 §15). It turns a video of a real animal plus
   our rig into animation (BVH) for four-legged animals and birds.
-  - Install only from the repo its CVPR 2026 project page links (animotionlab.github.io/MoCapAnything), in its own
-    Python environment.
-  - **Check first:** the linked GitHub shows a different owner name; Claude verifies it before you install.
+  - **Repo verified (2026-12-19):** github.com/animotionlab26/MocapAnything. The official project page links it,
+    the MIT licence is in the name of Kehong Gong (the paper's first author), and the weights are
+    huggingface.co/kehong/MoCapAnythingV2-weights (MIT). Install it in its own Python environment, with PyTorch 2.6 or
+    newer (the repo tests 2.9.0): then its weight loading is safe by default.
+  - **Swap one part before real use:** to cut the animal out of each frame it downloads **RMBG-1.4**, which BRIA
+    licenses for non-commercial use only. Claude swaps it for **BiRefNet** (MIT) in your copy and checks a clip by
+    eye. Don't use RMBG-1.4 for game animation. Truebones data is only for training, which we don't do.
   - Footage: only clips you shot, CC0/CC-BY, or licensed. No YouTube rips.
   - If it won't run: **Animal Animator** (free Blender add-on) for base walk/run cycles instead.
   ✔ check: a zebra walk from a clip you're allowed to use comes out as a BVH that plays on the zebra-family rig in

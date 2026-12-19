@@ -394,10 +394,20 @@ rigs. Nothing paid, nothing hand-keyed by Claude.
 | Step | Who/what | Status |
 |---|---|---|
 | Skeleton per family | `rig_animal.py` (Rigify) | **Built and tested** |
-| Base clips (idle, walk, trot, run, graze, lie, drink, flee; birds: walk, peck, take-off, flap, glide, land) | **MoCapAnything V2** from footage we may use; fallback **Animal Animator** | To install on Shiv's PC; Claude verifies the repo owner first |
+| Base clips (idle, walk, trot, run, graze, lie, drink, flee; birds: walk, peck, take-off, flap, glide, land) | **MoCapAnything V2** from footage we may use; fallback **Animal Animator** | To install on Shiv's PC. Repo verified (see below); swap RMBG-1.4 for BiRefNet first |
 | Fit clips to each species, loops, root motion | Claude (Blender scripts) | Next |
 | Life on top: turning, slopes, head-look, herds, reactions | Claude (Unreal systems: Control Rig, IK, Mass) | Later |
 | Hero moments (a pounce, a river crossing) | MoCapAnything on a specific clip, then cleanup | Later |
+
+**MoCapAnything V2 check (2026-12-19):**
+- **Repo:** github.com/animotionlab26/MocapAnything is the real one. The official project page links it, the MIT
+  licence is in the first author's name (Kehong Gong), and the weights (huggingface.co/kehong/MoCapAnythingV2-weights)
+  are MIT. It's a clean reimplementation, not the paper's research code (its README says so).
+- **Catch:** its video→animation path uses BRIA's **RMBG-1.4** to cut the animal out of each frame. RMBG-1.4's card
+  says "source-available model for non-commercial use", so swap it for **BiRefNet** (MIT) before making game clips.
+  Its other runtime downloads, DINOv2 and SAM 2.1, are Apache-2.0 (Meta). Truebones Zoo data is only for training.
+- **Safety:** it loads weights with `torch.load`. On PyTorch 2.6+ that loads weights only by default, so install a
+  new PyTorch and don't switch that off.
 
 ## 16. Can Claude run the pipeline on his PC? MCP vs command line (checked 2026-12-19)
 
