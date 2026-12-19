@@ -47,9 +47,9 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")
 	FVector CampGridLocalCm = FVector(3988447.0, 3105268.0, 0.0);
 
-	/** Real minutes per in-game 24 h. Shiv: 20 real minutes per game hour = 480. Same speed whatever you're doing. */
+	/** Real minutes per in-game 24 h. Shiv: 10 real minutes per game hour = 240. Same speed whatever you're doing. */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World", meta = (ClampMin = "1"))
-	float RealMinutesPerGameDay = 480.f;
+	float RealMinutesPerGameDay = 240.f;
 
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")
 	FString SaveSlot = TEXT("MaraCareer");

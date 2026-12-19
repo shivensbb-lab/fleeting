@@ -35,9 +35,9 @@ def test_bed_only_ends_the_day_in_the_evening():
     assert w.nap(0.5, 60) < 0.5
 
 
-def test_a_game_hour_lasts_twenty_real_minutes():
+def test_a_game_hour_lasts_ten_real_minutes():
     for act in ("drive", "foot", "camp"):
-        assert math.isclose(60 / w.time_scale(act), 20.0)   # Shiv: 20 real minutes per game hour (3x)
+        assert math.isclose(60 / w.time_scale(act), 10.0)   # Shiv: 10 real minutes per game hour (6x)
     assert math.isclose(w.time_scale("drive", 10.0), 144.0)  # the setting still allows any day length
 
 

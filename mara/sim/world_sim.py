@@ -20,8 +20,8 @@ EARLIEST_BED_MINUTE = 20 * 60      # the tent bed is offered from 20:00; before 
 LATE_MINUTE = 23 * 60              # guide starts yawning; the HUD nags
 COLLAPSE_MINUTE = 26 * 60          # 02:00: you fall asleep wherever you are
 COLLAPSE_WAKE_MINUTE = 8 * 60      # ...and wake at 08:00, too late for the morning drive
-# Shiv: 20 real minutes per game hour (3x real time), whatever you're doing. No fast travel.
-DAY_LENGTH_REAL_MINUTES = 24 * 20.0                 # 480 real minutes per 24 h
+# Shiv: 10 real minutes per game hour (6x real time), whatever you're doing. No fast travel.
+DAY_LENGTH_REAL_MINUTES = 24 * 10.0                 # 240 real minutes per 24 h
 TIME_SCALE_ALL = 1440.0 / DAY_LENGTH_REAL_MINUTES   # 3 game minutes per real minute
 TIME_SCALE = {"drive": TIME_SCALE_ALL, "foot": TIME_SCALE_ALL, "camp": TIME_SCALE_ALL}
 
@@ -32,7 +32,7 @@ COLLAPSE_FATIGUE = 1.0
 
 
 def time_scale(activity, day_length_real_minutes=None):
-    """Game minutes per real minute. The day length is a project setting (default 480 real minutes per 24 h)."""
+    """Game minutes per real minute. The day length is a project setting (default 240 real minutes per 24 h)."""
     if day_length_real_minutes is not None:
         return 1440.0 / day_length_real_minutes
     return TIME_SCALE[activity]

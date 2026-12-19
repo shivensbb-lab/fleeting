@@ -130,5 +130,5 @@ the vehicle, the guests, the sighting scoring, the radio and the dialogue table.
   of the Crossing Day tile, with the reserve across the water. The phase-1 3×3 block is therefore **cols 3–5, rows
   3–5** (it holds both the camp and the Crossing Day tile).
 - **No fast travel.** Every trip is driven.
-- **A game hour lasts 20 real minutes** (3× real time; setting `RealMinutesPerGameDay` = 480). Doc 12 §3 lists what
+- **A game hour lasts 10 real minutes** (6× real time; setting `RealMinutesPerGameDay` = 240). Doc 12 §3 lists what
   this means in real time and distance.
