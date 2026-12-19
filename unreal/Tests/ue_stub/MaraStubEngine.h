@@ -107,6 +107,8 @@ public:
 	}
 	AActor* GetOwner() const { return nullptr; }
 	UWorld* GetWorld() const override { return nullptr; }
+	void RegisterComponent() {}
+	void DestroyComponent(bool bPromoteChildren = false) { (void)bPromoteChildren; }
 };
 class USceneComponent : public UActorComponent
 {
@@ -114,8 +116,15 @@ public:
 	void SetupAttachment(USceneComponent*) {}
 	FVector GetComponentLocation() const { return FVector(); }
 };
+namespace ECollisionEnabled
+{
+	enum Type { NoCollision, QueryOnly, PhysicsOnly, QueryAndPhysics };
+}
 class UPrimitiveComponent : public USceneComponent
 {
+public:
+	void SetCollisionEnabled(ECollisionEnabled::Type) {}
+	void SetCastShadow(bool) {}
 };
 class UStaticMesh : public UObject
 {

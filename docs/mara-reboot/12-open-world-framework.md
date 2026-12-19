@@ -22,6 +22,7 @@ come first, because everything else hangs off them:
 | Drives, guests, scoring | `MaraDriveSubsystem`, `MaraScoring.h` (existing) | 300 shared vectors |
 | Resident animals + daily events | `mara/sim/territory_sim.py` → `MaraTerritory.h`; data `DT_Territories.csv`, `DT_WorldEvents.csv`; Unreal layer `MaraWildlifeSubsystem.h/.cpp` | 19 behaviour tests + **3000 shared vectors, 0 mismatches** |
 | What events do (closures, visibility, attraction) | `mara/sim/effects_sim.py` → `MaraEffects.h`; data `DT_EventEffects.csv` | 7 behaviour tests + **1500 shared vectors, 0 mismatches** |
+| Animals on screen (placement, LOD) | `mara/sim/spawn_sim.py` → `MaraSpawn.h`; data `DT_SpeciesVisuals.csv`; actor `MaraWildlifeSpawner.h/.cpp` | 5 behaviour tests + **900 shared vectors, 0 mismatches** |
 | All Unreal classes | `unreal/Source/MaraCore/Private/*.cpp` | Compile-checked against a stub engine in the sandbox (`bash mara/tools/test_all.sh`); a real build still needs Shiv's PC |
 
 ## 2. From Crossing Day to the open world
@@ -197,6 +198,26 @@ multipliers and attraction; `GetSpottingMultiplierAt` combines them with fatigue
 turns dry black cotton into **wet** black cotton for faults (the classic Mara trap), and weather raises the fault
 chance. The road graph and spawners read the same call.
 
+### 6.4 Animals on screen (`MaraSpawn.h`, `AMaraWildlifeSpawner`, `DT_SpeciesVisuals.csv`)
+
+Place one **`AMaraWildlifeSpawner`** in the persistent level. Twice a second it asks for every group within 2.2 km
+and turns each into animals:
+
+- **Where each animal stands:** spread round the group centre from (seed, group, day, member), so the pride is lying
+  in the same places when you come back. Spread = `SpacingM × √size`, tighter when resting (×0.6) and round a kill
+  (×0.4). Each animal is snapped to the ground with a trace.
+- **Level of detail:** **Full** under 300 m (the Blueprint actor with skeleton and AnimBP, walking to its spot at
+  `WalkSpeedMps` in real time, not the 6× clock), **Mid** out to 2 km (an instance of a vertex-animated static
+  mesh; one instanced component per species), nothing beyond. Going back out needs 10% more distance, so animals
+  don't flicker at the edge. At most **60 Full** animals: the nearest get them, the rest stay Mid.
+- **Events:** a running event with attraction (a crossing, a fire) adds a group of each attracted species at its spot,
+  `round(GroupSizeMin × (1 + AttractWeight))` animals, using the species' smallest group from `DT_Fauna` (a crossing,
+  weight 3: 40 wildebeest, 20 zebra, 4 crocodiles, 4 lions).
+- **Pooling:** Full actors that leave range are hidden and reused (16 per species), not destroyed.
+- **Before the models exist:** `FullActorClass` and `MidMesh` are empty in `DT_SpeciesVisuals`. A species with no Full
+  class is drawn with its Mid mesh up close; one with neither is skipped with one log warning. Fill them in as the
+  models from doc 09 arrive.
+
 ## 7. Unreal setup: World Partition, streaming, time of day
 
 **Landscape**
@@ -231,6 +252,10 @@ the "Fast" profile (doc 06 §4b).
 
 ## 8. What isn't built yet
 
+- **Animal behaviour beyond standing and walking to a spot:** grazing drift, alarm and flight from the vehicle
+  (`FlightDistanceVehicle_m` in `DT_Fauna`), hunts. The spawner places them; an AI layer (Mass or StateTree) acts.
+- **Migration herds** (thousands of wildebeest) need Mass Entity crowds, not the resident spawner; the spawner caps a
+  group at 150 drawn animals.
 - **Interaction actors** for the small events (the snare line, the office, the stuck vehicle) and the road graph's
   use of `GetEffectsAt` for routing round closed tracks.
 - **Births and deaths** in the territories (group sizes vary by day today; cubs come with the `NewbornSighting` event).

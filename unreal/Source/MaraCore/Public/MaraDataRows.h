@@ -15,6 +15,9 @@
 #include "Engine/DataTable.h"
 #include "MaraDataRows.generated.h"
 
+class AActor;
+class UStaticMesh;
+
 UENUM(BlueprintType)
 enum class EMaraFaunaTier : uint8
 {
@@ -367,4 +370,21 @@ struct FMaraEventEffectRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") FString AttractSpecies;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float AttractWeight = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") FString Notes;
+};
+
+/** DT_SpeciesVisuals: how a species looks in the world (row name = DT_Fauna name). Read by AMaraWildlifeSpawner. */
+USTRUCT(BlueprintType)
+struct FMaraSpeciesVisualRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** Typical gap between animals in a group (m); the group's spread grows with sqrt(size). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Group") float SpacingM = 5.f;
+	/** Walking pace of a Full-detail animal heading for its spot (m/s, real time). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Group") float WalkSpeedMps = 1.2f;
+	/** Close up (< 300 m): a Blueprint with the skeletal mesh and its AnimBP. Empty = no Full detail yet. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual") TSoftClassPtr<AActor> FullActorClass;
+	/** Out to 2 km: a static mesh with baked vertex animation (AnimToTexture), drawn as instances. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual") TSoftObjectPtr<UStaticMesh> MidMesh;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual") FString Notes;
 };

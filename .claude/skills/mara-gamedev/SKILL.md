@@ -19,7 +19,7 @@ It must end with `ALL CHECKS PASSED`. It builds in a throwaway temp folder and r
 2. **Vector freshness:** regenerates every shared test-vector file and fails if anything in `unreal/Tests/` changed.
    If you changed a model on purpose, regenerate, look at the diff, and commit the new vectors with the change.
 3. **C++ parity:** builds each `unreal/Tests/*_test.cpp` with `-Wall -Wextra -Wshadow -Werror` and checks the C++
-   ports (`MaraScoring.h`, `MaraWorld.h`, `MaraTerritory.h`, `MaraEffects.h`) against the Python on shared vectors.
+   ports (`MaraScoring.h`, `MaraWorld.h`, `MaraTerritory.h`, `MaraEffects.h`, `MaraSpawn.h`) against the Python on shared vectors.
 4. **Stub-engine compile:** compiles the Unreal classes (`unreal/Source/MaraCore/Private/*.cpp`) against
    `unreal/Tests/ue_stub/`, a small stand-in for the engine headers. It catches typos, wrong types, missing includes and
    shadowing. It can't prove the code works in Unreal; only a real build on Shiv's PC does that.

@@ -17,6 +17,8 @@ The maths in it **is** tested.
 | `Public/MaraTerritory.h` | Resident territories (where each pride, leopard, herd and hippo pod is, by seed, day and minute; kills that last days) and the day's random events. Plain C++17, **checked against `mara/sim/territory_sim.py` on 3000 shared vectors** |
 | `Public/MaraEffects.h` | What the day's events do to the world: zones that close surfaces (black cotton, tracks, drifts, off-road), cut visibility and speed, raise fault chance and attract species, including lingering after the event. Plain C++17, **checked against `mara/sim/effects_sim.py` on 1500 shared vectors** |
 | `Public/MaraWildlifeSubsystem.h` | GameInstance subsystem over `MaraTerritory.h`: `GetResidentsNear`, `GetResident`, `GetTodaysEvents`, `CompleteWorldEvent`, and `OnWorldEventStarted`/`Ended` as the clock passes |
+| `Public/MaraSpawn.h` | Turning groups into animals: members placed round the group centre (the same spot every time you come back), LOD by distance with a 10% gap against flicker, a Full-detail budget that goes to the nearest. Plain C++17, **checked against `mara/sim/spawn_sim.py` on 900 shared vectors** |
+| `Public/MaraWildlifeSpawner.h` | Actor for the persistent level: draws the residents and event herds round the player. Full (< 300 m, nearest 60) = pooled Blueprint actors that walk to their spot; Mid (< 2 km) = one instanced vertex-animated mesh per species; models from `DT_SpeciesVisuals` |
 | `Public/MaraSunDriver.h` | Actor that turns the sky rig's DirectionalLight to the real solar position for the game clock (set the light to **Movable**) |
 
 ## Adding it to the project
@@ -29,7 +31,7 @@ The maths in it **is** tested.
    Studio 2022.
 6. Import `mara/data/*.csv` as DataTables with the matching row structs. Set them in Project Settings → Game → MARA.
    That includes `DT_Career` (`FMaraCareerRow`), `DT_Areas` (`FMaraAreaRow`), `DT_Territories` (`FMaraTerritoryRow`)
-   , `DT_WorldEvents` (`FMaraWorldEventRow`) and `DT_EventEffects` (`FMaraEventEffectRow`). Also set **Landscape Grid Origin** to
+   , `DT_WorldEvents` (`FMaraWorldEventRow`) `DT_EventEffects` (`FMaraEventEffectRow`) and `DT_SpeciesVisuals` (`FMaraSpeciesVisualRow`). Also set **Landscape Grid Origin** to
    the world position of tile x0_y0's top-left corner (doc 12).
 
 When it first compiles there may be small fixes (include paths, UHT complaints). Ask Claude in a local session with
