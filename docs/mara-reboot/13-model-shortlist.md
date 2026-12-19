@@ -134,14 +134,12 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 
 ## 8. One model per species: the full list
 
-36 species in `DT_Fauna`, so **36 separate models**. Where each one stands:
+36 species in `DT_Fauna`, so **36 separate models**: **2 pre-made, 34 generated**. Where each one stands:
 
 | Status | Species | Count |
 |---|---|---|
-| Free model found and checked (CC BY, §9) | Elephant, Nile crocodile (Brijesh_khaped base; Animal Animator's if its licence is confirmed) | 2 |
-| Free if the Animal Animator pages confirm it | Giraffe (re-texture to Maasai), Spotted hyena | 2 |
-| Paid ≤ $10 fallback | Lion ($6.99, try generating first), Leopard (if ≤ $10) | 2 |
-| **Generate** (Hunyuan3D 2.1, §7) | Plains zebra, Black rhino (the free ones failed the §9 check), Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 24 |
+| **Pre-made, free** (CC BY, checked in §9; Shiv's decision 2026-12-19: only these two) | Elephant, Nile crocodile (Brijesh_khaped base) | 2 |
+| **Generate** (Hunyuan3D 2.1, §7) | Lion, Leopard, Giraffe, Spotted hyena (Fab lion/hyena stay only as a ≤ $10 fallback if the generated one fails), Plains zebra, Black rhino, Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 28 |
 | **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
 
 Shared skeletons (allowed; each species keeps its own model): **horse-type** zebra → wildebeest, topi, hartebeest,
@@ -177,6 +175,41 @@ Pages read today; nothing downloaded, bought or signed up for. "Account" = a fre
 **Net result:** only the **elephant** is confirmed free *and* good today. Croc has a usable free base. Giraffe and the
 Animal Animator croc/hyena wait on a written licence. Zebra and rhino should move to **Hunyuan3D**. Sketchfab and
 Animal Animator downloads need free accounts.
+
+## 10. Prep after generating: sculpting vs the Blender pipeline (checked 2026-12-19)
+
+Shiv's idea: prepare the generated models by **sculpting** instead of the full Blender cleanup, for the same quality
+with less prep. Honest check of what sculpting can and can't do:
+
+| Job | Can sculpting do it? | Why it matters for MARA |
+|---|---|---|
+| Fix the shape (fused legs, lumpy muscles, wrong head, horns, ears) | **Yes, it's the best tool for this** | Generators get anatomy roughly right; a sculpt pass makes a wildebeest read as a wildebeest |
+| Add fine detail (skin folds, scars, hide texture) | **Yes** | Baked into the normal map, it's what sells photoreal up close |
+| Low-poly game mesh (retopology) | **No** (only an auto-remesher, which full ZBrush and Blender have; the free ZBrushCoreMini doesn't) | Animals are skinned meshes. Unreal's Nanite for skinned meshes isn't production-ready yet (5.8 is the reported target), so a 300k-triangle raw sculpt × herds of 40 won't hold 1440p with ray tracing |
+| UVs and texture bake | **No** | Needed for 4K PBR maps; generator textures also have lighting painted in, which looks wrong under Lumen |
+| Rig and skin weights | **No** | The spawner needs walking, grazing, lying animals |
+| Animation | **No** | Idle, walk, run, eat, lie per species (shared skeletons help) |
+
+**Verdict:** sculpting **improves** quality, but it **doesn't replace** the other steps, so it adds a step rather than
+removing one. Same quality with less prep isn't possible by sculpting alone. The way to get **less prep** is to
+**automate** the steps sculpting can't do.
+
+**Best free route:**
+
+1. **Generate** in Hunyuan3D 2.1 (shape only, fits 16 GB).
+2. **Sculpt** fixes in **Blender's Sculpt Mode** (free, as capable as most paid sculpting apps for this). Not
+   ZBrushCoreMini: free, but no remesher and it exports only a decimated OBJ, capped at 750k polygons. Not full ZBrush
+   or Nomad Sculpt: paid.
+3. **One-click Blender script** (to be written into this repo): auto-remesh to ~10–15k quads (QuadriFlow), auto UVs,
+   bake colour + normal from the sculpt, export FBX. Minutes per animal instead of hours.
+4. **Rig** from the shared skeletons (Rigify quadruped / bird; §8 families), weights by automatic skinning plus
+   touch-ups, then the family's clips adjusted per species.
+5. **Check in Unreal** at the same spot, time of day and seed as the placeholder demo (`game-visuals` rule).
+
+Sources: [Nanite docs](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) ·
+[skinned Nanite status thread](https://forums.unrealengine.com/t/status-of-skinned-meshes-and-metahuman-and-nanite-support/2835575) ·
+[UE 5.7 release](https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available) ·
+[ZBrushCoreMini comparison](https://maxon.net/en/zbrushcoremini-compare)
 
 ## 6. Before using any model (the checklist)
 
