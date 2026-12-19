@@ -1,0 +1,21 @@
+# Copy into the root of the Unreal project repo (MaraGame/) before the first commit.
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.xcworkspace
+*.xcodeproj
+# Plugins build output
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+# Local DEM cache and terrain scratch
+TerrainSource/cache/

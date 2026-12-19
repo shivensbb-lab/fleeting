@@ -1,0 +1,11 @@
+Name,DisplayName,ValueMultiplier,BaseDurationMin,PhotoBonus,AppliesTo
+Resting,Resting,1.0,60,0.0,Any
+Walking,On the move,1.3,10,0.2,Any
+Feeding,Feeding / grazing,1.4,30,0.2,Any
+Hunting,Stalking or hunting,2.5,20,0.5,Apex
+Kill,On a kill,2.2,90,0.4,Apex
+Mating,Mating,1.8,30,0.3,Apex|Megafauna
+YoungPresent,With young,1.7,30,0.4,Any
+Interaction,Interaction (fight / play / predator-scavenger),2.5,10,0.5,Any
+RiverCrossing,River crossing,3.0,25,0.6,Plains
+TreeClimb,In a tree,1.8,40,0.5,Apex

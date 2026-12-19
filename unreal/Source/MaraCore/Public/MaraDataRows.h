@@ -1,0 +1,151 @@
+// MARA - Safari Guide Simulator
+// DataTable row structs. Each struct's property names match the CSV headers in /mara/data/ exactly,
+// so in the editor: Import -> pick the CSV -> "DataTable" -> choose the row struct below.
+// The first CSV column ("Name") becomes the row name.
+//
+// Pipe-separated columns (PeakHours, Habitats, WishlistTags, AppliesTo) are kept as FString for a
+// clean CSV round-trip; parse them once at load (see UMaraDataLibrary::SplitPipe in the design notes).
+//
+// Not compiled yet: there is no .uproject in the repo. Drop into a C++ module named MaraCore
+// (MARACORE_API) once the project exists, and add "GameplayTags" if you switch tags to FGameplayTag.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataTable.h"
+#include "MaraDataRows.generated.h"
+
+UENUM(BlueprintType)
+enum class EMaraFaunaTier : uint8
+{
+	Apex,
+	Megafauna,
+	Plains,
+	Small,
+	Bird,
+	Rare
+};
+
+UENUM(BlueprintType)
+enum class EMaraThreatLevel : uint8
+{
+	Passive,
+	Neutral,
+	Aggressive,
+	Ambush
+};
+
+UENUM(BlueprintType)
+enum class EMaraActivityPattern : uint8
+{
+	Diurnal,
+	Nocturnal,
+	Crepuscular,
+	Cathemeral
+};
+
+/** DT_Fauna.csv - one row per species. Distances in metres; values are tuning starting points. */
+USTRUCT(BlueprintType)
+struct FMaraFaunaRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity") FText CommonName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity") FText ScientificName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Identity") EMaraFaunaTier Tier = EMaraFaunaTier::Plains;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Threat") EMaraThreatLevel ThreatLevel = EMaraThreatLevel::Passive;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activity") EMaraActivityPattern Activity = EMaraActivityPattern::Diurnal;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Social") int32 GroupSizeMin = 1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Social") int32 GroupSizeMax = 1;
+
+	/** Animal becomes alert to a person on foot inside this distance (threat ladder starts). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Distances") float AlertDistanceOnFoot_m = 50.f;
+	/** A careful, seated-guest vehicle closer than this makes the animal move off (scaled by habituation). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Distances") float FlightDistanceVehicle_m = 20.f;
+	/** Conservancy/ethics minimum approach. Closer = rule breach + disturbance stress. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Distances") float MinApproachVehicle_m = 20.f;
+
+	/** Points for a plain, resting sighting before behaviour/light/exclusivity multipliers. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float BaseSightingValue = 10.f;
+	/** Expected sightings per 3.5 h drive in the home conservancy in peak dry season (Poisson lambda). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float EncountersPerDrive = 0.5f;
+	/** 0..1 multiplier on disturbance stress gained from vehicles, noise and crowding. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float StressSensitivity = 0.5f;
+	/** 0..1 starting habituation to vehicles; erodes with stress, recovers slowly. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float DefaultHabituation = 0.7f;
+
+	/** e.g. "5-9|16-20": local hours of peak activity (inclusive start, exclusive end). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activity") FString PeakHours;
+	/** e.g. "Riverine|Thicket": habitat tags matched against PCG biome tags. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ecology") FString Habitats;
+	/** Name of a DT_Seasonality row that scales EncountersPerDrive by month, or None. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ecology") FName Seasonal;
+};
+
+/** DT_Seasonality.csv - monthly 0..1 weights. */
+USTRUCT(BlueprintType)
+struct FMaraSeasonalityRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Jan = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Feb = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Mar = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Apr = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float May = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Jun = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Jul = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Aug = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Sep = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Oct = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Nov = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") float Dec = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Months") FString Notes;
+
+	/** Month is 1..12. */
+	float ForMonth(int32 Month) const
+	{
+		const float V[12] = {Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec};
+		return V[FMath::Clamp(Month, 1, 12) - 1];
+	}
+};
+
+/** DT_SightingBehaviour.csv - what the animal is doing multiplies the sighting's value. */
+USTRUCT(BlueprintType)
+struct FMaraSightingBehaviourRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float ValueMultiplier = 1.f;
+	/** Typical minutes the behaviour lasts before the animal changes state. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float BaseDurationMin = 30.f;
+	/** Added to a photo's 0..1 score when captured during this behaviour. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") float PhotoBonus = 0.f;
+	/** "Any" or pipe-separated EMaraFaunaTier names. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sighting") FString AppliesTo;
+};
+
+/** DT_GuestArchetypes.csv - weights the satisfaction model uses per guest type. */
+USTRUCT(BlueprintType)
+struct FMaraGuestArchetypeRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") FText DisplayName;
+	/** Minutes of empty driving/waiting before patience is gone. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") float PatienceMinutes = 60.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") float BaseFear = 0.2f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float ComfortWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float SightingWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float BehaviourWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float BirdWeight = 0.5f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float PhotoWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float InterpretationWeight = 1.f;
+	/** How much other vehicles at a sighting hurt this guest's enjoyment. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weights") float CrowdPenalty = 1.f;
+	/** Pipe-separated DT_Fauna row names. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") FString WishlistTags;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") float TipBaseUSD = 40.f;
+};

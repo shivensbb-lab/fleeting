@@ -1,0 +1,5 @@
+Name,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,Notes
+Migration,0.05,0.05,0.05,0.05,0.05,0.15,0.60,1.00,1.00,0.75,0.25,0.05,"Wildebeest/zebra presence in the Kenyan Mara (multiplies EncountersPerDrive for rows with Seasonal=Migration). Resident Loita herds keep a small year-round floor."
+RiverCrossings,0,0,0,0,0,0,0.40,1.00,0.90,0.50,0.10,0,"Chance-weight of a herd gathering at a Mara River crossing point on a given day"
+LongRains,0.05,0.10,0.60,1.00,0.70,0.10,0.05,0.05,0.05,0.20,0.50,0.30,"Rain weight: black-cotton soil closures, swollen luggas, fewer guests (low season Apr-May)"
+GuestOccupancy,0.70,0.65,0.45,0.25,0.30,0.60,0.95,1.00,0.95,0.80,0.55,0.75,"Lodge occupancy and vehicle traffic at sightings"

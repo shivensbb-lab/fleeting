@@ -1,0 +1,8 @@
+Name,DisplayName,PatienceMinutes,BaseFear,ComfortWeight,SightingWeight,BehaviourWeight,BirdWeight,PhotoWeight,InterpretationWeight,CrowdPenalty,WishlistTags,TipBaseUSD
+FirstTimer,First-time safari,45,0.30,1.0,1.2,0.8,0.3,0.6,1.0,0.6,Lion|Elephant|Giraffe|Leopard|Buffalo|BlackRhino,40
+Photographer,Pro photographer,150,0.10,0.5,1.0,1.5,0.5,2.0,0.6,1.5,Leopard|Cheetah|Lion|MartialEagle,60
+Honeymooners,Honeymooners,60,0.25,1.3,0.9,0.8,0.4,1.0,0.8,1.2,Elephant|Giraffe|Lion,50
+Family,Family with children,30,0.35,1.4,1.0,1.0,0.3,0.5,1.4,0.6,Elephant|Hippo|Lion|Giraffe|Warthog,45
+Birder,Birder,120,0.20,0.7,0.6,0.8,2.0,0.8,1.2,0.5,MartialEagle|Secretarybird|GroundHornbill|GreyCrownedCrane|KoriBustard,45
+Nervous,Nervous guest,40,0.60,1.2,1.0,0.6,0.4,0.5,1.1,0.4,Giraffe|Elephant|PlainsZebra,35
+RepeatVIP,Repeat / VIP,90,0.15,0.9,0.8,1.8,0.6,1.2,1.0,1.8,Leopard|AfricanWildDog|BlackRhino|Caracal|Serval|HoneyBadger,120

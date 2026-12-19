@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+# regenerated terrain at higher resolution / DEM tile cache
+tools/terrain/out/
+tools/terrain/dem_cache/

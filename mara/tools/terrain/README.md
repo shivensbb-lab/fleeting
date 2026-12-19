@@ -35,9 +35,10 @@ On first run it downloads 4 tiles (about 145 MB) from the public `copernicus-dem
    - **Location**: 0, 0, 0. The heightmap's mid-grey sits at Z = 0, which is **1,525 m above sea level** in the real world.
 3. Full map: scale X = Y = **6928.571**, Z = **170.838**. Its mid-grey is 1,814 m. For the two to line up, offset the hero
    landscape by the difference between their `utm_origin_top_left_m` values (in cm) and by (1525.2 − 1813.7) m in Z.
-4. Rivers: for each entry in `*_river_splines.json`, add a **Water Body River** and set its spline points to `points_cm`
-   (X east, Y south, local to the Landscape actor). Width comes from `width_m`. A short UE Python script that does this
-   is on the to-do list in `docs/mara-reboot/05-next-steps.md`.
+4. Rivers: run `unreal/Scripts/mara_import_rivers.py` (Water plugin on, Landscape created with Edit Layers). It makes
+   one **Water Body River** per entry in `*_river_splines.json` and places its spline points from `points_cm`
+   (X east, Y south, local to the Landscape actor), with width from `width_m`. The script has not been run in Unreal
+   yet, so check the first river by eye.
 5. Paint layers: drive the auto-material with `rivers_mask` (riverine forest/mud) and `slope_mask` (rock, erosion).
    PCG graphs can sample the same textures.
 
