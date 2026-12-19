@@ -1,0 +1,305 @@
+# 07: How the safari guide sim runs
+
+Shiv asked: *"how are you planning to run this: what resort, what cars, work out everything a safari guide sim
+needs."* This is the master gameplay doc. It pulls the earlier GDD (`docs/mara-gdd/07-safari-guide-gameplay.md`) into
+one plan and adds what was missing: the home camp, the vehicles, breakdowns, requests, tracking, the radio, the
+calendar and the career. Numbers live in `mara/data/*.csv` so they can be tuned without code.
+
+**Fiction rule:** the camp, the conservancy, the people and the vehicle models are **original**. The landscape,
+rivers, animals, seasons and park rules are **real**. We don't name or copy a real camp or a real car brand unless we
+get a licence.
+
+---
+
+## 1. The player
+
+You're a young Kenyan guide starting at a small luxury tented camp on a private conservancy bordering the Maasai Mara
+National Reserve. You start as a **spotter** in a senior guide's vehicle and finish, years later, as the camp's head
+guide training others. The game is a life sim: work, skills, relationships, a home, days off. It's built around one
+job done well.
+
+## 2. Home: the camp
+
+**Working name: "Ridge Camp"** (placeholder; check the final name isn't a real Mara camp before using it), on the
+fictional **Olare Ridge Conservancy**. It's modelled on the *type* of camp found in the real northern conservancies:
+
+- **10 guest tents** on raised wooden decks along a lugga edge: canvas walls, en-suite bucket or hot showers, a
+  verandah facing the plains.
+- **Low-density conservancy rules** (one tent per ~700 acres is the real conservancy norm), which is why guiding here
+  is different from the crowded reserve.
+- **Solar power, a borehole and a staff of about 40**, mostly from the local Maasai community that owns the land.
+
+Its place on the map: the conservancy sits on the **real terrain north-east of the reserve** (inside the 70 km
+`mara_full` heightmap). We'll pick an 8 km second hero tile there with the terrain tool (§12). The camp layout itself
+is fictional, so no real camp's site is reproduced.
+
+### Facilities the guide actually uses
+
+| Place | What you do there | System |
+|---|---|---|
+| **Guides' hut** (your bunk) | Sleep (saves the game), field journal, study for exams, check messages | Save, career, journal |
+| **Briefing board & radio room** | Morning briefing: guest list, requests, overnight reports, weather, which areas are closed | Guests, radio, weather |
+| **Workshop & fuel bunker** | Daily vehicle check, refuel (fuel is logged and paid for), fix faults, fit upgrades | Vehicles §3 |
+| **Mess tent & fire pit** | Meet guests, take requests, tell the day's stories at dinner (score boost if accurate) | Guests §4 |
+| **Kitchen & store** | Load the cool box for bush breakfast/sundowner, first-aid kit, spare water | Kit |
+| **Askari post** | Night escorts to tents; incidents (elephant in camp, lion calling, hippo on the lawn) | Night events |
+| **Airstrip (shared)** | Pick up and drop off guests; emergency evacuations (flying-doctor call) | Guests, emergencies |
+| **Waterhole hide** (unlockable) | Low-level photo hide; photographer guests love it | Upgrades |
+| **Community** (consultant-designed) | Landowner meetings, the guide school, cultural visits done respectfully | Community goodwill |
+
+Camp upgrades come from **Lodge Reputation** (more tents, a second vehicle, a fly-camp kit, a hide). The head guide
+(an NPC mentor) runs the camp's guiding side until you take that role.
+
+## 3. Vehicles
+
+All vehicles are original designs. The hero vehicle follows the **look of a classic long-wheelbase open safari 4x4**
+(the 70-series Land Cruiser conversion that dominates East Africa) without copying any brand. Data is in
+`mara/data/DT_Vehicles.csv`.
+
+| Vehicle | Role | Notes |
+|---|---|---|
+| **Kifaru LX open safari 4x4** (hero) | Main game-drive vehicle | Open sides, canvas roof, 3 raised rows (6–7 guests), guide + spotter seats in front. Diesel, low-range box, diff lock. Rolled-up side canvas for rain. Fridge box, charging points, beanbags for cameras, rifle rack (ranger only) |
+| **Kifaru LX "Photo"** (upgrade) | Photographer and VIP guests | 4 swivel seats, camera mounts, fewer guests and more tips; quieter engine mounts |
+| **Pop-top 4x4 van** | Rival operators in the reserve; early-career borrowing | Roof hatch, 7 guests. Crowds crossings. Worse off-road. Shows the player what "budget safari" looks like |
+| **Camp utility pickup** | Supply runs, recovery, carrying the fly-camp kit | Winch, spare tyres, jerrycans |
+| **Ranger patrol vehicle** (NPC) | Conservancy and reserve rangers | Enforces rules and responds to poaching or human–wildlife conflict events |
+
+### How driving feels
+
+- **Chaos Vehicle physics** tuned for low speed: 5–30 km/h most of the time, a heavy body, soft leaf-spring
+  suspension. Stalling and low-range matter.
+- **Surfaces** come from the landscape layers. Each has its own grip and roughness, and they change with rain:
+
+  | Surface | Grip / handling |
+  |---|---|
+  | Murram (red gravel) roads | Good grip |
+  | Black-cotton soil | Grips when dry; when wet it becomes ice-like mud that eats clutches. This is the classic Mara trap |
+  | Sand luggas | Wheels dig in if you stop |
+  | Long grass | Hides holes and rocks |
+  | River fords | Depth versus wading depth matters |
+
+- **Engine off at sightings** is a button and a habit. Idle noise raises disturbance; a cold restart spooks the
+  closest animals a little.
+- **Positioning** is the skill: sun behind the guests, the animal's path ahead of you, no blocking escape routes, and
+  the right angle for the photographer in seat 3.
+
+### Fuel
+
+- **Tank:** 130 L (180 L with the long-range tank upgrade).
+- **Use:** about 14 L/100 km on game drives, about 1.2 L/h at idle, more in mud and low range.
+- **Refuelling:** at the camp bunker only. Running dry means a radio call and a long, embarrassing wait.
+- **Fuel log:** fuel is logged against your drives. The manager notices wasteful driving, which costs reputation.
+
+### Breakdowns and recovery
+
+Faults come from `mara/data/DT_VehicleFaults.csv`. Their chance rises with distance, rough ground, mud and skipped
+maintenance:
+
+| Fault | What happens | Field fix |
+|---|---|---|
+| Puncture | Common on acacia thorns and rocks | Get out to change the tyre: the full on-foot threat model applies, so check for lions first |
+| Stuck in mud / sand | Wheels spin, the vehicle sinks | Diff lock, low range, sand mats, jacking and digging, or radio for the pickup's winch |
+| Overheating | Dust and grass seeds block the radiator | Stop, clean the radiator, wait |
+| Fuel-filter blockage | Dust | Swap the filter |
+| Leaf-spring crack | Hard driving on rough ground | Limp home slowly |
+| Flat battery | You left the fridge and charging on with the engine off | Jump start from another vehicle |
+| Clutch failure | Mud abuse | Tow home |
+
+The **daily check** at the workshop (tyres, fluids, radiator, filters, spare) is a short ritual minigame. Skipping it
+saves 5 minutes and raises fault chances all day.
+
+### Radio
+
+- **VHF set in the vehicle** plus a handheld.
+- **Channels:** the camp channel, the conservancy guides' channel, the reserve's shared channel, and an emergency
+  channel.
+- **Guides use code words** for animals (often Maa or Swahili nicknames) so guests and rival camps don't decode every
+  sighting. This is a real habit. The game teaches you the codes, and learning them is part of being accepted.
+- **Radio etiquette** feeds **Network Goodwill**:
+  - share sightings,
+  - don't flood them,
+  - give way at a sighting when it's another vehicle's turn,
+  - help a stuck vehicle.
+
+## 4. Guests
+
+Guest types and their weights are in `mara/data/DT_GuestArchetypes.csv`. A stay is usually **3 nights (6–7 drives)**.
+Each guest has a profile: wishlist, patience, fear, comfort, knowledge and photos (GDD 07 §7.7).
+
+### Requests
+
+At dinner or the morning briefing, guests ask for things. Accepting is a promise: keeping it builds trust, breaking it
+costs more than refusing would have.
+
+| Request | Who asks | What it involves |
+|---|---|---|
+| "Can we see a leopard?" | Everyone | Plan around known territories, early starts, sausage-tree luggas; manage expectations honestly |
+| "Photograph a crossing" | Photographer, VIP | A full-day reserve trip with a packed lunch; reading the herd; may not happen |
+| "Bush breakfast" / "sundowner on a hill" | Honeymooners, families | Choose a safe, beautiful spot (sightlines, no buffalo in the thicket, the right light) |
+| "No more bumpy roads" | Nervous guests, older guests | Route choice; comfort over coverage |
+| "Can the kids track something?" | Family | A short guided walk to a safe track or dung trail, close to the vehicle |
+| "Stay with the cheetah until she hunts" | Photographer | Patience versus other guests' boredom in the same vehicle |
+| "Night drive" | VIP, birders | Conservancy only; red-filter spotlight; nocturnal species (GDD 03) |
+| "We want to visit a village" | Some | Only through the community programme, done respectfully (consultant) |
+
+**Mixed vehicles** are where the drama is: a photographer and a family with a bored 8-year-old in the same car. Seat
+plans, explaining, and splitting drives (once you have a second vehicle) are the tools.
+
+### What guests can't do
+
+Stand up near predators, get out of the vehicle, feed animals, or shout at a sighting. You have to stop it, kindly.
+Breaches cost Ethics and reputation even if the guest asked.
+
+## 5. A game drive, start to finish
+
+1. **Plan** (briefing board): weather, closures, overnight reports, radio rumours, guest wishes, fuel. Pick an area and
+   a rough route.
+2. **Search:** drive slowly and scan with binoculars. The spotter calls out finds. Signs come from tracks, alarm
+   calls, vultures and herd behaviour (GDD 07 §7.4).
+3. **Approach:**
+   - slow down and come in from the side, on the animal's terms,
+   - keep track of where the sun is,
+   - in the reserve, stay on roads;
+   - in the conservancy, go off-road within the rules (not over wet black-cotton soil, not near dens).
+4. **At the sighting:**
+   - engine off, position held;
+   - **interpret**: tell them what they're seeing and why it matters, with the facts from the journal;
+   - watch the animal's stress meter (diegetic signs: ears, tail, glances, moving off);
+   - **give other vehicles their turn** (conservancy cap of 5).
+5. **Leave well:** quietly, never cutting off a herd or a hunt.
+6. **Small moments:** dung beetles, birds, plants and tracks fill the gaps and save patience.
+7. **Break:** a coffee or breakfast stop at a safe spot.
+8. **Home:** the fuel log, the vehicle check-in, and updating the journal (new individuals, territories).
+
+Scoring per sighting:
+
+> Value = species base × behaviour × light × proximity (within rules) × exclusivity, minus stress and crowding.
+
+The prototype is `mara/sim/drive_sim.py` and the numbers are in doc 05 §5.
+
+## 6. Tracking and the field journal
+
+- **Signs:** footprints (species, age, direction, speed), dung (species, freshness), drag marks, feeding sign, scent
+  marks, flattened grass, alarm-call direction.
+- **Track age** depends on weather: crisp edges, insect tracks crossing it, dew, last night's rain or wind.
+- **The track-reading minigame:** kneel (only when safe), compare to the journal's reference casts, then estimate age
+  and direction. Accuracy grows with the **Tracking** skill and your Maasai tracker colleague's teaching.
+- **The field journal** is your career's memory:
+  - named individuals ("the Ridge Pride", "the old tusker with the broken left tusk") with ID photos (whisker spots,
+    ear notches),
+  - territories and favourite trees,
+  - den sites, kill sites and crossing points.
+- **Journal knowledge is the real currency:** a guide who knows the leopardess drinks at the lugga pool at 7am finds
+  her. Nothing is magically marked on a map.
+
+## 7. Rules: conservancy versus reserve
+
+Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 05 §1. In short:
+
+| | Conservancy (home) | National Reserve (day trips) |
+|---|---|---|
+| Off-road driving | Yes, with rules | No |
+| Vehicles per sighting | Capped at 5 | No cap (crowds) |
+| Night drives and walks | Allowed | Not allowed |
+| What it's like | Freedom and responsibility | The migration, crossings, crowds and rangers |
+| Fees | Conservancy fees pay the landowners | Park entry fees |
+
+**Enforcement:**
+- **Rangers patrol both.** A breach seen by a ranger brings a warning, then a fine, then a suspension from the reserve.
+- **Other guides report you too.**
+- **Ethics** is a hidden score that colours everything: guest reviews, network goodwill, community goodwill, and the
+  head guide's trust.
+
+## 8. Money, tips and reputation
+
+| Currency | Earned from | Spent on |
+|---|---|---|
+| **Salary** (monthly) | Your grade (§10) | Living costs, family back home (a life-sim thread), savings |
+| **Tips** | Guest stars (`TipBaseUSD` × stars) | Personal kit: binoculars, field guides, camera, clothing, phone credit |
+| **Lodge Reputation** | Reviews, safety, sightings, ethics | Camp upgrades, the second vehicle, the hide, more and better guests |
+| **Network Goodwill** | Radio etiquette, helping others | Better and earlier radio information, help when stuck |
+| **Community Goodwill** | Respecting rules, training local spotters, conservation work | New areas, landowner stories, access to the guide school |
+
+## 9. Time, day and night, and seasons
+
+**A day:** the loop in GDD 07 §7.2. The morning drive is 06:15–09:45; the midday break covers the workshop, journal,
+study and chatting with guests; the afternoon drive runs 16:00–18:30; then the sundowner, dinner, the night drive
+(conservancy only) and askari escorts. Time runs about 1 real minute = 6 game minutes while driving and skips during
+downtime.
+
+**The calendar** (weights in `mara/data/DT_Seasonality.csv`):
+
+| Months | Season | What changes |
+|---|---|---|
+| Jan–Feb | Short dry | Green plains, resident game, good predators; the migration is calving in the southern Serengeti |
+| Mar–May | **Long rains** | Black-cotton mud, closed tracks, swollen luggas, flash floods (GDD 02), few guests, cheap rates, newborns, dramatic skies |
+| Jun–Jul | Dry, migration arrives | Herds pour in from the south; the first crossings; the season fills up |
+| **Aug–Sep** | **Peak migration** | River crossings on the Mara (doc 05), lions and cheetahs feasting, crocodile ambushes, crowded crossings, full camp, high tips, high pressure |
+| Oct–Nov | Short rains | Herds drift back south; quieter, green flush |
+| Dec | Festive high season | Families, full camp, green landscape |
+
+**The Great Migration:**
+- herds are simulated as Mass flow fields (GDD 01 §1.3), moving north in June–July and south in October–November;
+- crossings are emergent: a herd gathers, hesitates, and one animal commits;
+- crossings can be **turned back by vehicles** that block the far bank.
+
+## 10. Career
+
+| Grade | How you get there | What it unlocks |
+|---|---|---|
+| **Spotter** | Start | Ride with the head guide; spot, learn the radio codes, carry the cool box. No guests of your own |
+| **Junior guide** (Bronze-equivalent exam) | Pass the written + practical exam; good mentor reviews | Your own vehicle with easy guests, conservancy only |
+| **Guide** (Silver-equivalent) | Exam + guest stars + no serious breaches | Reserve day trips, photographers, night drives, walking safaris |
+| **Senior guide** (Gold-equivalent) | Exam + reputation + a specialism | VIP/private vehicles, fly-camp expeditions, research partnerships, training spotters |
+| **Head guide** | Story arc: the mentor retires | Run the guide team, schedule vehicles and guests, decide camp policy |
+
+The exams are a fictional guides' association modelled on how Kenyan guide certification works (a written test plus
+a practical drive with an examiner). They are not branded as the real body unless we get permission.
+
+**Skills** (they rise with use and study, as in a life sim): Spotting, Tracking, Driving, Interpretation, Birding,
+Photography, Bushcraft, First Aid, Hospitality, Languages (Maa, Swahili, plus guests' languages for small bonuses).
+
+**Life threads:**
+- family in your home village (send money, visits on leave),
+- friendships and rivalries with other guides,
+- the mentor,
+- a guide school for young community members.
+
+## 11. Safety and emergencies
+
+On-foot moments use the survival layer (GDD 05): changing a tyre, walking safaris, bush breakfasts and fly-camps.
+
+Emergencies:
+- guest heatstroke,
+- a snakebite or bee-sting allergy,
+- a vehicle stuck as night falls,
+- an elephant mock-charging the vehicle,
+- a flash flood at a lugga.
+
+You handle them with first aid, the radio, and the evacuation flow (airstrip, flying doctor). Safety record is a big
+part of Lodge Reputation, and a guest injury can end a season.
+
+## 12. How it's built (Unreal, high level)
+
+| System | Unreal | Data |
+|---|---|---|
+| Terrain, rivers | Landscape + Water plugin (`mara/terrain`, river import script) | Copernicus GLO-30 |
+| Second hero tile (conservancy + camp) | Same terrain tool: `--slice-center <lon> <lat>` in the north-east | Picked once the camp area is decided |
+| Vehicles | Chaos Vehicle; surface physical materials per landscape layer and wetness | `DT_Vehicles`, `DT_VehicleFaults` |
+| Animals | StateTree individuals + Mass herds (GDD 01) | `DT_Fauna`, `DT_Seasonality`, `DT_SightingBehaviour` |
+| Guests | Guest subsystem; satisfaction maths ported from `drive_sim.py` | `DT_GuestArchetypes` |
+| Radio, guides | AI rival guides as Mass-lite agents with schedules; radio message bus | Codes table (to write) |
+| Time, weather | Sky rig + climate subsystem (GDD 02/03) | `DT_Seasonality` |
+| Journal, career | SaveGame + data assets per individual animal | Generated per save |
+| Rendering | Lumen HWRT, VSM, DLSS (doc 06) | `DefaultEngine.ini` |
+
+## 13. First playable slice
+
+Doc 05 is **"Crossing Day"**: one reserve morning drive in August on the real Mara–Talek tile. It tests sightings,
+positioning, rules, guests and the crossing. Camp and career come after it:
+
+1. **Slice 1, Crossing Day** (doc 05): drive, sightings, guests, crossing, scoring.
+2. **Slice 2, a day at camp:** briefing board, workshop check, one conservancy drive with off-road rules, a
+   puncture, a sundowner, dinner stories, the askari walk.
+3. **Slice 3, a guest's stay:** 3 nights, requests, two vehicles of mixed guests, reviews and tips.
+4. Then the calendar, the career and the life threads.

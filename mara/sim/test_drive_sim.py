@@ -82,3 +82,19 @@ def test_rain_lowers_satisfaction():
         rng = random.Random(9)
         return d._mean(d.simulate_drive(DATA, [g], d.RESPECTFUL, month, rng=rng).guest_scores[g][0] for _ in range(200))
     assert mean_stars(4) < mean_stars(8)
+
+
+def test_vehicle_tables_are_consistent():
+    vehicles = d._read("DT_Vehicles.csv")
+    faults = d._read("DT_VehicleFaults.csv")
+    assert "KifaruLX" in vehicles
+    for name, v in vehicles.items():
+        assert 0 <= float(v["Comfort"]) <= 1 and 0 < float(v["BaseReliability"]) <= 1, name
+        assert float(v["FuelTankL"]) > 0 and int(v["GuestSeats"]) >= 0, name
+    for name, f in faults.items():
+        assert f["PlayerMustGetOut"] in ("0", "1") and f["DrivableAfter"] in ("0", "1"), name
+        if float(f["FieldFixMinutes"]) == 0:
+            assert f["PlayerMustGetOut"] == "0", name
+    # a 3.5 h drive (~60 km) on rough ground should usually be fault-free but not always
+    per_drive = sum(float(f["BasePer100km"]) * 0.6 for f in faults.values())
+    assert 0.3 < per_drive < 1.0

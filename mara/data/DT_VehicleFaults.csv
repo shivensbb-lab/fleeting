@@ -1,0 +1,9 @@
+Name,DisplayName,BasePer100km,RoughGroundMult,MudMult,SkippedCheckMult,FieldFixMinutes,PlayerMustGetOut,DrivableAfter,Severity
+Puncture,Puncture,0.60,3.0,1.0,1.5,20,1,1,0.3
+StuckMud,Stuck in mud,0.20,1.0,12.0,1.0,40,1,1,0.4
+StuckSand,Stuck in a sand lugga,0.15,2.0,1.0,1.0,30,1,1,0.3
+Overheating,Overheating (blocked radiator),0.10,1.0,1.5,3.0,25,1,1,0.3
+FuelFilter,Blocked fuel filter,0.05,1.0,1.0,4.0,15,1,1,0.3
+LeafSpring,Cracked leaf spring,0.04,4.0,1.0,1.5,0,0,1,0.6
+FlatBattery,Flat battery,0.05,1.0,1.0,2.0,10,1,1,0.2
+ClutchFailure,Clutch failure,0.01,1.0,6.0,2.0,0,0,0,0.9

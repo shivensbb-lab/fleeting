@@ -1,0 +1,6 @@
+Name,DisplayName,Role,GuestSeats,FuelTankL,FuelUseL100km,IdleFuelLph,TopSpeedKmh,GroundClearanceMm,WadingDepthMm,Comfort,EngineNoise,SilhouetteDisturbance,BaseReliability,CostKES,Unlock
+KifaruLX,Kifaru LX open safari 4x4,GameDrive,7,130,14,1.2,120,230,700,0.6,0.5,0.20,0.92,0,Start
+KifaruLXPhoto,Kifaru LX Photo,GameDrive,4,180,14,1.2,120,230,700,0.8,0.35,0.15,0.94,3500000,SeniorGuide
+PopTopVan,Pop-top 4x4 van,GameDrive,7,90,12,1.0,140,200,450,0.5,0.6,0.30,0.88,0,RivalOnly
+CampPickup,Camp utility pickup,Utility,2,130,13,1.1,130,220,600,0.4,0.6,0.25,0.95,0,Start
+RangerPatrol,Ranger patrol vehicle,Ranger,4,130,14,1.2,130,230,700,0.4,0.6,0.25,0.95,0,NPC

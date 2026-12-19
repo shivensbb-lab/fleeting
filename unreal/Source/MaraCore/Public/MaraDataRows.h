@@ -149,3 +149,52 @@ struct FMaraGuestArchetypeRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") FString WishlistTags;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guest") float TipBaseUSD = 40.f;
 };
+
+/** DT_Vehicles.csv - original vehicle designs (no real brands). */
+USTRUCT(BlueprintType)
+struct FMaraVehicleRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle") FText DisplayName;
+	/** GameDrive | Utility | Ranger */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle") FName Role;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Vehicle") int32 GuestSeats = 6;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fuel") float FuelTankL = 130.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fuel") float FuelUseL100km = 14.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fuel") float IdleFuelLph = 1.2f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Handling") float TopSpeedKmh = 120.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Handling") float GroundClearanceMm = 230.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Handling") float WadingDepthMm = 700.f;
+	/** 0..1, feeds guest Comfort on rough ground. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guests") float Comfort = 0.6f;
+	/** 0..1, idle/driving noise added to disturbance stress. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wildlife") float EngineNoise = 0.5f;
+	/** 0..1, how un-vehicle-like the shape is to animals (pop-tops with standing guests are worse). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wildlife") float SilhouetteDisturbance = 0.2f;
+	/** 0..1, multiplies out fault chances (1 = never breaks). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Faults") float BaseReliability = 0.9f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Economy") int32 CostKES = 0;
+	/** Start | career grade name | RivalOnly | NPC */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Economy") FName Unlock;
+};
+
+/** DT_VehicleFaults.csv - chance per 100 km, scaled by ground, mud and skipped daily checks. */
+USTRUCT(BlueprintType)
+struct FMaraVehicleFaultRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float BasePer100km = 0.1f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float RoughGroundMult = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float MudMult = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float SkippedCheckMult = 1.f;
+	/** 0 = can't be fixed in the field. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float FieldFixMinutes = 20.f;
+	/** Fixing it puts the guide on foot: full threat model applies. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") bool PlayerMustGetOut = true;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") bool DrivableAfter = true;
+	/** 0..1, guest comfort/fear hit and reputation impact. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float Severity = 0.3f;
+};
