@@ -13,7 +13,9 @@ first pass to check in the editor.
 | `mara_home_slice_river_splines.json` | 6 river centrelines in Landscape-local cm, with width and catchment, for Water-plugin river splines |
 | `mara_home_slice_slope_mask.png` | Slope 0–35°. Use it for rock/erosion layers and for PCG exclusion. |
 | `mara_full_height_r16.png` | **Whole reserve and Mara Triangle blockout**: 69.8 × 69.8 km at 1009² (69 m/px). Use it for distant terrain and the world map. |
-| `mara_full_*` | The same masks and splines for the full area (42 river splines) |
+| `mara_home_slice_river_maps.png` | **River flow, depth and foam** for the hero area (`bake_river_maps.py`, below). RGBA, linear: R/G flow (128 = still, ±3 m/s), B depth (0–4 m), A foam |
+| `mara_home_slice_river_maps.json` | Its encoding, per-river hydraulics (Mara: 2.2 m deep at bankfull, median 1.3 m/s) and per-spline-point velocity and depth for the Water plugin |
+| `mara_full_*` | The same masks and splines for the full area (42 river splines). River maps: JSON only (69 m/px is too coarse for a river texture) |
 | `*_preview.png` | Hillshade previews with rivers, for people to look at |
 | `*_unreal_import.json` | Exact Landscape import numbers for each heightmap |
 
@@ -37,8 +39,9 @@ On first run it downloads 4 tiles (about 145 MB) from the public `copernicus-dem
    landscape by the difference between their `utm_origin_top_left_m` values (in cm) and by (1525.2 − 1813.7) m in Z.
 4. Rivers: run `unreal/Scripts/mara_import_rivers.py` (Water plugin on, Landscape created with Edit Layers). It makes
    one **Water Body River** per entry in `*_river_splines.json` and places its spline points from `points_cm`
-   (X east, Y south, local to the Landscape actor), with width from `width_m`. The script has not been run in Unreal
-   yet, so check the first river by eye.
+   (X east, Y south, local to the Landscape actor), with width from `width_m`. Pass
+   `maps_json=".../mara_home_slice_river_maps.json"` to also set per-point depth and velocity. The script has not been
+   run in Unreal yet, so check the first river by eye.
 5. Paint layers: drive the auto-material with `rivers_mask` (riverine forest/mud) and `slope_mask` (rock, erosion).
    PCG graphs can sample the same textures.
 
@@ -83,3 +86,47 @@ GLO-30 is distributed free of charge for public use. I could not open the licenc
 **confirm that the terms allow commercial redistribution before a commercial release**. They can be found on ESA's
 Copernicus DEM page and the AWS open-data registry entry. Shipping derived terrain (not the raw tiles) is the usual
 case, but check it.
+
+## River maps: flow, depth and foam (`bake_river_maps.py`)
+
+Shiv pointed at **Waterways** (github.com/Arnklit/Waterways) for rivers. Checked 2026-12-19: it's an add-on for
+**Godot 3**, not Unreal (MIT, v0.2.1, last change August 2022), so it can't run in MARA. Its good idea carries over:
+bake flow and foam maps from the river's curve, so water runs faster mid-channel and on steep stretches and foams at
+the banks. Unreal's Water plugin stays the base (river splines, carving, buoyancy, ray-traced reflections). It
+gives each river one speed per spline point, so this script bakes the rest from the same splines:
+
+```
+python mara/tools/terrain/bake_river_maps.py mara/terrain/mara_home_slice
+```
+
+- **Depth:** 0.27 × width^0.6 at bankfull, as a parabolic channel. Mara 33 m wide → 2.2 m.
+- **Speed:** Manning's equation from the bed slope fitted over ±1 km, capped at 2.4 m/s mean because 30 m DEM steps
+  fake drops. It's 1.25 × (1 − u⁴) of the mean across the channel, where u is the distance from the centre over the
+  half width. Mara: median 1.3 m/s.
+- **Foam:**
+  - at the banks of fast water;
+  - on riffles, where the bed slope is above 0.4% (full at 1.2%);
+  - where rivers meet.
+  About 11% of the hero-area river foams.
+- **Seasons:** the bake is bankfull. At runtime, scale depth by the weather sim's river stage and speed by
+  stage^(2/3) instead of re-baking.
+
+In Unreal:
+- **Texture import:** compression *Masks*, sRGB off, same UVs as the Landscape (one pixel per vertex).
+- **River material:** pan two normal-map samples along the flow vector, half a cycle apart, and blend them (the
+  standard flow-map trick, the same one Waterways uses). Fade foam in from A and murk from B; the Mara is brown and
+  silty, so keep it fairly opaque.
+- **Gameplay** reads the same map: crossing depth and current for the vehicle, wildebeest and crocs.
+- **Check:** per the `game-visuals` rule, compare the same crossing, time of day and seed before and after. Check that
+  reflections are ray-traced (hardware RT on) and not screen-space: pan the camera and watch that bank reflections
+  don't vanish at the screen edge.
+
+Tests: `test_bake_river_maps.py`, run by `test_all.sh` step 1. It covers:
+- flow follows the river and is fastest mid-channel;
+- dry outside the banks;
+- steeper means faster and foamier;
+- realistic Mara speed;
+- confluence foam;
+- encode/decode round trip;
+- the real hero slice bakes.
+

@@ -14,8 +14,10 @@ run() { if "$@"; then echo "   ok"; else echo "   FAILED: $*"; FAIL=1; fi; }
 step "1. Python models and data tables (pytest)"
 run bash -c "cd mara/sim && python3 -m pytest -q ."
 if [ -f mara/tools/terrain/test_build_mara_terrain.py ]; then
-  run bash -c "cd mara/tools/terrain && python3 -m pytest -q test_build_mara_terrain.py"
+  run bash -c "cd mara/tools/terrain && python3 -m pytest -q test_build_mara_terrain.py test_bake_river_maps.py"
 fi
+# Unreal editor Python scripts can't run here (no engine), but they must at least parse
+run bash -c "python3 -m py_compile unreal/Scripts/*.py"
 
 step "2. Test vectors are up to date with the models"
 # Snapshot the vector files on disk, regenerate them from the models, and compare: any difference means a model or

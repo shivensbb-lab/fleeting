@@ -19,16 +19,16 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Blender**: Shiv has the newest (assumed 5.3.x, the same as the sandbox tests; the scripts need 4.2+). ✔ check:
   `Help → About` shows the version; tell Claude if it isn't 5.3.x. Then set `MARA_BLENDER` to blender.exe's path so
   `test_all.sh` runs the Blender checks too.
-- [ ] **TRELLIS, your model generator** (Microsoft's, already installed; first choice, doc 13 §14).
+- [ ] **TRELLIS, your model generator** (Microsoft's; you've already run it on this PC, so it works on the 5070 Ti;
+  doc 13 §14).
   1. **Which one is it?** Tell Claude whether you have TRELLIS v1 or TRELLIS.2, and whether it runs inside
      ComfyUI (native TRELLIS.2 nodes or visualbruno's ComfyUI-Trellis2) or as Microsoft's own repo.
-  2. **Fit 16 GB:** run one animal at TRELLIS.2's lower resolution (512³, then 1024³) with low-VRAM mode on, and
-     other GPU apps closed. Microsoft says TRELLIS.2 wants 24 GB and v1 16 GB.
+  2. **Run one animal** with the settings you used before.
   3. **Shape only for the game.** Don't use its textured-GLB export: that bakes with nvdiffrast, whose licence allows
      only non-commercial use. `prep_animal.py` bakes the maps in Blender instead.
   ✔ check: a wildebeest from a reference photo you may use, opened in Blender, run through
   `mara/tools/blender/prep_animal.py` (`"passed": true`), then `rig_animal.py` (`"passed": true`).
-- [ ] **Only if TRELLIS won't run (out of memory, or won't start on Windows): Hunyuan3D 2.1 in ComfyUI** (Tencent's).
+- [ ] **Only if that TRELLIS test fails: Hunyuan3D 2.1 in ComfyUI** (Tencent's).
   1. **Licence:** fine in the UAE; not covered in the EU/UK/South Korea; a separate licence above 1M monthly users.
   2. **Custom node:** in ComfyUI Manager, install **ComfyUI-Hunyuan3d-2-1** by visualbruno (not kijai's wrapper,
      which is for 2.0). Get models only from tencent/Hunyuan3D-2.1 on Hugging Face.

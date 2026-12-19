@@ -375,10 +375,10 @@ TRELLIS won't run on his PC.
 4. Claude checks on his install which steps call nvdiffrast before the first real animal. This is a reading of the
    licences, not legal advice; get one written check before release.
 
-**Day one (doc 10):**
-- Check which TRELLIS he has: v1 or TRELLIS.2, ComfyUI nodes or the standalone repo.
-- Run one animal at the settings that fit 16 GB.
-- If it runs out of memory or won't start on Windows, use Hunyuan3D 2.1 instead.
+**Day one (doc 10):** Shiv has already used TRELLIS on this PC, so it runs on his 16 GB card.
+- Check which version it is (v1 or TRELLIS.2, ComfyUI or standalone).
+- Run one animal through prep and rig.
+- Hunyuan3D 2.1 only if that test fails.
 
 Sources: [TRELLIS repo](https://github.com/microsoft/TRELLIS) · [TRELLIS.2-4B card](https://huggingface.co/microsoft/trellis.2-4b) ·
 [nvdiffrast licence](https://github.com/NVlabs/nvdiffrast/blob/main/LICENSE.txt) ·

@@ -10,7 +10,8 @@ Before you run it:
 Run inside the Unreal Editor (Python Editor Script Plugin enabled), from the Output Log "Python" console:
     import mara_import_rivers
     mara_import_rivers.build(r"C:/path/to/fleeting/mara/terrain/mara_home_slice_river_splines.json",
-                             landscape_label="Landscape", min_catchment_km2=20)
+                             landscape_label="Landscape", min_catchment_km2=20,
+                             maps_json=r"C:/path/to/fleeting/mara/terrain/mara_home_slice_river_maps.json")
 
 Points in the JSON are local to the Landscape actor (cm, X east, Y south, Z relative to the actor),
 so each river actor is placed at the Landscape's location and receives the points in LOCAL space.
@@ -45,35 +46,47 @@ def _clear_previous():
             _actors().destroy_actor(a)
 
 
-def _try_set_width(actor, n_points, width_cm):
-    """Best effort: per-point river width lives in UWaterSplineMetadata."""
+def _try_set_curve(actor, prop, values, what):
+    """Best effort: per-point river width/depth/velocity live in UWaterSplineMetadata curves."""
     try:
         meta = actor.get_editor_property("water_spline_metadata")
-        curve = meta.get_editor_property("river_width")
+        curve = meta.get_editor_property(prop)
         pts = []
-        for i in range(n_points):
+        for i, v in enumerate(values):
             p = unreal.InterpCurvePointFloat()
             p.in_val = float(i)
-            p.out_val = float(width_cm)
+            p.out_val = float(v)
             pts.append(p)
         curve.set_editor_property("points", pts)
-        meta.set_editor_property("river_width", curve)
+        meta.set_editor_property(prop, curve)
         return True
     except Exception as e:  # property names differ between engine versions
-        unreal.log_warning(f"[MaraRivers] could not set width automatically ({e}); set it by hand")
+        unreal.log_warning(f"[MaraRivers] could not set {what} automatically ({e}); set it by hand")
         return False
 
 
-def build(json_path, landscape_label="Landscape", min_catchment_km2=20.0, clear=True):
+def _try_set_width(actor, n_points, width_cm):
+    return _try_set_curve(actor, "river_width", [width_cm] * n_points, "width")
+
+
+def build(json_path, landscape_label="Landscape", min_catchment_km2=20.0, clear=True, maps_json=None):
+    """maps_json: optional *_river_maps.json from mara/tools/terrain/bake_river_maps.py. With it, each river also
+    gets per-point depth and velocity (Manning hydraulics from its slope) instead of the plugin defaults."""
     with open(json_path, "r") as f:
         data = json.load(f)
+    hydro = {}
+    if maps_json:
+        with open(maps_json, "r") as f:
+            hydro = {r["index"]: r for r in json.load(f)["rivers"]}
     land = _find_landscape(landscape_label)
     origin = land.get_actor_location()
     if clear:
         _clear_previous()
 
     made = 0
-    for i, river in enumerate(sorted(data["rivers"], key=lambda r: -r["catchment_km2"])):
+    order = sorted(range(len(data["rivers"])), key=lambda k: -data["rivers"][k]["catchment_km2"])
+    for i, src in enumerate(order):
+        river = data["rivers"][src]
         if river["catchment_km2"] < min_catchment_km2 or len(river["points_cm"]) < 2:
             continue
         actor = _actors().spawn_actor_from_class(unreal.WaterBodyRiver, origin, unreal.Rotator(0, 0, 0))
@@ -85,13 +98,21 @@ def build(json_path, landscape_label="Landscape", min_catchment_km2=20.0, clear=
         spline = actor.get_water_spline()
         spline.clear_spline_points(False)
         # The heightmap is upsampled 30 m data, so every 4th point is plenty for a spline
-        pts = river["points_cm"][::4] + ([river["points_cm"][-1]] if (len(river["points_cm"]) - 1) % 4 else [])
+        idx = list(range(0, len(river["points_cm"]), 4))
+        if idx[-1] != len(river["points_cm"]) - 1:
+            idx.append(len(river["points_cm"]) - 1)
+        pts = [river["points_cm"][k] for k in idx]
         for x, y, z in pts:
             spline.add_spline_point(unreal.Vector(x, y, z), unreal.SplineCoordinateSpace.LOCAL, False)
         spline.update_spline()
 
         width_cm = river["width_m"] * 100.0
         ok = _try_set_width(actor, len(pts), width_cm)
+        h = hydro.get(src)
+        if h:
+            _try_set_curve(actor, "depth", [h["point_depth_cm"]] * len(pts), "depth")
+            # Velocity in cm/s, Manning from the bed slope; check the first river's flow speed by eye
+            _try_set_curve(actor, "water_velocity_scalar", [h["point_velocity_cm_s"][k] for k in idx], "velocity")
         unreal.log(f"[MaraRivers] {label}: {len(pts)} points, width {river['width_m']} m"
                    f"{'' if ok else ' (set width by hand)'}")
         made += 1
