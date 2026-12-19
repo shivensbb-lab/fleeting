@@ -6,6 +6,7 @@ web-app repo is not the place for gigabytes of `.uasset`s):
 | File | Why |
 |---|---|
 | `.gitignore` | Keeps Binaries/Intermediate/Saved/DerivedDataCache out of git |
+| `Config/DefaultEngine.ini` | Ray tracing (Lumen HWRT), Nanite, VSM, DX12 and TSR fallback; see docs/mara-reboot/06 |
 | `.gitattributes` | Sends `.uasset`/`.umap`/`.blend`/textures through Git LFS and marks binary assets *lockable*, so two people can't edit one map at once |
 
 Then copy these from this repo into the new project:
