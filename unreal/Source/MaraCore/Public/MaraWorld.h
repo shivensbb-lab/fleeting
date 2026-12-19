@@ -28,10 +28,10 @@ namespace MaraWorld
 		Camp = 2
 	};
 
-	/** Shiv: an in-game day (24 h) lasts 10 real minutes, whatever you're doing. No fast travel. */
-	constexpr double DayLengthRealMinutes = 10.0;
+	/** Shiv: 20 real minutes per game hour (3x real time), whatever you're doing. No fast travel. */
+	constexpr double DayLengthRealMinutes = 24 * 20.0;
 
-	/** Game minutes per real minute (144 at the default 10-minute day). The day length is a project setting. */
+	/** Game minutes per real minute (3 at the default 480-minute day). The day length is a project setting. */
 	inline double TimeScale(EActivity, double RealMinutesPerDay = DayLengthRealMinutes)
 	{
 		return 1440.0 / std::max(0.1, RealMinutesPerDay);

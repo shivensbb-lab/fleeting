@@ -233,8 +233,8 @@ Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 0
 
 **A day:** the loop in GDD 07 §7.2. The morning drive is 06:15–09:45; the midday break covers the workshop, journal,
 study and chatting with guests; the afternoon drive runs 16:00–18:30; then the sundowner, dinner, the night drive
-(conservancy only) and askari escorts. **Shiv: an in-game day lasts 10 real minutes** (the clock runs at 144× in
-every activity; a project setting), and there is **no fast travel**. See doc 12 §3 for what that means for driving.
+(conservancy only) and askari escorts. **Shiv: a game hour lasts 20 real minutes** (the clock runs at 3× in every
+activity; a project setting), and there is **no fast travel**. See doc 12 §3 for what that means for driving.
 
 **The calendar** (weights in `mara/data/DT_Seasonality.csv`):
 

@@ -40,7 +40,7 @@ save point, which fits the "sleep ends the day" rule. An autosave for crashes ca
 |---|---|---|
 | 05:30 | Wake (or 08:00 after a collapse: `bMissedMorning`, and Mama Njeri covers your drive) | `OnNewDay(Day, bMissedMorning)` |
 | Each game hour | Schedule hooks: booking board, radio chatter, animal routines | `OnHour(Hour)` |
-| Driving | Clock at 144× (a day = 10 real min); fatigue +0.06/h | `SetActivity(Drive)` |
+| Driving | Clock at 3× (a game hour = 20 real min); fatigue +0.06/h | `SetActivity(Drive)` |
 | In camp | Same clock speed; fatigue +0.035/h | `SetActivity(Camp)` |
 | Jobs that take time | Tyre change, workshop, waiting at a crossing | `AdvanceMinutes(n)` |
 | After each drive | Average guest stars feed your **performance**, not your wallet | `RecordDrive(avgStars)` |
@@ -50,23 +50,22 @@ save point, which fits the "sleep ends the day" rule. An autosave for crashes ca
 | 20:00 onward, at a bed | **Sleep** ends the day: pay (if it's the last day of the month), raises, area unlocks, save | `TryGoToBed(true)` → `OnPayday`, `OnAreaUnlocked`, `OnNewDay` |
 | 02:00, or fatigue reaches 1 | You fall asleep where you are and miss the morning drive | `OnCollapsed` → day ends anyway |
 
-### Time, distance and no fast travel (Shiv: 10-minute days, no fast travel)
+### Time, distance and no fast travel (Shiv: 20 real minutes per game hour, no fast travel)
 
-The clock runs at **144×** in every activity (`RealMinutesPerGameDay` = 10), so the vehicle drives at real speed while
-the clock runs fast:
+The clock runs at **3×** in every activity (`RealMinutesPerGameDay` = 480). The vehicle drives at real speed:
 
 | | Game time | Real time | Distance at 40 km/h on a track |
 |---|---|---|---|
-| Morning drive 06:15–09:45 | 3 h 30 | **~1.5 min** | **~1 km** |
-| Waking day 05:30–22:00 | 16 h 30 | ~6.9 min | ~4.6 km |
-| A whole 24 h | 24 h | 10 min | ~6.7 km |
-| Camp → Crossing Day tile (~13 km) | **~2 days** | ~20 min | 13 km |
+| Morning drive 06:15–09:45 | 3 h 30 | **70 min** | ~45 km of driving (a real drive covers 30–60 km) |
+| Afternoon drive 16:00–18:30 | 2 h 30 | 50 min | ~33 km |
+| Waking day 05:30 → bed at 20:00 | 14 h 30 | 4 h 50 | |
+| Waking day 05:30 → bed at 22:00 | 16 h 30 | **5 h 30** | |
+| A whole 24 h | 24 h | 8 h (the night is skipped by sleeping) | |
+| Camp → Crossing Day tile (~13 km) | ~1 h | ~20 min | 13 km |
 
-With no fast travel, a game drive only reaches about 1 km from camp, and the Crossing Day site is a two-day trip.
-**This needs Shiv's call (asked):** did "10 min" mean **10 real minutes per game day** (built, as above) or **10
-real minutes per game hour**? The second is 6× (`RealMinutesPerGameDay` = 240), which the earlier docs used for
-driving: a morning drive lasts ~35 real minutes and reaches ~20 km, and Crossing Day is a morning's drive from camp.
-Changing it is one setting; the code and tests handle both.
+Game drives feel like real drives, and Crossing Day is a morning's drive from camp. A full waking day is a long
+session, so the bed (the save point) is where most play sessions will end. **Midday** in camp is where you can skip
+time (`Nap`, workshop jobs, `AdvanceMinutes`); there's still no fast travel.
 
 **Fatigue matters:** `GetSpottingMultiplier()` (1.0 rested, ~0.75 at the end of a normal day, 0.55 exhausted)
 scales your spotting range and how quickly animals are noticed. Short nights carry tiredness into the next day.

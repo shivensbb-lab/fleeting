@@ -9,7 +9,7 @@ enum class EMaraActivity : uint8
 {
 	Drive,  // in the vehicle
 	Foot,   // on foot outside camp
-	Camp    // around camp (the clock runs at 144x everywhere: a day is 10 real minutes; fatigue differs)
+	Camp    // around camp (the clock runs at 3x everywhere: a game hour is 20 real minutes; fatigue differs)
 };
 
 UENUM(BlueprintType)
