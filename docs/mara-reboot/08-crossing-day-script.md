@@ -191,7 +191,7 @@ Only if the player is lucky or has followed signs:
 
 ## Dialogue system notes
 
-- **Lines are data.** Store them in a DataTable (`DT_Dialogue`: Speaker, Line, Language, Conditions, Effects) so
+- **Lines are data.** They live in `mara/data/DT_Dialogue.csv` (row struct `FMaraDialogueRow`; checked by `mara/sim/test_dialogue.py`) so
   writers and the Maa consultant can edit without code.
 - **Voice:** record the Swahili and Maa lines with native speakers. Subtitles appear in the player's language; codes
   show decoded once learnt.

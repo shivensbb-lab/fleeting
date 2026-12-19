@@ -198,3 +198,28 @@ struct FMaraVehicleFaultRow : public FTableRowBase
 	/** 0..1, guest comfort/fear hit and reputation impact. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Fault") float Severity = 0.3f;
 };
+
+/** DT_Dialogue.csv - one spoken line or one player choice (doc 08). Lines are data so writers and the Maa
+ *  consultant can edit them without code. Choices sharing a ChoiceGroup are offered together. */
+USTRUCT(BlueprintType)
+struct FMaraDialogueRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") int32 Beat = 0;
+	/** Cast id: Player, Saitoti, MamaNjeri, Kamau, RangerChebet, Arjun, Priya, Lars, Margaret. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FName Speaker;
+	/** English | Swahili | Maa */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FName Language;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FText Line;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") bool IsChoice = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FName ChoiceGroup;
+	/** Flags that must all be true, joined by '&' (e.g. "PromisedLions&NoLion"). Empty = always. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FString Conditions;
+	/** "Key:value" pairs joined by '|' (e.g. "Fear.Margaret:-0.1|Goodwill.Network:+0.05"). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FString Effects;
+	/** Row to play next, or a ChoiceGroup to offer. Empty = back to gameplay. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") FName Next;
+	/** Must be checked by a native speaker before recording. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dialogue") bool NeedsReview = false;
+};

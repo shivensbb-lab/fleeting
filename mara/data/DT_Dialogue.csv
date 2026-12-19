@@ -1,0 +1,36 @@
+Name,Beat,Speaker,Language,Line,IsChoice,ChoiceGroup,Conditions,Effects,Next,NeedsReview
+B1_Greet,1,Saitoti,Maa,Sopa.,false,,,,B1_C1,true
+B1_C1a,1,Player,Maa,Ipa. Ready?,true,B1_C1,,,B1_C1a_R,true
+B1_C1a_R,1,Saitoti,English,The car is ready. Are you?,false,,,,B1_Njeri,false
+B1_C1b,1,Player,English,Morning! Big day!,true,B1_C1,,,B1_C1b_R,false
+B1_C1b_R,1,Saitoti,English,"Every day is big for the animals. For us it's just early.",false,,,,B1_Njeri,false
+B1_Njeri,1,MamaNjeri,English,"Lemaiyan, it's your first reserve trip with guests. Check the car properly. The reserve doesn't forgive a flat battery at a crossing.",false,,,,,false
+B1_SkipCheck,1,Saitoti,Swahili,"Pole pole is for driving, not for checking.",false,,DailyCheckSkipped,,,false
+B2_Arjun,2,Arjun,English,"So, lions today? Like, guaranteed?",false,,,,B2_C1,false
+B2_C1a,2,Player,English,"Nothing's guaranteed. That's why it's special. But this time of year, our chances are good.",true,B2_C1,,Trust.All:+0.05,B2_C1a_R,false
+B2_C1a_R,2,Lars,English,Good answer.,false,,,,B2_Margaret,false
+B2_C1b,2,Player,English,Definitely! I know exactly where they are.,true,B2_C1,,Flag.PromisedLions:1,B2_Margaret,false
+B2_C1c,2,Player,English,Guaranteed? Only the dust.,true,B2_C1,,Satisfaction.Priya:+0.03,B2_Margaret,false
+B2_Margaret,2,Margaret,English,Will we be... very close to things?,false,,,,B2_C2,false
+B2_C2a,2,Player,English,Only as close as is safe and fair to the animal.,true,B2_C2,,Fear.Margaret:-0.1,B2_Lars,false
+B2_C2b,2,Player,English,Close enough to smell them!,true,B2_C2,,Fear.Margaret:+0.15,B2_Lars,false
+B2_Lars,2,Lars,English,"I'd like the left side, row three. And the sun behind us, if you can manage it.",false,,,,,false
+B3_Spot,3,Saitoti,Swahili,Kushoto.,false,,,,B3_C1,false
+B3_C1a,3,Player,English,To watch for predators. And to show off to the females.,true,B3_C1,,Interpretation:0.6,,false
+B3_C1b,3,Player,English,It likes the view.,true,B3_C1,,Interpretation:0.2,B3_C1b_R,false
+B3_C1b_R,3,Priya,English,Cute.,false,,,,,false
+B3_Radio,3,MamaNjeri,Swahili,"Lemaiyan, Kamau says Mfalme near the Talek.",false,,,LearnCode.Mfalme:1,,false
+B4_Engine,4,Saitoti,English,"The engine, my friend.",false,,EngineIdling,,,false
+B4_Squeeze,4,Kamau,English,"Eh, take it easy!",false,,Breach,,,false
+B4_WrongFact,4,Lars,English,I read the females do?,false,,,Interpretation:-0.1,,false
+B5_Herd,5,Saitoti,English,"They're thinking. Not yet.",false,,,,,false
+B5_Rumour,5,Kamau,Swahili,"Ndugu, they're going at B! Come!",false,,,,B5_Saitoti,false
+B5_Saitoti,5,Saitoti,English,Kamau sees crossings in his sleep.,false,,,,,false
+B6_C1a,6,Player,Swahili,"Wenzangu, mko kwa njia yao.",true,B6_C1,,Goodwill.Network:+0.05,,true
+B6_C1b,6,Player,English,"Ranger Chebet, two vans are blocking the crossing line below B.",true,B6_C1,,Goodwill.Ranger:+0.05,,false
+B6_Croc,6,Player,English,"It's hard to watch. But it's why this place works. The crocodiles eat a few, the river feeds everything.",false,,CrocKillClose,Fear.Margaret:-0.1,,false
+B8_Leopard,8,Saitoti,English,Rosette.,false,,,LearnCode.Rosette:1,,false
+B9_Clean,9,MamaNjeri,English,"You didn't need to be close. You needed to be right. Good.",false,,NoBreaches,,B9_Tomorrow,false
+B9_Breach,9,MamaNjeri,English,"The guests may tip you today. The lions will remember you all season.",false,,Breach,,B9_Tomorrow,false
+B9_Promise,9,MamaNjeri,English,"Never promise what the bush hasn't promised you.",false,,PromisedLions&NoLion,,B9_Tomorrow,false
+B9_Tomorrow,9,MamaNjeri,English,"Tomorrow you're on the conservancy. Off-road rules, night drive. Rest.",false,,,,,false
