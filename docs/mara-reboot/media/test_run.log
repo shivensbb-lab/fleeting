@@ -1,0 +1,37 @@
+$ bash mara/tools/test_all.sh
+
+== 1. Python models and data tables (pytest) ==
+.........................................................                                              [100%]
+57 passed in 6.34s
+   ok
+........                                                                                               [100%]
+8 passed in 0.16s
+   ok
+
+== 2. Test vectors are up to date with the models ==
+   ok
+
+== 3. C++ ports match Python (g++, -Wall -Wextra -Wshadow -Werror) ==
+300 vectors, 0 mismatches
+   ok
+400 vectors, 0 mismatches
+   ok
+3000 vectors, 0 mismatches
+   ok
+1500 vectors, 0 mismatches
+   ok
+900 vectors, 0 mismatches
+   ok
+
+== 4. Unreal classes compile against the stub engine (syntax and types, no Unreal needed) ==
+   compiles: MaraCoreModule.cpp
+   compiles: MaraDriveSubsystem.cpp
+   compiles: MaraRadioSubsystem.cpp
+   compiles: MaraSunDriver.cpp
+   compiles: MaraVehicleStateComponent.cpp
+   compiles: MaraWildlifeSpawner.cpp
+   compiles: MaraWildlifeSubsystem.cpp
+   compiles: MaraWorldSubsystem.cpp
+   ok
+
+ALL CHECKS PASSED
