@@ -200,8 +200,12 @@ removing one. Same quality with less prep isn't possible by sculpting alone. The
 2. **Sculpt** fixes in **Blender's Sculpt Mode** (free, as capable as most paid sculpting apps for this). Not
    ZBrushCoreMini: free, but no remesher and it exports only a decimated OBJ, capped at 750k polygons. Not full ZBrush
    or Nomad Sculpt: paid.
-3. **One-click Blender script** (to be written into this repo): auto-remesh to ~10–15k quads (QuadriFlow), auto UVs,
-   bake colour + normal from the sculpt, export FBX. Minutes per animal instead of hours.
+3. **One-click Blender script: built** (`mara/tools/blender/prep_animal.py`, README there):
+   - game mesh (QuadriFlow quads only if the shape survives, else decimate + quads), UVs, bake colour/normal/AO;
+   - a free de-lighter for the light generators paint into textures;
+   - Unreal maps (DirectX normal, ORM), FBX, and a pass/fail report.
+   Tested in real Blender 5.3.1 in the sandbox (test_all.sh step 6). Hero species still get a hand retopo pass on legs
+   and shoulders.
 4. **Rig** from the shared skeletons (Rigify quadruped / bird; §8 families), weights by automatic skinning plus
    touch-ups, then the family's clips adjusted per species.
 5. **Check in Unreal** at the same spot, time of day and seed as the placeholder demo (`game-visuals` rule).
@@ -295,8 +299,8 @@ procedural layer on top.
   Unreal, retargeting to all 34 species, and the procedural motion.
 - **Needs a human artist:** the sculpt brushwork and the hero keyframe acting (Shiv, or a hired artist later).
 
-**Decision for Shiv:** this goes past the "$10 per model, buy nothing" rule, which was about models, not tools.
-Free route or best route is his call. Nothing gets bought or signed up for without his OK.
+**Decided (Shiv, 2026-12-19): the free route, all in Blender** (already installed). The paid column above is for
+reference only. The one-click prep script is built and tested: `mara/tools/blender/` (§10 step 3).
 
 Sources: [AI generator comparisons](https://agentpedia.codes/blog/best-ai-3d-model-generators-meshy-tripo-hunyuan3d-2026) ·
 [software prices](https://www.kiosk-library.com/3d-software-prices/) ·

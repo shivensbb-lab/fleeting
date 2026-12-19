@@ -12,3 +12,8 @@
   Three Brothers, to a river-crossing gathering. Terrain and rivers are the real Mara heightmap; the sun, every animal
   group, its members and their Full/Mid LOD, and the crossing event come from the MARA Python models. Only the shapes
   are placeholders. How it's made and how to open the interactive version: `mara/tools/demo/README.md`.
+
+- `prep_test_zebra.png`: **the one-click Blender prep on a test animal** (real Blender 5.3.1 in the sandbox). Left: a
+  stand-in "generated" zebra (149k tris, overlapping parts, light painted into its colours). Right: the 20k-tri game
+  mesh the script made, with the painted light removed (0.35 → 0.003). Below: the three Unreal maps it writes.
+  How it works: `mara/tools/blender/README.md`.

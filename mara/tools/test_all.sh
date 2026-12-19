@@ -78,6 +78,17 @@ PY
   fi
 fi
 
+step "6. One-click Blender prep for animal models (mara/tools/blender)"
+if [ -f mara/tools/blender/texture_ops.py ]; then
+  run bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py"
+  BLENDER_EXE="${MARA_BLENDER:-$(command -v blender || true)}"
+  if [ -n "$BLENDER_EXE" ] && [ -x "$BLENDER_EXE" ]; then
+    run bash mara/tools/blender/check_prep.sh "$BLENDER_EXE" "$BUILD/blender_prep"
+  else
+    echo "   Blender run skipped: Blender not found (set MARA_BLENDER to blender's path to include it)"
+  fi
+fi
+
 echo
 if [ $FAIL -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $FAIL
