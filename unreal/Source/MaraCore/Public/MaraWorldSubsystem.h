@@ -96,6 +96,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
 	void AddFine(int32 AmountKES);
 
+	/** A park-rule breach (off-road in the reserve, too close, blocking a crossing...): 10,000 KES off the next pay. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void FineParkRuleBreach();
+
 	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
 	void AddCommunityGoodwill(float Delta);
 

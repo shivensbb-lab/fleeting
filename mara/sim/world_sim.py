@@ -95,6 +95,9 @@ def is_payday(day_index, start_doy=START_DAY_OF_YEAR):
 
 
 # ---- salary (the only money) ---------------------------------------------------------------------------------------
+PARK_RULE_FINE_KES = 10000         # Shiv: 10,000 KES per park-rule breach, taken off the next salary
+
+
 def monthly_salary(base_kes, yearly_raise_pct, raise_steps, max_steps):
     steps = max(0, min(raise_steps, max_steps))
     # floor(x + 0.5), not round(): matches C++ and avoids Python's round-half-to-even

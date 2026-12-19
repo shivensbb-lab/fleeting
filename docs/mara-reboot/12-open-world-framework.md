@@ -77,7 +77,8 @@ scales your spotting range and how quickly animals are noticed. Short nights car
   day of the month. The game calendar starts on Crossing Day, **14 August**, so the first payday is the night of
   31 August (day 18).
 - **Raises:** at each year in a grade, +1 step if your average stars were ≥ 3.5 with no serious breaches.
-- **Fines** come off the next payslip; if they're bigger than the pay, the rest carries over.
+- **Fines: 10,000 KES per park-rule breach** (Shiv), via `FineParkRuleBreach()`. They come off the next payslip; if
+  they're bigger than the pay, the rest carries over. One fine is a quarter of a junior guide's 40,000 KES month.
 - **Guests never pay you.** Their stars and reviews feed raises and exams. (`TipUSD` in the scoring code is now only a
   "generous review" signal.)
 - **Spending** (later): living costs, money sent to your family (a life thread), personal kit. **Never a vehicle.**
@@ -103,7 +104,7 @@ row  col: 0   1   2   3   4   5   6   7   8
 - An area opens when **grade ≥ its rank, days worked ≥ its day, and community goodwill ≥ its threshold**. Once open,
   it stays open.
 - **Driving into a closed area is possible** (no invisible walls). `OnEnteredClosedArea` fires; design it as a radio
-  call from Mama Njeri, then a fine after a few game minutes if you stay.
+  call from Mama Njeri, then a 10,000 KES fine after a few game minutes if you stay.
 - **Off the map** (`OnLeftMap`): turn the vehicle back with a "track ends" moment.
 - **Check before placing content:** the area boundaries are approximate, the conservancy names are fictional, the
   **Kenya–Tanzania border in the bottom rows must be checked against a boundary map**.
@@ -156,6 +157,5 @@ the "Fast" profile (doc 06 §4b).
 ## 8. What isn't built yet
 
 - The **territory** and **event** systems (§6): the designs are above; the code is the next step.
-- **Fine amounts** per rule: design values to be chosen (they come off the salary).
 - **UI:** clock, fatigue, payslip screen, map with open and closed areas.
 - **Compiling the Unreal code** on Shiv's PC (doc 10 step 4). The maths is tested; the Unreal classes aren't.

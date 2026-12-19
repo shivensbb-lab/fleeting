@@ -137,6 +137,9 @@ namespace MaraWorld
 	}
 
 	// ---- salary (the only money) ----
+	/** Shiv: 10,000 KES per park-rule breach, taken off the next salary. */
+	constexpr int ParkRuleFineKES = 10000;
+
 	inline int MonthlySalary(double BaseKES, double YearlyRaisePct, int RaiseSteps, int MaxSteps)
 	{
 		const int Steps = std::max(0, std::min(RaiseSteps, MaxSteps));

@@ -266,6 +266,11 @@ void UMaraWorldSubsystem::AddFine(int32 AmountKES)
 	State.FinesThisMonthKES += FMath::Max(0, AmountKES);
 }
 
+void UMaraWorldSubsystem::FineParkRuleBreach()
+{
+	AddFine(MaraWorld::ParkRuleFineKES);
+}
+
 void UMaraWorldSubsystem::AddCommunityGoodwill(float Delta)
 {
 	State.CommunityGoodwill = FMath::Clamp(State.CommunityGoodwill + Delta, 0.f, 1.f);

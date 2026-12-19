@@ -68,6 +68,12 @@ def test_salary_is_the_only_money_and_fines_come_off_it():
     assert ranks == sorted(ranks) and pays == sorted(pays)
 
 
+def test_park_rule_fine_is_ten_thousand_and_comes_off_pay():
+    assert w.PARK_RULE_FINE_KES == 10000
+    assert w.payslip(40000, 2 * w.PARK_RULE_FINE_KES) == (20000, 0)   # junior guide, two fines in a month
+    assert w.payslip(25000, 3 * w.PARK_RULE_FINE_KES) == (0, 5000)    # spotter: the rest carries over
+
+
 def test_exam_and_raise_rules():
     assert w.can_sit_exam(30, 3.2, 2, 30, 3.2, 2)
     assert not w.can_sit_exam(29, 4.0, 0, 30, 3.2, 2)
