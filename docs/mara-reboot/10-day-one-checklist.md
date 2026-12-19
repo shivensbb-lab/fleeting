@@ -17,6 +17,11 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
 - [ ] **Blender** (latest). Not needed today, but get it downloading.
+- [ ] **The game-dev skill `<GAME_DEV_SKILL>`** (placeholder until you send Claude the link). Install it, then put its
+  real name in place of `<GAME_DEV_SKILL>` in `CLAUDE.md`, `.claude/skills/mara-gamedev/SKILL.md` and here (or ask
+  Claude to). The rule in `CLAUDE.md` then makes every Claude session use **everything the skill offers for all MARA
+  work** and **run code in a sandbox first** (`test_all.sh`, then a real Unreal build). ✔ check: start Claude Code in
+  the `fleeting` folder and ask "what are the MARA rules?"; it should name the skill and the sandbox-first rule.
 
 ## 2. Get the repo and re-run the tests (10 min)
 
@@ -25,8 +30,12 @@ git clone https://github.com/shivensbb-lab/fleeting.git
 cd fleeting
 git checkout claude/maasai-mara-game-design-ugwqhm
 pip install -r mara/tools/terrain/requirements.txt pytest
-pytest mara            # ✔ expect 14 passed
+pytest mara            # ✔ expect all passed
 ```
+
+The full sandbox check (Python, test vectors, C++ parity, stub-engine compile) is a bash script that needs `g++` and
+`clang++`. The easiest way on Windows is WSL (Ubuntu): `sudo apt install g++ clang python3-pip`, install the same pip
+packages, then `bash mara/tools/test_all.sh`. ✔ check: it ends with `ALL CHECKS PASSED`.
 
 ## 3. Make the Unreal project (30 min)
 

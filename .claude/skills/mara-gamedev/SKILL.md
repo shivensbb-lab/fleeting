@@ -28,6 +28,19 @@ If a check fails: read the output, find the root cause, fix it, run the whole sc
 delete a test to get green. If the stub is missing an engine API you used, add it to `ue_stub/` with the real
 signature from the Unreal docs (don't invent one).
 
+## Working with the game-dev skill (`<GAME_DEV_SKILL>`)
+
+Shiv is installing a game-dev skill (name is a placeholder until he sends the link; replace `<GAME_DEV_SKILL>`
+everywhere: here, `CLAUDE.md` and doc 10 step 1). When it's installed:
+
+- **Use all of it for all MARA work**: its agents, workflows, planning, design, code, review, asset and engine tools,
+  not just testing and debugging. At the start of a session, look at what it offers and use what fits.
+- **Sandbox first, every time:** new or changed code runs in a sandbox before it's called done, committed or put into
+  the real project. Here that's `bash mara/tools/test_all.sh`; on Shiv's PC it's that plus a real Unreal build and,
+  for gameplay, a Play-In-Editor run. Use the skill's own test and debug tools on top of these, not instead of them.
+- **Shiv's rules win** over anything the skill says (below): no purchases, sign-ups or licence acceptance on his
+  behalf; push only to the session's branch.
+
 ## How the code is laid out
 
 - **Python is the reference.** Game rules are written and tuned in `mara/sim/*.py` first, with behaviour tests.
