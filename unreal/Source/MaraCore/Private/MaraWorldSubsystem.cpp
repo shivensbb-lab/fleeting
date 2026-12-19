@@ -4,6 +4,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/Guid.h"
 #include "MaraDataRows.h"
 #include "MaraDriveSubsystem.h"
 #include "MaraSaveGame.h"
@@ -76,6 +77,7 @@ void UMaraWorldSubsystem::NewCareer()
 	State = FMaraWorldState();
 	State.Grade = S->StartGrade;
 	State.CommunityGoodwill = S->StartCommunityGoodwill;
+	State.WorldSeed = static_cast<int32>(FGuid::NewGuid().A);  // a new world for each career
 	RefreshAreas(false);
 	bLateNotified = false;
 	bClockRunning = true;
@@ -97,6 +99,10 @@ bool UMaraWorldSubsystem::ContinueCareer()
 		return false;
 	}
 	State = Save->State;
+	if (State.WorldSeed == 0)
+	{
+		State.WorldSeed = static_cast<int32>(FGuid::NewGuid().A);  // saves from before territories existed
+	}
 	RefreshAreas(false);
 	PushHabituation();
 	bLateNotified = State.Minute >= MaraWorld::LateMinute;
@@ -389,6 +395,23 @@ void UMaraWorldSubsystem::RefreshAreas(bool bBroadcast)
 			}
 		}
 	});
+}
+
+int32 UMaraWorldSubsystem::GetCurrentRank() const
+{
+	const FMaraCareerRow* Row = FindGrade(State.Grade);
+	return Row ? Row->Rank : 0;
+}
+
+FVector2D UMaraWorldSubsystem::WorldToGridKm(const FVector& WorldLocation)
+{
+	const FVector Local = WorldLocation - UMaraSettings::Get()->LandscapeGridOrigin;
+	return FVector2D(Local.X / 1e5, Local.Y / 1e5);
+}
+
+FVector UMaraWorldSubsystem::GridKmToWorld(const FVector2D& GridKm)
+{
+	return UMaraSettings::Get()->LandscapeGridOrigin + FVector(GridKm.X * 1e5, GridKm.Y * 1e5, 0.0);
 }
 
 bool UMaraWorldSubsystem::GetCellAtWorldLocation(const FVector& WorldLocation, int32& OutCol, int32& OutRow) const

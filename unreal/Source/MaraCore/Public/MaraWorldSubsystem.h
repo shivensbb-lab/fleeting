@@ -113,9 +113,21 @@ public:
 	UFUNCTION(BlueprintPure, Category = "MARA|Career")
 	int32 GetCurrentMonthlySalary() const;
 
+	/** 0 = Spotter ... 4 = Head guide (DT_Career.Rank of your grade). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Career")
+	int32 GetCurrentRank() const;
+
 	// ---- areas ----
 	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
 	bool GetCellAtWorldLocation(const FVector& WorldLocation, int32& OutCol, int32& OutRow) const;
+
+	/** World position -> km in the grid frame (X east, Y south, origin = top-left of tile x0_y0). Z is dropped. */
+	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
+	static FVector2D WorldToGridKm(const FVector& WorldLocation);
+
+	/** Grid km -> world position at the Landscape actor's Z = 0 (trace down to find the ground). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
+	static FVector GridKmToWorld(const FVector2D& GridKm);
 
 	UFUNCTION(BlueprintPure, Category = "MARA|Areas")
 	EMaraAreaStatus GetAreaStatusAt(const FVector& WorldLocation, FName& OutArea) const;

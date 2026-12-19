@@ -37,6 +37,14 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraAreaRow"))
 	TSoftObjectPtr<UDataTable> Areas;
 
+	/** DT_Territories (FMaraTerritoryRow): resident prides, leopards, herds, hippo pods... */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraTerritoryRow"))
+	TSoftObjectPtr<UDataTable> Territories;
+
+	/** DT_WorldEvents (FMaraWorldEventRow): random daily events. */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraWorldEventRow"))
+	TSoftObjectPtr<UDataTable> WorldEvents;
+
 	/** World position of the top-left corner (north-west) of terrain tile x0_y0, i.e. the tiled Landscape's origin.
 	 *  The Landscape must be unrotated (X east, Y south). */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")

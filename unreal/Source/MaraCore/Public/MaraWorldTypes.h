@@ -52,6 +52,10 @@ struct FMaraWorldState
 	UPROPERTY(SaveGame, BlueprintReadOnly) int32 SeriousBreachesThisYear = 0;
 
 	UPROPERTY(SaveGame, BlueprintReadOnly) float CommunityGoodwill = 0.1f;
+
+	/** Picked once per career. Resident animals and the day's events are pure functions of (seed, day, minute)
+	 *  (MaraTerritory.h), so nothing else about them needs saving. Stored as int32; used as uint32. */
+	UPROPERTY(SaveGame, BlueprintReadOnly) int32 WorldSeed = 0;
 	UPROPERTY(SaveGame, BlueprintReadOnly) TArray<FName> OpenAreas;
 
 	/** Wildlife memory of disturbance (from UMaraDriveSubsystem), kept between sessions. */

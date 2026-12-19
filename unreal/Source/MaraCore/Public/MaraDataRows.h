@@ -268,3 +268,82 @@ struct FMaraAreaRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") bool NightDrivesAllowed = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") FString Notes;
 };
+
+UENUM(BlueprintType)
+enum class EMaraTerritoryKind : uint8
+{
+	Pride,
+	Coalition,
+	Solitary,
+	Family,
+	Clan,
+	Pack,
+	Herd,
+	Pod
+};
+
+/** DT_Territories.csv - resident groups with a home range. Positions per day come from MaraTerritory.h. */
+USTRUCT(BlueprintType)
+struct FMaraTerritoryRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Territory") FText DisplayName;
+	/** A DT_Fauna row name; its PeakHours decide when the group moves. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Territory") FName Species;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Territory") EMaraTerritoryKind Kind = EMaraTerritoryKind::Pride;
+	/** Home-range centre in km on the 9x9 grid (X east, Y south from the top-left of tile x0_y0). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Range") float CenterXKm = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Range") float CenterYKm = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Range") float RadiusKm = 5.f;
+	/** 0..1: how far the group goes out in its active hours (hippos 0.15: they stay by the water). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Range") float RoamScale = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Group") int32 GroupMin = 1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Group") int32 GroupMax = 1;
+	/** Chance the group is in its range on a given day (wild dogs 0.08). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Group") float PresenceChance = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kills") float KillChancePerDay = 0.f;
+	/** Days the group stays on a kill, the kill day included. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kills") int32 KillStayDays = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Territory") FString Notes;
+};
+
+UENUM(BlueprintType)
+enum class EMaraWorldEventCategory : uint8
+{
+	Wildlife,
+	Weather,
+	Radio,
+	Conservation,
+	Community,
+	Guests,
+	Logistics
+};
+
+/** DT_WorldEvents.csv - random daily events. Rolled per day by MaraTerritory::EventsForDay. */
+USTRUCT(BlueprintType)
+struct FMaraWorldEventRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") EMaraWorldEventCategory Category = EMaraWorldEventCategory::Wildlife;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chance") float BaseChancePerDay = 0.f;
+	/** A DT_Seasonality row that scales the chance by date, or None for the same chance all year. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chance") FName SeasonRow;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chance") int32 MinRank = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Chance") int32 MinDay = 2;
+	/** DT_Areas names joined by '|', or "Any". Only areas open to you count. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Where") FString Areas;
+	/** Optional extra limit "c0-c1/r0-r1|..." (crossings only happen in Mara River cells). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Where") FString Cells;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "When") int32 StartHourMin = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "When") int32 StartHourMax = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "When") int32 DurationMin = 60;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "When") int32 CooldownDays = 0;
+	/** Lower = more important; at most two events a day are kept. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") int32 Priority = 5;
+	/** Community goodwill when you handle it well (CompleteWorldEvent). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") float GoodwillReward = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") FString Notes;
+};

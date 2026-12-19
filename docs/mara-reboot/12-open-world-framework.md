@@ -20,6 +20,7 @@ come first, because everything else hangs off them:
 | Sky | `MaraSunDriver.h/.cpp` (+ `unreal/Scripts/mara_sky_rig.py`) | Sun maths tested (mid-August: sunrise ~06:45, sunset ~18:40, noon ~74.5° up in the north); the actor isn't compiled yet |
 | Terrain | `mara/tools/terrain/build_mara_terrain.py --world-tiles` | Seams checked: 0.0 m difference between neighbouring tiles |
 | Drives, guests, scoring | `MaraDriveSubsystem`, `MaraScoring.h` (existing) | 300 shared vectors |
+| Resident animals + daily events | `mara/sim/territory_sim.py` → `MaraTerritory.h`; data `DT_Territories.csv`, `DT_WorldEvents.csv`; Unreal layer `MaraWildlifeSubsystem.h/.cpp` | 19 behaviour tests + **3000 shared vectors, 0 mismatches**; the subsystem isn't compiled yet |
 
 ## 2. From Crossing Day to the open world
 
@@ -121,9 +122,59 @@ row  col: 0   1   2   3   4   5   6   7   8
 |---|---|
 | **Habituation** (animals remember disturbance) | Already in `UMaraDriveSubsystem`; now saved every night in the career save |
 | **Migration** | `GetMigrationPresence(row)`: the season curve from `DT_Seasonality`, shifted so southern rows fill first (≈ 0.2 months per row). Spawners scale herd density with it |
-| **Territories** (prides, coalitions, leopards) | Next to build: a daily update on `OnNewDay` that moves each group's home range centre a little, with births/deaths. Stored per territory, not per animal |
-| **Events** (kills, births, crossings, fires) | Next to build: rolled on `OnHour` per area, placed in the world with a start and an end (you can miss them) |
+| **Territories** (prides, coalitions, leopards, herds, hippo pods) | Built: §6.1 |
+| **Events** (crossings, rain, fires, snares, meetings...) | Built: §6.2 |
 | **Close / mid / far animals** | Mass LOD (doc 11 §6): full skeletons < 300 m, vertex-animated herds to 2 km, numbers-only beyond |
+
+### 6.1 Resident territories (`DT_Territories.csv`, 29 groups)
+
+Every group has a home range (centre and radius in grid km) and is a **pure function of (career seed, day,
+minute)**, so nothing about it is saved and it's the same for every system that asks (spawner, radio, other guides).
+`WorldSeed` is picked when a career starts, so each career has its own animals.
+
+- **Each day** the group picks a resting spot in the inner half of its range.
+- **In its species' peak hours** (`DT_Fauna.PeakHours`, e.g. lions 05–09 and 16–20) it goes out towards a roaming
+  point and comes back (a sine curve), scaled by `RoamScale`. Hippos (0.15) and crocodiles (0.1) stay by the water.
+- **Kills:** each day has `KillChancePerDay`; after a kill the group stays on it for `KillStayDays` (lions 2, leopards
+  3 with the carcass up a tree). This is what makes "go back to yesterday's kill" work.
+- **Presence:** wild dogs are in range on ~8% of days and the rhino on half; everyone else is always around.
+
+| Group | Where | Why it's there |
+|---|---|---|
+| Ridge pride, Camp hippo pod | Around camp (cell 5,3) | Something to find on day 1 of the open world; hippos you hear from the tent |
+| Confluence pride, Crossing hippo pod, Crossing crocodiles | Crossing Day tile (3,4) | The animals of doc 08, still there afterwards |
+| 9 prides | At least one in **every area** (tested) | Each unlock has its own lions |
+| Leopards | Within 2 km of a river (Talek luggas, the Mara) or on a kopje | Riverine cover |
+| Hippos, crocodiles | Within 300 m of a mapped river (tested against `mara_full_river_splines.json`) | |
+| Three-brother coalition | 14 km range across the Ridge and Confluence prides | Males patrol several prides |
+
+All names are **invented** (no real pride or cat names). `UMaraWildlifeSubsystem::GetResidentsNear(location, range)`
+returns what's around the vehicle (nearest first, with state and group size). `GetResident(name)` answers the radio.
+
+**Why it matters with the 6× clock:** a drive covers ~23 km, so the guide has to know where the residents are.
+Knowledge, not range, finds the animals.
+
+### 6.2 Random events (`DT_WorldEvents.csv`, 12 events)
+
+Rolled once per day from the same seed: **at most 2 a day, none on Crossing Day**. Each has a season curve (a
+`DT_Seasonality` row), a minimum grade and day, the areas it can happen in (only **open** areas count), a start window,
+a duration, a cooldown and a goodwill reward.
+
+| Event | When | What you do |
+|---|---|---|
+| Herds gathering at a crossing | Jul–Oct (`RiverCrossings`), only in **Mara River cells** | Get there, position well, don't block the herd |
+| Afternoon downpour / River in flood | The rains (`LongRains`) | Black-cotton tracks and drifts close; drive round them |
+| Colleague stuck in the mud | Rains | Tow them: costs time, earns respect |
+| Grass fire | Dry months (`FireRisk`, new row) | Stay upwind; raptors work the edge |
+| Snare line found / Injured animal | All year | Radio the rangers / vet unit: **community goodwill** |
+| Community meeting | Home conservancy, every couple of weeks at most | Go: +0.05 goodwill (unlocks the community-gated areas) |
+| VIP booking, supply run, newborns reported, ranger checkpoint | All year | Guests, logistics, a reason to drive somewhere new |
+
+`OnWorldEventStarted` / `OnWorldEventEnded` fire as the clock passes each event's start and end; the radio, HUD,
+weather and spawners listen. `CompleteWorldEvent(name, bHandledWell)` pays its goodwill. Events you don't reach
+simply end; there's no fast travel to catch them.
+
+The cooldown looks at the raw daily rolls of the days before, so it needs no saved history.
 
 ## 7. Unreal setup: World Partition, streaming, time of day
 
@@ -159,6 +210,8 @@ the "Fast" profile (doc 06 §4b).
 
 ## 8. What isn't built yet
 
-- The **territory** and **event** systems (§6): the designs are above; the code is the next step.
+- **Handlers for each event** (what the downpour does to the track network, what a snare looks like) and the
+  **spawner** that turns `GetResidentsNear` into animals (Mass, doc 11 §6).
+- **Births and deaths** in the territories (group sizes vary by day today; cubs come with the `NewbornSighting` event).
 - **UI:** clock, fatigue, payslip screen, map with open and closed areas.
 - **Compiling the Unreal code** on Shiv's PC (doc 10 step 4). The maths is tested; the Unreal classes aren't.

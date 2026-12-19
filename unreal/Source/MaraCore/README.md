@@ -14,6 +14,8 @@ The maths in it **is** tested.
 | `Public/MaraWorld.h` | Open-world rules: clock, sleep and fatigue, calendar and payday, salary and fines, exams, grid cells and area unlocks, migration by season, sun position. Plain C++17, **checked against `mara/sim/world_sim.py` on 400 shared vectors** |
 | `Public/MaraWorldSubsystem.h` | The open world after Crossing Day (GameInstance subsystem): runs the clock, ends the day only on sleep (or collapse at 02:00), pays the salary on the last day of the month, unlocks areas, promotes after exams, saves every night |
 | `Public/MaraWorldTypes.h`, `Public/MaraSaveGame.h` | The saved career state |
+| `Public/MaraTerritory.h` | Resident territories (where each pride, leopard, herd and hippo pod is, by seed, day and minute; kills that last days) and the day's random events. Plain C++17, **checked against `mara/sim/territory_sim.py` on 3000 shared vectors** |
+| `Public/MaraWildlifeSubsystem.h` | GameInstance subsystem over `MaraTerritory.h`: `GetResidentsNear`, `GetResident`, `GetTodaysEvents`, `CompleteWorldEvent`, and `OnWorldEventStarted`/`Ended` as the clock passes |
 | `Public/MaraSunDriver.h` | Actor that turns the sky rig's DirectionalLight to the real solar position for the game clock (set the light to **Movable**) |
 
 ## Adding it to the project
@@ -25,7 +27,8 @@ The maths in it **is** tested.
 5. Right-click the `.uproject` → *Generate Visual Studio project files*, then build *Development Editor* in Visual
    Studio 2022.
 6. Import `mara/data/*.csv` as DataTables with the matching row structs. Set them in Project Settings → Game → MARA.
-   That includes `DT_Career` (`FMaraCareerRow`) and `DT_Areas` (`FMaraAreaRow`). Also set **Landscape Grid Origin** to
+   That includes `DT_Career` (`FMaraCareerRow`), `DT_Areas` (`FMaraAreaRow`), `DT_Territories` (`FMaraTerritoryRow`)
+   and `DT_WorldEvents` (`FMaraWorldEventRow`). Also set **Landscape Grid Origin** to
    the world position of tile x0_y0's top-left corner (doc 12).
 
 When it first compiles there may be small fixes (include paths, UHT complaints). Ask Claude in a local session with
@@ -40,4 +43,7 @@ g++ -std=c++17 -O2 -I unreal/Source/MaraCore/Public unreal/Tests/mara_scoring_te
 python mara/sim/make_world_vectors.py
 g++ -std=c++17 -O2 -I unreal/Source/MaraCore/Public unreal/Tests/mara_world_test.cpp -o mara_world_test
 ./mara_world_test unreal/Tests/mara_world_vectors.csv       # expect: 400 vectors, 0 mismatches
+python mara/sim/make_territory_vectors.py
+g++ -std=c++17 -O2 -I unreal/Source/MaraCore/Public unreal/Tests/mara_territory_test.cpp -o mara_territory_test
+./mara_territory_test unreal/Tests                           # expect: 3000 vectors, 0 mismatches
 ```
