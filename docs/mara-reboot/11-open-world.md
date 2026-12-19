@@ -8,14 +8,14 @@ you live and work in the whole Mara, about **70 × 70 km of real terrain**, and 
 
 | Moment | What the player gets |
 |---|---|
-| End of Crossing Day (debrief) | Save → "Day 2" title card → you wake up in your tent. **Open world from here.** |
+| End of Crossing Day (debrief) | **Open world from here.** The rest of day 1 is free roam; at night you go to bed, and that ends the day (and saves). You wake on day 2 at 05:30 |
 | Day 2 | The camp, the conservancy (home ground: off-road allowed, night drives) and the reserve boundary. Guests come from the booking board |
 | Career grade "Junior guide" (doc 07 §10) | Your own vehicle and reserve day-trips on your own |
 | Later grades | Far corners of the map (Mara Triangle side, Sand River south), VIP and photo safaris, longer trips, flying camps |
 
 **Shiv's rules for the open world:** money only comes as a monthly **salary**; **areas unlock over time**; there is
 **one vehicle**, the Kifaru LX, for the whole game (no vehicle unlocks); and **you must sleep to end the day**. The
-systems that implement these are in doc 12.
+systems that implement these are in doc 12 (the open-world framework).
 
 **The map is never walled off.** The limits are the ones a real guide has: fuel and range, daylight
 (reserve gates, no night driving in the reserve), park fees, the guests' patience, rules and fines, and what your

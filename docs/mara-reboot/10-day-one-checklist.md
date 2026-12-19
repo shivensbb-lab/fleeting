@@ -57,6 +57,8 @@ Follow `unreal/Source/MaraCore/README.md`, steps 1–5 (copy the folder, add the
 
 - [ ] Import every `mara/data/*.csv` as a DataTable with its row struct (`DT_Fauna` → `FMaraFaunaRow`, etc.).
   Set them in *Project Settings → Game → MARA*. ✔ check: no import warnings about unknown columns.
+  (That includes `DT_Career` and `DT_Areas`; the open-world grid origin can wait until the tiled Landscape exists,
+  doc 12 §7.)
 - [ ] **Landscape → Import from file**: `mara/terrain/mara_home_slice_height_r16.png` (2017², 16-bit) with the scale in
   `mara/terrain/mara_home_slice_unreal_import.json` (XY 386.845, Z 20.48). ✔ check: the Talek joins the Mara at the north-east;
   the east rise is visible.
