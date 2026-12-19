@@ -17,12 +17,26 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
 - [ ] **Blender** (latest). Not needed today, but get it downloading.
-- [ ] **Optional, for the model gaps: Hunyuan3D 2.1** (Tencent, free, runs on your 5070 Ti; doc 13 §7). Read its
-  licence first (commercial use is fine in the UAE, not covered in the EU/UK/South Korea). Install it from Tencent's
-  official GitHub or Hugging Face page only, in its own Python environment (not the repo's). Shape generation fits in
-  16 GB; skip its PBR texture step (needs ~21 GB) and texture in Blender. ✔ check: generate a wildebeest from a
-  reference photo you're allowed to use and open the .glb in Blender. No accounts needed; Meshy/Tripo/Rodin need
-  sign-ups, so only if you decide to.
+- [ ] **Hunyuan3D 2.1 in your ComfyUI** (Tencent's, not Microsoft's: Microsoft's is TRELLIS; doc 13 §14).
+  1. **Licence:** fine in the UAE; not covered in the EU/UK/South Korea; a separate licence above 1M monthly users.
+  2. **Custom node:** in ComfyUI Manager, install **ComfyUI-Hunyuan3d-2-1** by visualbruno, the one Tencent's own
+     README lists (github.com/visualbruno/ComfyUI-Hunyuan3d-2-1). Not kijai's Hunyuan3DWrapper, which is for the older
+     2.0.
+  3. **Models:** only from tencent/Hunyuan3D-2.1 on Hugging Face. The node's README says which files go where.
+  4. **VRAM on the 5070 Ti (16 GB):** shape needs ~10 GB (fits). Tencent's texture step needs ~21 GB. Try it once with
+     low-VRAM/offload on and the smaller view and texture sizes. If it runs out of memory, use shape only and colour in
+     Blender (projection paint from reference photos).
+  5. The texture step needs a compiled rasterizer: use the prebuilt wheel matching your ComfyUI's Python, Torch and
+     CUDA if the node offers one.
+  ✔ check: a wildebeest from a reference photo you may use, opened in Blender, then run through
+  `mara/tools/blender/prep_animal.py` (report says `"passed": true`). No accounts needed.
+- [ ] **Optional, motion from video: MoCapAnything V2** (MIT, code and weights released; doc 13 §13). Turns a video
+  plus our rig into skeleton animation (BVH) for four-legged animals and birds.
+  - Install only from the repo its CVPR 2026 project page links (animotionlab.github.io/MoCapAnything), in its own
+    Python environment.
+  - **Check first:** the linked GitHub currently shows a different owner name; Claude verifies it before you install.
+  ✔ check: the zebra walk from a clip you're allowed to use comes out as a BVH that plays on the zebra-family rig
+  in Blender.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 

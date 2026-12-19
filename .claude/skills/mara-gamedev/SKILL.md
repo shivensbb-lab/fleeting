@@ -106,3 +106,14 @@ When they're installed:
 - **Free route only (Shiv, 2026-12-19): all asset work in Blender** (already on his PC), no paid apps. The one-click
   prep is `mara/tools/blender/prep_animal.py` (README there). test_all.sh step 6 tests it, and runs it in real Blender
   when `MARA_BLENDER` points at blender.
+- **Animation split (Shiv, 2026-12-19). Claude does not hand-keyframe animal acting.** Claude owns the animation
+  *systems*:
+  - skeletons (shared per family, doc 13 §8);
+  - terrain-aware walking with IK feet;
+  - gait blending (walk/trot/run) and turning;
+  - breathing, ear and tail layers;
+  - retargeting clips across species.
+
+  **Base motion clips** come from a free AI animator if one handles four-legged animals and birds well (ideally
+  video-to-motion from wildlife footage). Research: doc 13 §13. If none is good enough, use Claude's procedural
+  motion plus free clips on the shared skeletons.

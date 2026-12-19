@@ -314,6 +314,59 @@ Sources: [AI generator comparisons](https://agentpedia.codes/blog/best-ai-3d-mod
 [Kirin / AiM3D](https://kirin-ani.github.io/) ·
 [Meshy animation library](https://www.meshy.ai/animation-library)
 
+## 13. Animation: is there a free generator? (checked 2026-12-19)
+
+**The split (Shiv agreed):** Claude doesn't hand-keyframe animal acting.
+- **Claude owns the systems:** shared skeletons, IK feet on the real terrain, walk/trot/run blending, turning,
+  breathing, ears and tails, and retargeting clips across all species.
+- **Base clips come from a free generator** where one is good enough.
+
+Judged with the game-dev skills: the motion has to play on our rig **in the engine** (not just look good in a
+demo), loop cleanly, and keep volume and proportions. The licence has to cover a sold game.
+
+| Tool | What it does | Animals / birds | Licence for a sold game | Runs on | Fit |
+|---|---|---|---|---|---|
+| **MoCapAnything V2** (CVPR 2026, [project](https://animotionlab.github.io/MoCapAnything/)) | **Video + our rigged model → skeleton animation (BVH)**, for any skeleton | Yes: quadrupeds, birds (eagle, parrot, ostrich), even snakes | **MIT** code and weights. Exceptions: its background-remover (BRIA RMBG-1.4, own terms) and Truebones training data (not shipped) | Local GPU (VRAM not stated; free online demo exists); Blender for custom rigs | **Best fit: the "wildlife video → motion" Shiv wanted** |
+| **Animal Animator** (Blender extension, v0.1, GPL-3) | Procedural cycles on Rigify rigs: basic quadruped, bird, cat, horse, wolf | Yes, generic | GPL (the tool); the animation you make is yours | Blender, free | Good for quick base cycles. Page refused automated reading: check on the PC |
+| **Meshy** animation library | 127 preset quadruped clips (dog, horse, deer, leopard...) | Some | CC BY, but needs an account | Web | Only with Shiv's OK (sign-up) |
+| **Cascadeur** | Physics-assisted keyframing, quadruped auto-posing (alpha) | Yes | **Free tier is non-commercial**; Indie is paid | Desktop | Out (free route) |
+| **BoneDry** (§11) | Procedural quadruped rig and gaits | Generic | MIT/Apache | Headless | Experiment only (two weeks old) |
+| Text-to-motion research (QuadFM, Quad-Imaginarium, Kirin/AiM3D) | Type "zebra trotting" → motion | Yes | Not released, or no licence yet | – | Watch; can't use yet |
+
+**Plan for all 36 species (free route):**
+1. **Per skeleton family** (§8), make the core clips once: idle, walk, trot, run, graze/eat, lie down, drink, and
+   alarm/flee. Birds: walk, peck, take-off, flap, glide, land.
+   - **MoCapAnything** from wildlife footage on the family rig.
+   - **Animal Animator** or Claude's procedural cycles where footage is missing.
+2. **Claude retargets** each family's clips to every species in it, tuned to body size: stride, cadence, head carriage.
+3. **Claude's systems on top in Unreal** (Control Rig IK feet, gait blending, look-at, breathing, ears, tail). Most of
+   what a herd looks like comes from this layer.
+4. **Hero moments** (lion hunt, croc strike, crossing leap) get footage-based clips first. Hand polish only where an
+   artist is available.
+
+**Footage rights:** use only video Shiv shoots himself, CC0/CC-BY clips (e.g. Wikimedia Commons, credited) or
+licensed footage. No YouTube rips.
+
+## 14. TRELLIS (Microsoft) vs Hunyuan3D 2.1 (Tencent) in ComfyUI (checked 2026-12-19)
+
+Shiv has ComfyUI installed. The "Microsoft one" is **TRELLIS**; Hunyuan3D is Tencent's.
+
+| | **Hunyuan3D 2.1** | **TRELLIS.2** |
+|---|---|---|
+| VRAM | Shape **~10 GB (fits the 5070 Ti)**, texture ~21 GB, both ~29 GB | **"At least 24 GB"**; tested on A100/H100 only |
+| OS | Windows works (ComfyUI node, prebuilt wheels) | "Tested only on Linux" |
+| ComfyUI | Community node **ComfyUI-Hunyuan3d-2-1** (visualbruno), listed in Tencent's README | None official |
+| Textures | PBR paint stage (needs 21 GB; try low-VRAM mode) | Full PBR (base colour, roughness, metallic) |
+| Licence | Tencent community licence: fine in the UAE, **not covered in EU/UK/South Korea**, separate licence above 1M monthly users. "Tencent claims no rights in Outputs" | **MIT** (code and model), but its renderers nvdiffrast/nvdiffrec are under NVIDIA's own licences (check them before relying on it) |
+| Animal quality | Good shapes; fine detail needs the Blender sculpt pass | Strong detail and PBR, but can't run on his GPU |
+
+**Use Hunyuan3D 2.1** in ComfyUI: it's the one that runs on a 16 GB card on Windows. TRELLIS.2 needs 24 GB and Linux,
+so it's out until he has a bigger GPU or a Linux box. The EU/UK/South Korea gap stays a release question for later
+(§7).
+- **Colour:** try Hunyuan's paint stage in low-VRAM mode. If it runs out of memory, paint in Blender from reference
+  photos.
+- Either way, the prep script's de-lighter cleans the colour before baking.
+
 ## 6. Before using any model (the checklist)
 
 1. **Licence allows a commercial game:** CC0, CC BY, or a Fab/Megascans licence that says so. No NC, ND or editorial.
