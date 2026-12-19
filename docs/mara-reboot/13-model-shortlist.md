@@ -211,6 +211,46 @@ Sources: [Nanite docs](https://dev.epicgames.com/documentation/unreal-engine/nan
 [UE 5.7 release](https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available) ·
 [ZBrushCoreMini comparison](https://maxon.net/en/zbrushcoremini-compare)
 
+## 11. "Sculpta" instead of Blender? And can Claude animate? (checked 2026-12-19)
+
+Shiv's idea: an open-source modeling and animating tool on GitHub called "Sculpta", used instead of Blender. No
+project with exactly that name turned up. The close matches were read on GitHub (nothing installed):
+
+| Tool | What it really is | Sculpt | Retopo | UV / bake | Rig + animate | Unreal export | Licence, maturity |
+|---|---|---|---|---|---|---|---|
+| **Sculta** ([wrong-nebula/sculta](https://github.com/wrong-nebula/sculta)) | Headless, code-driven geometry engine for AI agents (CAD-style: boxes, booleans, bevels), no viewport | No | No (only a plan) | UV unwrap only; no bake | No (handed to BoneDry) | GLB (no FBX) | GPL-3.0; about 1 month old, v0.4.7. **Red flag:** 32.6k stars on 662 commits from one account in a month |
+| **BoneDry** ([wrong-nebula/bonedry](https://github.com/wrong-nebula/bonedry)), Sculta's animation half | Headless procedural rigging + animation engine: `quadruped_rig`, trot/gallop gaits, skinning, ragdoll, retarget | – | – | – | **Yes, procedural** (no hand-keyed clips) | GLB with skeleton + clips; a UE5 add-on is claimed, not verified | MIT/Apache-2.0; v0.2.0 (10 Dec 2026), 19 commits, one maintainer |
+| **SculptForge** ([islandmed/SculptForge](https://github.com/islandmed/SculptForge)) | Desktop sculpting app (ZBrush-style) | **Yes** | **Yes** (quad remesh) | Bake normal/AO/displacement | No skeleton rigging (face blend shapes only) | FBX, glTF, "Send to Unreal" | GPL-3.0; v0.16.16, daily releases, one developer; builds not code-signed |
+
+**Verdict:** none of them replaces Blender for this pipeline yet. Sculta can't sculpt, retopo or bake animals.
+BoneDry is the interesting part for animation but is about two weeks old. SculptForge could cover steps 2–3 of §10
+(sculpt, remesh, bake) but not the rig. Plan:
+
+- **Blender stays the base** (free, mature, Rigify, one-click script, §10).
+- **Trial on Shiv's PC, one animal (zebra):** SculptForge for sculpt + retopo + bake, against the Blender route. Use
+  the same mesh and check both in Unreal at the same spot, time and seed. Keep the winner. Install only from the
+  GitHub release, check the SHA-256, and don't use pipe-to-shell installers.
+- **BoneDry as an experiment** for procedural gaits on the zebra family skeleton. Its GLB must import into Unreal
+  cleanly before it gets any further.
+- **Skip Sculta** for animals. The star count needs explaining before trusting it with anything.
+- **If Shiv has the exact "Sculpta" link**, it gets the same check.
+
+### Can Claude animate animals well? Honest answer
+
+| Good at (code and maths) | Weaker at (needs an artist's eye or motion data) |
+|---|---|
+| Scripted rigging: Rigify / Blender Python, shared skeletons per family (§8) | Subtle acting: a lion's stalk and pounce, a giraffe splaying to drink, an elephant's trunk, an ear flick that feels alive |
+| Procedural locomotion: leg phase offsets per gait, stride and cadence from body size, **IK foot planting** on the real terrain, spine bend on turns | Weight and timing that convinces a real guide (the hardest audience) |
+| Unreal **Control Rig**, Animation Blueprints, blend spaces, state machines (graze → walk → trot → flee) | Judging motion live: I can't watch the game play. I can render frames or a video in the sandbox and look at them, and Shiv checks in Play-In-Editor |
+| **Retargeting** one family's clips to each species (IK Retargeter), per-species tuning | Hand-keying a clip from scratch to a high standard |
+| Layers that sell life: breathing, head look-at, tail and ear noise, herd spacing | |
+
+**So:** base clips come from free clip sets on shared skeletons (Meshy's free quadruped set needs an account, so
+it needs Shiv's OK first). Claude builds the procedural layer on top (IK feet, look-at, breathing, gait
+blending, herd behaviour) and the retargeting to all 34 species. The few hero moments (lion hunt, croc strike,
+river-crossing leap) get reference-based keyframe polish or motion data later. That gives believable herds
+everywhere and the best quality where the camera lingers.
+
 ## 6. Before using any model (the checklist)
 
 1. **Licence allows a commercial game:** CC0, CC BY, or a Fab/Megascans licence that says so. No NC, ND or editorial.
