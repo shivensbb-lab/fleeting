@@ -78,9 +78,9 @@ PY
   fi
 fi
 
-step "6. One-click Blender prep for animal models (mara/tools/blender)"
+step "6. One-click Blender prep and rig for animal models (mara/tools/blender)"
 if [ -f mara/tools/blender/texture_ops.py ]; then
-  run bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py"
+  run bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py test_rig_families.py"
   BLENDER_EXE="${MARA_BLENDER:-$(command -v blender || true)}"
   if [ -n "$BLENDER_EXE" ] && [ -x "$BLENDER_EXE" ]; then
     run bash mara/tools/blender/check_prep.sh "$BLENDER_EXE" "$BUILD/blender_prep"

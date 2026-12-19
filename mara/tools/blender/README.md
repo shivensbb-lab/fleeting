@@ -1,4 +1,4 @@
-# One-click animal prep (free route: Blender only)
+# One-click animal prep and rig (free route: Blender only)
 
 Shiv's call (2026-12-19): **free tools only, all in Blender** (already on his PC). This folder turns a generated
 (Hunyuan3D) or sculpted high-poly animal into an Unreal-ready game mesh with one command. The quality gates come from
@@ -45,6 +45,48 @@ blender -b -P mara/tools/blender/prep_animal.py -- --in Zebra_sculpt.glb --out P
   The script's mesh is the starting point and the stand-in until then.
 - De-light caveat: many antelopes really are darker on the back (countershading). Compare with photos and lower
   `--delight-strength` for those species.
+- **`--forward` was silently ignored until 2026-12-19** (fixed): the glTF importer leaves objects in quaternion
+  rotation mode, where setting `rotation_euler` does nothing. The script now rotates the mesh data. `check_prep.sh`
+  now asserts the stand-in comes out long along Y with its head at -Y, and the rig gates below catch a sideways mesh.
+
+## Rig: the family skeleton (`rig_animal.py`)
+
+```
+blender -b -P mara/tools/blender/rig_animal.py -- --mesh Prepped/Zebra/SM_Zebra.fbx --species PlainsZebra ^
+    --out Rigged/Zebra
+```
+
+The species picks its family from `rig_families.json` (doc 13 §8). For example, zebra, wildebeest, topi,
+hartebeest and eland share `horse_type`, so they share one skeleton and one set of clips. Steps:
+
+1. **Template.** Add the family's Rigify metarig (horse, cat, wolf, bird or basic quadruped; Rigify ships with
+   Blender) and turn it to face -Y like the mesh.
+2. **Fit.** Scale to the mesh's length and height and sit it on the ground. Move each leg onto the matching foot.
+   Centre every leg joint below the belly in the mesh's leg at that height. Move any joint still outside the skin
+   back inside: centre-line joints go to the middle, left/right joints just inside and on their own side.
+3. **Game skeleton.** A copy of the fitted metarig with face, mane and feather detail bones removed (`strip_bones`;
+   for example, horse 70 → 48 bones, cat → 95, wolf → 109, bird → 56). Every bone deforms, the template's names are
+   kept, and the armature is named `Armature` so Unreal doesn't add an extra root bone.
+4. **Skin.** Automatic weights (bone heat), at most 4 bones per vertex, normalised.
+5. **Export.** `SK_<Name>.fbx` (deform bones only, no leaf bones) and `<Name>_rig.blend`, which keeps the full
+   metarig: generate a Rigify control rig from it to animate in Blender. Also writes `rig_report.json`.
+
+Gates, which must all pass:
+- mesh faces -Y;
+- ≥ 90% of bone midpoints inside the body;
+- the legs are found and fitted;
+- every vertex is weighted, with ≤ 4 influences;
+- bending a hind leg 35° moves the hoof (> 5% of height) and not the head (< 1%);
+- the FBX re-imports as one armature + one skinned mesh;
+- bone names match the template.
+
+Test zebra: 48 bones, 96% inside, the bent leg moves the hoof 0.26 m and the head 0 m, in 1.3 s. The lion, hyena and
+secretarybird templates also pass on that mesh. The baboon template (basic quadruped) correctly fails the "inside"
+gate on a zebra body.
+
+**Check every real species by eye** in Blender: knees, hocks and shoulders where the real joints are. If you move
+joints, re-run with `--metarig-blend <Name>_rig.blend` to keep them. In Unreal, import the first species of a family
+as a Skeletal Mesh. For the others, pick that Skeleton asset so they share clips.
 
 ## More quality from free tools (after the script)
 
@@ -52,13 +94,16 @@ blender -b -P mara/tools/blender/prep_animal.py -- --in Zebra_sculpt.glb --out P
 2. **Detail in Unreal, not the texture:** a tiling hide/fur micro-normal per family on top of the baked normal.
    It keeps animals sharp at close range without 8K maps.
 3. **Fur and manes:** Blender hair curves → Alembic → Unreal Groom (strands near camera, cards at distance).
-4. **Rig next:** Rigify with the shared family skeletons (doc 13 §8). Rigging isn't part of this script.
+4. **Hero joints:** after `rig_animal.py`, paint weights by hand where the auto weights pinch (shoulders, hocks,
+   neck base) and add corrective shape keys if a pose still collapses.
 
 ## Tests
 
 - `test_texture_ops.py` (plain numpy, runs anywhere): de-light removes painted light and keeps stripes, leaves
   clean maps alone, divides out AO, respects strength; ORM, DirectX normal and dilation.
+- `test_rig_families.py` (plain Python): every species in `DT_SpeciesVisuals` is in exactly one rig family, the
+  metarigs are real Rigify ones, and one-off families hold one species.
 - `check_prep.sh` (real Blender): builds a stand-in zebra (overlapping parts, painted light) with
-  `make_test_animal.py`, runs the prep and checks the report.
-- `mara/tools/test_all.sh` step 6 runs both. On Shiv's PC set
+  `make_test_animal.py`, runs the prep, rigs the result with `rig_animal.py` and checks both reports.
+- `mara/tools/test_all.sh` step 6 runs all three. On Shiv's PC set
   `MARA_BLENDER="C:/Program Files/Blender Foundation/Blender 4.x/blender.exe"` (his version) to include the Blender run.

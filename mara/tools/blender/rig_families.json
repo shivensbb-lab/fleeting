@@ -1,0 +1,23 @@
+{
+  "_about": "Skeleton families (doc 13 §8). Every species in DT_SpeciesVisuals must appear exactly once. Species in a shared family use one skeleton (same bone names and hierarchy) so clips retarget between them; each species still has its own model. 'one_off' families get their own fitted copy of the template. metarig = Blender Rigify template it starts from.",
+  "strip_bones": "^(lid|brow|lip|cheek|forehead|temple|chin|nose\\.|tongue|teeth|eye|jaw\\.|mane_|skull|breast|n_feather|t_feather|w_feather)",
+  "families": {
+    "horse_type": {"metarig": "horse", "shared": true, "species": ["PlainsZebra", "Wildebeest", "Topi", "Hartebeest", "Eland"]},
+    "antelope": {"metarig": "horse", "shared": true, "species": ["Impala", "ThomsonsGazelle", "GrantsGazelle", "Waterbuck", "KirksDikDik", "Klipspringer"]},
+    "big_cat": {"metarig": "cat", "shared": true, "species": ["Lion", "Leopard", "Cheetah", "Serval", "Caracal"]},
+    "dog_type": {"metarig": "wolf", "shared": true, "species": ["SpottedHyena", "AfricanWildDog", "BlackBackedJackal", "BatEaredFox"]},
+    "primate": {"metarig": "basic_quadruped", "shared": true, "species": ["OliveBaboon", "VervetMonkey"],
+                "note": "start only: baboons walk on all fours but need hands and a tail chain added by hand"},
+    "ground_bird": {"metarig": "bird", "shared": true, "species": ["Secretarybird", "KoriBustard", "GreyCrownedCrane", "GroundHornbill"]},
+    "flier": {"metarig": "bird", "shared": true, "species": ["MartialEagle", "LilacBreastedRoller"]},
+    "elephant": {"metarig": "horse", "shared": false, "species": ["Elephant"], "note": "add a trunk chain by hand"},
+    "giraffe": {"metarig": "horse", "shared": false, "species": ["Giraffe"], "note": "neck chain may need more bones"},
+    "hippo": {"metarig": "horse", "shared": false, "species": ["Hippo"]},
+    "rhino": {"metarig": "horse", "shared": false, "species": ["BlackRhino"]},
+    "buffalo": {"metarig": "horse", "shared": false, "species": ["Buffalo"]},
+    "warthog": {"metarig": "horse", "shared": false, "species": ["Warthog"]},
+    "honey_badger": {"metarig": "basic_quadruped", "shared": false, "species": ["HoneyBadger"]},
+    "crocodile": {"metarig": "basic_quadruped", "shared": false, "species": ["NileCrocodile"],
+                  "note": "sprawled legs: place leg bones by hand after the fit"}
+  }
+}

@@ -206,8 +206,13 @@ removing one. Same quality with less prep isn't possible by sculpting alone. The
    - Unreal maps (DirectX normal, ORM), FBX, and a pass/fail report.
    Tested in real Blender 5.3.1 in the sandbox (test_all.sh step 6). Hero species still get a hand retopo pass on legs
    and shoulders.
-4. **Rig** from the shared skeletons (Rigify quadruped / bird; §8 families), weights by automatic skinning plus
-   touch-ups, then the family's clips adjusted per species.
+4. **One-click rig script: built** (`mara/tools/blender/rig_animal.py`, families in `rig_families.json`):
+   - the family's Rigify metarig, fitted to the mesh (legs onto the feet and centred in the legs, every joint inside
+     the skin);
+   - a game skeleton with face/mane detail bones stripped, the same bone names for every species in the family;
+   - automatic weights (max 4 per vertex), a bent-leg test pose, `SK_<Name>.fbx` for Unreal and a pass/fail report.
+   Tested on the stand-in zebra in real Blender 5.3.1 (test_all.sh step 6). Each real species still gets a by-eye
+   joint check and weight touch-ups. Then the family's clips are adjusted per species (§13).
 5. **Check in Unreal** at the same spot, time of day and seed as the placeholder demo (`game-visuals` rule).
 
 Sources: [Nanite docs](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine) ·

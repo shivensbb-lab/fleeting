@@ -17,3 +17,7 @@
   stand-in "generated" zebra (149k tris, overlapping parts, light painted into its colours). Right: the 20k-tri game
   mesh the script made, with the painted light removed (0.35 → 0.003). Below: the three Unreal maps it writes.
   How it works: `mara/tools/blender/README.md`.
+- `rig_test_zebra.png`: **the one-click rig on the same test animal** (real Blender 5.3.1 in the sandbox). The
+  horse-type family skeleton (48 bones, in red) fitted inside the see-through game mesh: side view (top left), front
+  view (top right), and below with one hind leg bent 35° and the neck lowered. The skinned mesh follows the bones.
+  How it works: `mara/tools/blender/README.md`.

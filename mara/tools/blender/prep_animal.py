@@ -122,9 +122,9 @@ def clean_mesh(obj):
 
 
 def orient_and_scale(obj, forward, height_m):
-    obj.rotation_euler = (0.0, 0.0, math.radians(FORWARD_TO_ROT_Z[forward]))
-    select_only([obj], obj)
-    bpy.ops.object.transform_apply(rotation=True)
+    # Rotate the mesh data, not the object: importers (glTF) leave objects in quaternion mode, where setting
+    # rotation_euler silently does nothing and the animal would keep facing the wrong way.
+    obj.data.transform(Matrix.Rotation(math.radians(FORWARD_TO_ROT_Z[forward]), 4, "Z"))
     pts = np.array([v.co[:] for v in obj.data.vertices])
     lo, hi = pts.min(0), pts.max(0)
     s = height_m / max(hi[2] - lo[2], 1e-9)
@@ -409,7 +409,10 @@ def reimport_check(path):
         return {"meshes": len(meshes)}
     o = meshes[0]
     dims = [round(d, 4) for d in o.dimensions]
-    return {"meshes": 1, "tris": triangle_count(o), "uv_layers": len(o.data.uv_layers), "dimensions_m": dims}
+    pts = np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices])
+    top = pts[pts[:, 2] > pts[:, 2].min() + 0.8 * np.ptp(pts[:, 2])]  # the highest fifth: head (or ears) on most animals
+    return {"meshes": 1, "tris": triangle_count(o), "uv_layers": len(o.data.uv_layers), "dimensions_m": dims,
+            "top_centre_m": [round(float(c), 3) for c in top.mean(0)]}
 
 
 # ------------------------------------------------------------------------------------------------------------ main
