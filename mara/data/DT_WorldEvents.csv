@@ -1,0 +1,13 @@
+Name,DisplayName,Category,BaseChancePerDay,SeasonRow,MinRank,MinDay,Areas,Cells,StartHourMin,StartHourMax,DurationMin,CooldownDays,Priority,GoodwillReward,Notes
+RiverCrossingGathering,Herds gathering at a crossing,Wildlife,0.70,RiverCrossings,0,2,TalekCentral|MusiaraNorth|MaraTriangle,3-3/2-4|2-2/2-3|0-1/5-6,7,11,240,0,1,0,Herds mass on the bank and the radio fills up. Placed at the nearest Mara River crossing point in the chosen cell.
+AfternoonDownpour,Afternoon downpour,Weather,0.55,LongRains,0,2,Any,,13,17,90,0,2,0,Black-cotton tracks close (off-road and minor tracks) until the next morning; luggas rise.
+RiverInFlood,River in flood,Weather,0.20,LongRains,0,2,Any,,5,5,1440,3,2,0,Drifts across luggas are impassable all day; plan the drive round them.
+StuckVehicleCall,Colleague stuck in the mud,Radio,0.30,LongRains,0,2,Any,,8,17,60,2,4,0.01,A guide radios for a tow. Helping costs time and earns respect.
+GrassFire,Grass fire on the horizon,Weather,0.10,FireRisk,0,5,Any,,11,16,300,6,3,0,Smoke and a burn line; raptors and storks work the edge. Stay upwind.
+SnareFound,Snare line found,Conservation,0.05,,0,3,Any,,7,17,30,4,2,0.03,Report it on the radio to the rangers. Don't touch it with guests watching.
+InjuredAnimal,Injured animal,Conservation,0.04,,1,10,Any,,7,16,120,7,2,0.02,Call the reserve vet unit and hold the vehicle back while they treat it.
+CommunityMeeting,Community meeting,Community,0.05,,0,7,HomeConservancy,,17,17,90,14,3,0.05,Landowners' meeting at the conservancy office; going raises community goodwill.
+VipBooking,VIP booking,Guests,0.06,GuestOccupancy,2,20,Any,,6,6,0,10,4,0,A demanding party is booked with you for tomorrow; reviews count double.
+SupplyRun,Supply run to Talek,Logistics,0.08,,0,4,HomeConservancy,,11,13,120,5,5,0,Midday drive to the trading centre for parts and supplies; you meet other guides there.
+NewbornSighting,Newborns reported,Wildlife,0.04,,0,5,Any,,6,16,480,15,3,0,Cubs or a calf reported on the radio; a resident group in that cell is shown with young.
+RangerCheckpoint,Ranger checkpoint,Radio,0.06,,0,3,Any,,7,16,180,4,5,0,Rangers check permits and off-road driving on the main track. Drive clean.

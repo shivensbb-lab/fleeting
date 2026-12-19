@@ -3,3 +3,4 @@ Migration,0.05,0.05,0.05,0.05,0.05,0.15,0.60,1.00,1.00,0.75,0.25,0.05,"Wildebees
 RiverCrossings,0,0,0,0,0,0,0.40,1.00,0.90,0.50,0.10,0,"Chance-weight of a herd gathering at a Mara River crossing point on a given day"
 LongRains,0.05,0.10,0.60,1.00,0.70,0.10,0.05,0.05,0.05,0.20,0.50,0.30,"Rain weight: black-cotton soil closures, swollen luggas, fewer guests (low season Apr-May)"
 GuestOccupancy,0.70,0.65,0.45,0.25,0.30,0.60,0.95,1.00,0.95,0.80,0.55,0.75,"Lodge occupancy and vehicle traffic at sightings"
+FireRisk,0.60,0.70,0.30,0,0,0.30,0.60,0.80,0.90,0.60,0.10,0.20,"Chance-weight of grass fires and conservancy burns: dry months, long grass after the rains"

@@ -1,0 +1,30 @@
+Name,DisplayName,Species,Kind,CenterXKm,CenterYKm,RadiusKm,RoamScale,GroupMin,GroupMax,PresenceChance,KillChancePerDay,KillStayDays,Notes
+RidgePride,Ridge pride,Lion,Pride,42.5,27.5,6.0,1.0,8,14,1.0,0.12,2,"Home conservancy pride; hunts the Talek's north bank, a short drive from camp"
+ConfluencePride,Confluence pride,Lion,Pride,29.0,34.0,5.0,1.0,10,18,1.0,0.15,2,"Crossing Day tile: the lions on the Talek in beat 4"
+ReedbedPride,Reedbed pride,Lion,Pride,24.0,21.0,6.0,1.0,8,16,1.0,0.12,2,"Marsh and reedbeds north of the confluence"
+SandRiverPride,Sand River pride,Lion,Pride,38.0,50.0,7.0,1.0,6,12,1.0,0.12,2,
+KeekorokPride,Keekorok pride,Lion,Pride,56.0,45.0,7.0,1.0,6,12,1.0,0.12,2,
+EasternPride,Eastern pride,Lion,Pride,58.0,22.0,8.0,1.0,5,10,1.0,0.10,2,"Conservancy lions, shyer of vehicles"
+TrianglePride,Triangle pride,Lion,Pride,9.0,34.0,7.0,1.0,8,15,1.0,0.12,2,
+NorthernPride,Northern pride,Lion,Pride,20.0,7.0,8.0,1.0,4,9,1.0,0.10,2,
+BorderPride,Border pride,Lion,Pride,32.0,62.0,8.0,1.0,6,12,1.0,0.12,2,
+ThreeBrothers,Three-brother coalition,Lion,Coalition,31.0,31.0,14.0,1.0,3,3,0.85,0.08,2,"Males that patrol across the Ridge and Confluence ranges; sometimes elsewhere for the day"
+PlainsCheetah,Plains cheetah female,Cheetah,Solitary,35.0,42.0,9.0,1.0,1,1,0.9,0.20,1,
+CheetahMother,Cheetah mother and cubs,Cheetah,Family,60.0,30.0,8.0,0.8,3,5,0.9,0.20,1,
+CheetahBrothers,Cheetah brothers,Cheetah,Coalition,48.0,38.0,12.0,1.0,2,2,0.8,0.20,1,
+LuggaLeopard,Talek lugga leopard,Leopard,Solitary,45.6,33.2,3.0,0.7,1,1,0.7,0.10,3,"Lives in the luggas off the Talek; kills hoisted into trees stay for days"
+CrossingLeopard,Crossing leopard,Leopard,Solitary,24.5,25.0,3.0,0.7,1,1,0.6,0.10,3,
+KopjeLeopard,Kopje leopard,Leopard,Solitary,14.0,50.0,4.0,0.7,1,2,0.6,0.10,3,
+TalekClan,Talek hyena clan,SpottedHyena,Clan,34.0,37.0,5.0,1.0,10,30,1.0,0.30,1,
+PlainsClan,Plains hyena clan,SpottedHyena,Clan,52.0,52.0,6.0,1.0,8,25,1.0,0.30,1,
+WildDogPack,Wandering wild dog pack,AfricanWildDog,Pack,45.0,15.0,25.0,1.0,6,14,0.08,0.50,1,"Huge range; most weeks nobody sees them"
+ThicketRhino,Thicket rhino,BlackRhino,Solitary,12.0,44.0,5.0,0.5,1,2,0.5,0,0,"Hard to find; keep the location off the radio"
+RiverineElephants,Riverine elephant family,Elephant,Herd,28.0,14.0,10.0,1.0,12,25,1.0,0,0,
+EasternElephants,Eastern elephant herd,Elephant,Herd,60.0,10.0,12.0,1.0,15,40,1.0,0,0,
+SandRiverElephants,Sand River elephants,Elephant,Herd,44.0,56.0,10.0,1.0,8,20,1.0,0,0,
+MarshBuffalo,Marsh buffalo herd,Buffalo,Herd,22.0,24.0,6.0,1.0,80,300,1.0,0,0,
+CrossingHippos,Crossing hippo pod,Hippo,Pod,28.69,33.63,0.6,0.15,20,40,1.0,0,0,"In the water by day, out to graze at night"
+TalekHippos,Camp hippo pod,Hippo,Pod,38.41,30.80,0.5,0.15,8,20,1.0,0,0,"The pod you hear from your tent"
+SandRiverHippos,Sand River hippo pod,Hippo,Pod,40.42,53.37,0.5,0.15,6,15,1.0,0,0,
+CrossingCrocs,Crossing crocodiles,NileCrocodile,Pod,26.95,35.67,0.8,0.1,5,20,1.0,0.25,1,"Wait at the crossing; take animals on crossing days"
+MusiaraCrocs,Musiara crocodiles,NileCrocodile,Pod,26.90,13.72,0.8,0.1,3,10,1.0,0.15,1,

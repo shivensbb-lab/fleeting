@@ -22,7 +22,7 @@ COLLAPSE_MINUTE = 26 * 60          # 02:00: you fall asleep wherever you are
 COLLAPSE_WAKE_MINUTE = 8 * 60      # ...and wake at 08:00, too late for the morning drive
 # Shiv: 10 real minutes per game hour (6x real time), whatever you're doing. No fast travel.
 DAY_LENGTH_REAL_MINUTES = 24 * 10.0                 # 240 real minutes per 24 h
-TIME_SCALE_ALL = 1440.0 / DAY_LENGTH_REAL_MINUTES   # 3 game minutes per real minute
+TIME_SCALE_ALL = 1440.0 / DAY_LENGTH_REAL_MINUTES   # 6 game minutes per real minute
 TIME_SCALE = {"drive": TIME_SCALE_ALL, "foot": TIME_SCALE_ALL, "camp": TIME_SCALE_ALL}
 
 # ---- fatigue (0 rested .. 1 exhausted) -----------------------------------------------------------------------------
