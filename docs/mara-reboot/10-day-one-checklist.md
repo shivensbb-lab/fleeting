@@ -16,7 +16,9 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   ✔ check: VS opens; `Tools → Get Tools and Features` shows the workload.
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
-- [ ] **Blender** (latest). Not needed today, but get it downloading.
+- [ ] **Blender**: Shiv has the newest (assumed 5.3.x, the same as the sandbox tests; the scripts need 4.2+). ✔ check:
+  `Help → About` shows the version; tell Claude if it isn't 5.3.x. Then set `MARA_BLENDER` to blender.exe's path so
+  `test_all.sh` runs the Blender checks too.
 - [ ] **Hunyuan3D 2.1 in your ComfyUI** (Tencent's, not Microsoft's: Microsoft's is TRELLIS; doc 13 §14).
   1. **Licence:** fine in the UAE; not covered in the EU/UK/South Korea; a separate licence above 1M monthly users.
   2. **Custom node:** in ComfyUI Manager, install **ComfyUI-Hunyuan3d-2-1** by visualbruno, the one Tencent's own
