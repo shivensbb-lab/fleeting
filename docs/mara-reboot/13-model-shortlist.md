@@ -138,10 +138,10 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 
 | Status | Species | Count |
 |---|---|---|
-| Free model found (CC BY, §1) | Elephant, Nile crocodile, Plains zebra, Black rhino (the free one is likely a white rhino: needs a black-rhino head, or generate) | 4 |
+| Free model found and checked (CC BY, §9) | Elephant, Nile crocodile (Brijesh_khaped base; Animal Animator's if its licence is confirmed) | 2 |
 | Free if the Animal Animator pages confirm it | Giraffe (re-texture to Maasai), Spotted hyena | 2 |
 | Paid ≤ $10 fallback | Lion ($6.99, try generating first), Leopard (if ≤ $10) | 2 |
-| **Generate** (Hunyuan3D 2.1, §7) | Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 22 |
+| **Generate** (Hunyuan3D 2.1, §7) | Plains zebra, Black rhino (the free ones failed the §9 check), Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 24 |
 | **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
 
 Shared skeletons (allowed; each species keeps its own model): **horse-type** zebra → wildebeest, topi, hartebeest,
