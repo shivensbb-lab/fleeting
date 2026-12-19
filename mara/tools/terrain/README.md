@@ -42,6 +42,21 @@ On first run it downloads 4 tiles (about 145 MB) from the public `copernicus-dem
 5. Paint layers: drive the auto-material with `rivers_mask` (riverine forest/mud) and `slope_mask` (rock, erosion).
    PCG graphs can sample the same textures.
 
+## Open-world grid (doc 11)
+
+`--world-tiles` builds the whole map as a 9 × 9 grid of 2017 px tiles at 3.868 m/px (7.8 km each, the same as the
+hero tile, which is cell `3,4`). Tiles are placed exactly in UTM and cropped on the source pixel grid, and all of
+them share one height encoding (1350–2280 m). Neighbouring edges are therefore identical, and Unreal can import
+`mara_world_x*_y*_height_r16.png` as **one** tiled Landscape. Their river splines are already in that Landscape's
+local space: run `mara_import_rivers.build(..., clear=False)` for each tile after the first.
+
+```bash
+python build_mara_terrain.py --out ./out --world-tiles 2,3 3,3 4,3 2,4 3,4 4,4 2,5 3,5 4,5   # 3x3 phase 1
+python build_mara_terrain.py --out ./out --world-tiles all                                    # all 81 (~160 MB)
+```
+
+Rivers that cross a tile edge are split into one spline per tile.
+
 ## Known limits (read before sculpting)
 
 - **It's a surface model, not bare earth.** Copernicus GLO-30 includes tree canopy and buildings. The riverine forest

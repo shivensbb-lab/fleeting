@@ -54,3 +54,32 @@ def test_trace_river_lines_follows_d8_and_stops_at_junction():
     assert [round(p[1]) for p in main["utm"]] == [450, 350, 250, 150, 50]
     assert trib["joins_larger_river"] and trib["catchment_km2"] == 160
     assert len(trib["utm"]) == 3  # two own cells + the junction
+
+
+def test_world_grid_puts_hero_tile_in_its_cell_and_neighbours_share_edges():
+    import json
+    hero = json.load(open(os.path.join(os.path.dirname(__file__), "../../terrain/mara_home_slice_unreal_import.json")))
+    assert math.isclose(b.WORLD_TILE_SIDE_M, (hero["size_px"] - 1) * hero["metres_per_px"], rel_tol=1e-3)
+    x0, y1 = b.world_tile_origin(*b.WORLD_HERO_CELL)
+    assert (round(x0, 2), round(y1, 2)) == tuple(hero["utm_origin_top_left_m"])
+    xa, ya = b.world_tile_origin(4, 4)
+    xb, yb = b.world_tile_origin(4, 5)
+    assert math.isclose(xa - x0, b.WORLD_TILE_SIDE_M) and ya == y1
+    assert math.isclose(ya - yb, b.WORLD_TILE_SIDE_M)
+
+
+def test_world_grid_z_range_covers_the_full_map():
+    import json
+    full = json.load(open(os.path.join(os.path.dirname(__file__), "../../terrain/mara_full_unreal_import.json")))
+    lo, hi = b.WORLD_Z_RANGE
+    assert lo < full["elevation_min_m"] and hi > full["elevation_max_m"]
+    assert (hi - lo) / 65535 < 0.02  # under 2 cm per height step
+
+
+def test_snap_bounds_lands_on_source_pixels():
+    from rasterio.transform import from_origin
+    tf = from_origin(34.0, -1.0, 1 / 3600, 1 / 3600)
+    l, bt, r, t = b.snap_bounds((34.50001, -1.70002, 34.60003, -1.40004), tf)
+    for v, o in ((l, 34.0), (r, 34.0), (bt, -1.0), (t, -1.0)):
+        assert math.isclose(round((v - o) * 3600), (v - o) * 3600, abs_tol=1e-6)
+    assert l <= 34.50001 and r >= 34.60003 and bt <= -1.70002 and t >= -1.40004

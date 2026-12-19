@@ -303,3 +303,6 @@ positioning, rules, guests and the crossing. Camp and career come after it:
    puncture, a sundowner, dinner stories, the askari walk.
 3. **Slice 3, a guest's stay:** 3 nights, requests, two vehicles of mixed guests, reviews and tips.
 4. Then the calendar, the career and the life threads.
+
+**After the first mission the game is an open world** (Shiv's call): from day 2 the whole ~70 km map is free
+to drive, and slices 2–3 become the open world's daily loop. See doc 11.

@@ -17,6 +17,7 @@ Usage:
   pip install rasterio pysheds pillow numpy
   python build_mara_terrain.py --out ./out            # full reserve + home-area slice
   python build_mara_terrain.py --out ./out --slice-center 35.05 -1.50 --slice-km 8
+  python build_mara_terrain.py --out ./out --world-tiles 2,3 3,3 4,3 2,4 3,4 4,4 2,5 3,5 4,5   # open world, phase 1
 
 Only standard, documented libraries are used; nothing here talks to Unreal directly.
 """
@@ -65,10 +66,20 @@ def fetch_tiles(names, cache_dir):
     return paths
 
 
-def read_mosaic(paths, bbox):
+def snap_bounds(bbox, transform):
+    """Grow a lon/lat box outward to whole source pixels, so every crop shares the source grid exactly."""
+    l, b_, r, t = bbox
+    rx, ry = transform.a, -transform.e
+    ox, oy = transform.c, transform.f
+    return (ox + math.floor((l - ox) / rx) * rx, oy - math.ceil((oy - b_) / ry) * ry,
+            ox + math.ceil((r - ox) / rx) * rx, oy - math.floor((oy - t) / ry) * ry)
+
+
+def read_mosaic(paths, bbox, snap=False):
     srcs = [rasterio.open(p) for p in paths]
     try:
-        mosaic, tf = merge(srcs, bounds=tuple(bbox))
+        bounds = snap_bounds(bbox, srcs[0].transform) if snap else tuple(bbox)
+        mosaic, tf = merge(srcs, bounds=bounds)
         return mosaic[0], tf, srcs[0].crs
     finally:
         for s in srcs:
@@ -188,23 +199,38 @@ def grade_rivers(area_km2, threshold_km2):
     return np.where(area_km2 >= threshold_km2, np.clip(g, 0, 1), 0.0).astype(np.float32)
 
 
-def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.0):
+def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.0, exact=None, z_range=None,
+               grid_cell=None):
+    """Build one square Landscape area.
+
+    exact=(x_min, y_max, side_m) in UTM 36S places the square exactly (open-world grid tiles); otherwise it is
+    centred on the bbox. z_range=(zmin, zmax) fixes the height encoding so neighbouring tiles share one Z scale.
+    grid_cell=(col, row) marks an open-world tile: river splines are then written in the local space of the whole
+    tiled Landscape (origin = top-left of tile x0_y0, Z relative to the middle of z_range).
+    """
     lon_min, lat_min, lon_max, lat_max = bbox
-    dem_geo, geo_tf, geo_crs = read_mosaic(paths, bbox)
+    dem_geo, geo_tf, geo_crs = read_mosaic(paths, bbox, snap=exact is not None)
 
     # Square crop in metres, centred on the reprojected box, so Unreal gets a square Landscape.
     # Shrink 3% so the slightly rotated lon/lat box fully covers the square (no empty corners).
-    h, w = dem_geo.shape
-    tf_box, wb, hb = calculate_default_transform(geo_crs, UTM_36S, w, h, left=lon_min, bottom=lat_min,
-                                                 right=lon_max, top=lat_max, resolution=30.0)
-    side_m = min(wb, hb) * 30.0 * 0.97
-    cx, cy = tf_box.c + wb * 30.0 / 2, tf_box.f - hb * 30.0 / 2
-    px = side_m / (size_px - 1)
-    tf_out = from_origin(cx - side_m / 2, cy + side_m / 2, px, px)
+    if exact is not None:
+        x0, y1, side_m = exact
+        px = side_m / (size_px - 1)
+        tf_out = from_origin(x0, y1, px, px)
+    else:
+        h, w = dem_geo.shape
+        tf_box, wb, hb = calculate_default_transform(geo_crs, UTM_36S, w, h, left=lon_min, bottom=lat_min,
+                                                     right=lon_max, top=lat_max, resolution=30.0)
+        side_m = min(wb, hb) * 30.0 * 0.97
+        cx, cy = tf_box.c + wb * 30.0 / 2, tf_box.f - hb * 30.0 / 2
+        px = side_m / (size_px - 1)
+        tf_out = from_origin(cx - side_m / 2, cy + side_m / 2, px, px)
 
     height = np.full((size_px, size_px), np.nan, dtype=np.float32)
     reproject(dem_geo, height, src_transform=geo_tf, src_crs=geo_crs, dst_nodata=np.nan,
-              dst_transform=tf_out, dst_crs=UTM_36S, resampling=Resampling.cubic)
+              dst_transform=tf_out, dst_crs=UTM_36S, resampling=Resampling.cubic,
+              # exact per-pixel transform for grid tiles, so neighbours agree on their shared edge
+              **({"tolerance": 0.0} if exact is not None else {}))
     if np.isnan(height).any():
         raise RuntimeError(f"{name}: {int(np.isnan(height).sum())} empty pixels - widen the bbox or fetch more tiles")
 
@@ -220,7 +246,8 @@ def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.
     x_min, y_max = tf_out.c, tf_out.f
     spline_min_km2 = max(river_threshold_km2 * 20, 20.0)
     lines = trace_river_lines(flow, x_min, y_max, side_m, spline_min_km2)
-    mid_z = (float(np.nanmin(height)) + float(np.nanmax(height))) / 2
+    mid_z = (float(np.nanmin(height)) + float(np.nanmax(height))) / 2 if z_range is None else sum(z_range) / 2
+    off_x_cm, off_y_cm = (0.0, 0.0) if grid_cell is None else (grid_cell[0] * side_m * 100, grid_cell[1] * side_m * 100)
     splines = []
     for ln in lines:
         sm = chaikin(ln["utm"])
@@ -232,7 +259,7 @@ def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.
             "joins_larger_river": ln["joins_larger_river"],
             "width_m": round(channel_width_m(ln["catchment_km2"]), 1),
             # Unreal local space of the Landscape actor: X east, Y south, Z relative to the actor
-            "points_cm": [[round(float(c * px * 100), 1), round(float(r * px * 100), 1),
+            "points_cm": [[round(float(c * px * 100 + off_x_cm), 1), round(float(r * px * 100 + off_y_cm), 1),
                            round(float((zz - mid_z) * 100), 1)] for c, r, zz in zip(cols_f, rows_f, z)],
             "_px": list(zip(cols_f.tolist(), rows_f.tolist())),
         })
@@ -250,8 +277,11 @@ def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.
     for sp in splines:
         sp.pop("_px")
 
-    zmin, zmax = float(height.min()), float(height.max())
+    hmin, hmax = float(height.min()), float(height.max())
+    zmin, zmax = (hmin, hmax) if z_range is None else (float(z_range[0]), float(z_range[1]))
     rng = max(zmax - zmin, 1.0)
+    if z_range is not None and (height.min() < zmin or height.max() > zmax):
+        raise RuntimeError(f"{name}: heights {height.min():.1f}-{height.max():.1f} m outside fixed z_range")
     h16 = np.round((height - zmin) / rng * 65535).astype(np.uint16)
     gy, gx = np.gradient(height, px)
     slope_deg = np.degrees(np.arctan(np.hypot(gx, gy)))
@@ -274,6 +304,7 @@ def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.
         "metres_per_px": round(px, 3),
         "elevation_min_m": round(zmin, 1),
         "elevation_max_m": round(zmax, 1),
+        "terrain_min_max_m": [round(hmin, 1), round(hmax, 1)],
         "largest_catchment_km2": round(float(area.max()), 1),
         "unreal_import": {
             "resolution": f"{size_px} x {size_px}",
@@ -294,9 +325,40 @@ def build_area(paths, bbox, size_px, out_dir, name, flow, river_threshold_km2=2.
     with open(os.path.join(out_dir, f"{name}_river_splines.json"), "w") as f:
         json.dump({"name": name, "space": "Landscape actor local, cm; X east, Y south, Z relative to actor",
                    "min_catchment_km2": spline_min_km2, "rivers": splines, "attribution": ATTRIBUTION}, f)
-    print(f"{name}: {info['side_km']} km square, {px:.2f} m/px, elevation {zmin:.0f}-{zmax:.0f} m, "
+    if grid_cell is not None:
+        info["world_grid"] = {"cell": list(grid_cell), "tile_side_m": side_m,
+                              "unreal_tiled_import": "all mara_world_x*_y* heightmaps as ONE Landscape; same Z scale",
+                              "splines": "already in whole-Landscape local space; import each tile with clear=False"}
+        with open(os.path.join(out_dir, f"{name}_unreal_import.json"), "w") as f:
+            json.dump(info, f, indent=2)
+    print(f"{name}: {info['side_km']} km square, {px:.2f} m/px, terrain {hmin:.0f}-{hmax:.0f} m, "
           f"largest catchment {area.max():.0f} km2, {len(splines)} river splines")
     return info
+
+
+# Open-world grid: hero-tile-sized squares (2017 px at 3.868 m) anchored so the Crossing Day hero tile is one cell.
+WORLD_TILE_SIDE_M = 7798.785            # = hero tile: 2016 px * 3.868 m (from mara_home_slice_unreal_import.json)
+WORLD_HERO_ORIGIN = (723648.57, 9842406.21)  # hero tile's top-left, UTM 36S
+WORLD_HERO_CELL = (3, 4)                # (col, row) of the hero tile in a 9 x 9 grid covering the full map
+WORLD_GRID_N = 9
+# One height encoding for every tile (full-map range 1376-2251 m, padded) so seams match; 1.4 cm per step.
+WORLD_Z_RANGE = (1350.0, 2280.0)
+
+
+def world_tile_origin(col, row, side_m=WORLD_TILE_SIDE_M, hero_origin=WORLD_HERO_ORIGIN, hero_cell=WORLD_HERO_CELL):
+    """Top-left (x_min, y_max) in UTM 36S of grid cell (col, row); rows run south. Neighbours share an edge
+    exactly, so the last pixel column of one tile is the first of the next (as Unreal's tiled import expects)."""
+    hc, hr = hero_cell
+    return hero_origin[0] + (col - hc) * side_m, hero_origin[1] - (row - hr) * side_m
+
+
+def utm_square_bbox_lonlat(x_min, y_max, side_m, pad_deg=0.01):
+    """Lon/lat box covering a UTM square, padded so resampling has data past the edges."""
+    from pyproj import Transformer
+    t = Transformer.from_crs(UTM_36S, "EPSG:4326", always_xy=True)
+    corners = [t.transform(x, y) for x in (x_min, x_min + side_m) for y in (y_max, y_max - side_m)]
+    lons, lats = zip(*corners)
+    return [min(lons) - pad_deg, min(lats) - pad_deg, max(lons) + pad_deg, max(lats) + pad_deg]
 
 
 def save_preview(height, rivers, px, path):
@@ -330,6 +392,8 @@ def main():
     ap.add_argument("--slice-km", type=float, default=8.0)
     ap.add_argument("--slice-size", type=int, default=1009, choices=UE_SIZES)
     ap.add_argument("--slice-name", default="mara_home_slice")
+    ap.add_argument("--world-tiles", nargs="+", default=None, metavar="COL,ROW",
+                    help="open-world grid tiles to build, e.g. 2,3 3,3 4,3 (hero is 3,4), or 'all' for 9x9")
     ap.add_argument("--hydro-bbox", nargs=4, type=float, default=[34.40, -1.99, 35.99, -0.40],
                     metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"),
                     help="Wide box for river tracing; must include the Mau headwaters of the Mara")
@@ -347,6 +411,15 @@ def main():
         half_deg_lon = a.slice_km / 2 / (111.320 * math.cos(math.radians(lat)))
         sb = [lon - half_deg_lon, lat - half_deg_lat, lon + half_deg_lon, lat + half_deg_lat]
         build_area(paths, sb, a.slice_size, a.out, a.slice_name, flow, river_threshold_km2=0.3)
+
+    if a.world_tiles is not None:
+        cells = ([(c, r) for r in range(WORLD_GRID_N) for c in range(WORLD_GRID_N)] if a.world_tiles == ["all"]
+                 else [tuple(int(v) for v in t.split(",")) for t in a.world_tiles])
+        for c, r in cells:
+            x0, y1 = world_tile_origin(c, r)
+            bb = utm_square_bbox_lonlat(x0, y1, WORLD_TILE_SIDE_M)
+            build_area(paths, bb, 2017, a.out, f"mara_world_x{c}_y{r}", flow, river_threshold_km2=0.3,
+                       exact=(x0, y1, WORLD_TILE_SIDE_M), z_range=WORLD_Z_RANGE, grid_cell=(c, r))
 
 if __name__ == "__main__":
     main()

@@ -53,6 +53,8 @@ from `DT_Fauna` × `DT_Seasonality`. The guide then chooses where to wait for a 
 and either gets the guests the shot of their lives or watches a crowd of vehicles turn the herd back. The drive ends
 at about 09:45 with a star rating, tips and reputation from the satisfaction model.
 
+Crossing Day is the **first mission**. When it ends, the game opens into the full open world (doc 11).
+
 ## 3. What's in and what's out
 
 | In | Out (later) |
