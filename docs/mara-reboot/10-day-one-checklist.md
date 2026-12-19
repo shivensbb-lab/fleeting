@@ -1,0 +1,88 @@
+# 10: Day-one checklist (back at the PC)
+
+Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times are rough. Each step ends with a
+**✔ check** so you know it worked before moving on. Nothing here needs buying.
+
+## Before you start (5 min)
+
+- [ ] Free disk: **≥ 250 GB on an SSD** (engine ~60 GB, VS ~30 GB, project and caches grow fast).
+- [ ] Note which **Unreal version** you'll use, and use only that one from now on (the DLSS plugin must match it).
+
+## 1. Install (≈ 1.5–2 h, mostly downloads)
+
+- [ ] **NVIDIA driver**: update via the NVIDIA App. ✔ check: driver date is current.
+- [ ] **Epic Games Launcher → Unreal Engine 5.x**. In *Options*, tick "Editor symbols for debugging" (helps with crashes).
+- [ ] **Visual Studio 2022 Community** with the *Game development with C++* workload (plus the Windows SDK it suggests).
+  ✔ check: VS opens; `Tools → Get Tools and Features` shows the workload.
+- [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
+- [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
+- [ ] **Blender** (latest). Not needed today, but get it downloading.
+
+## 2. Get the repo and re-run the tests (10 min)
+
+```bash
+git clone https://github.com/shivensbb-lab/fleeting.git
+cd fleeting
+git checkout claude/maasai-mara-game-design-ugwqhm
+pip install -r mara/tools/terrain/requirements.txt pytest
+pytest mara            # ✔ expect 14 passed
+```
+
+## 3. Make the Unreal project (30 min)
+
+- [ ] Launcher → New project → **Games → Blank → C++**, name `MaraGame`, **outside** the `fleeting` folder (it gets
+  its own repo; see `unreal/ProjectTemplate/README.md`). Starter content off, ray tracing on.
+- [ ] Copy in `unreal/ProjectTemplate/` (`.gitignore`, `.gitattributes`, `Config/DefaultEngine.ini`).
+- [ ] `git init` in `MaraGame`, `git lfs install`, first commit.
+  ✔ check: the editor opens; *Project Settings → Rendering* shows **Hardware Ray Tracing** on and **Lumen**.
+
+## 4. Add MaraCore and compile (30–60 min)
+
+Follow `unreal/Source/MaraCore/README.md`, steps 1–5 (copy the folder, add the module to `.uproject` and the two
+`Target.cs` files, regenerate project files, build *Development Editor*).
+
+- [ ] ✔ check: the build succeeds and the editor opens.
+- [ ] **If it doesn't compile:** it has never been through Unreal's build tool, so small fixes are expected. Copy the
+  **first** error from the Output window into a local Claude Code session in the project folder; it can fix it in
+  place.
+
+## 5. Plugins (15 min)
+
+- [ ] *Edit → Plugins*: enable **Water, Chaos Vehicles, PCG, Mass Entity/Mass Gameplay, StateTree, Python Editor Script
+  Plugin**, then restart.
+- [ ] **DLSS**: follow doc 06 §3. Download it **yourself** from NVIDIA, read its licence, and copy it into
+  `MaraGame/Plugins/`. ✔ check: *Project Settings → Plugins → NVIDIA DLSS* exists.
+
+## 6. Data and terrain (45 min)
+
+- [ ] Import every `mara/data/*.csv` as a DataTable with its row struct (`DT_Fauna` → `FMaraFaunaRow`, etc.).
+  Set them in *Project Settings → Game → MARA*. ✔ check: no import warnings about unknown columns.
+- [ ] **Landscape → Import from file**: `mara/terrain/mara_home_slice_height_r16.png` (2017², 16-bit) with the scale in
+  `mara/terrain/mara_home_slice_unreal_import.json` (XY 386.845, Z 20.48). ✔ check: the Talek joins the Mara at the north-east;
+  the east rise is visible.
+- [ ] Copy `unreal/Scripts/*.py` to `Content/Python/` and run `mara_import_rivers.py` (*Tools → Execute Python
+  Script*). It has never been run, so check the result: ✔ the river splines sit in the valley lines. If they're
+  offset, tell Claude the offset; the fix is in the script's coordinate conversion.
+- [ ] Run `mara_sky_rig.py` for the August sky.
+
+## 7. First look and performance (30 min)
+
+- [ ] Drop a player start at the east rise lookout, press Play.
+- [ ] Console: `stat fps`, `stat unit`, then turn on DLSS Quality + Ray Reconstruction + Frame Gen (doc 06 §4b).
+  ✔ check: write down **base fps (Frame Gen off)** and **output fps**. The target is a base ≥ 60 at 1440p.
+- [ ] Screenshot it (the empty map is fine).
+
+## 8. Report back (5 min)
+
+Send Claude:
+1. The engine version you installed.
+2. Whether MaraCore compiled (plus the first error if not).
+3. The fps numbers from step 7.
+4. The screenshot.
+5. Whether you want to buy the herd pack next (doc 09: verify first).
+
+That's enough to start the 6-week slice plan in doc 05: week 1 is the ground and the drive.
+
+## If you only have one hour
+
+Do steps **1 (start the downloads) → 2 → 3**, and leave the downloads running. Everything else can wait.
