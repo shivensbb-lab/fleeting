@@ -82,6 +82,7 @@
 - (user, 2026-12-18) Week of Dec 9-15: 22,231 views, +6 subs. Best: "threaded a plane between gta 6 skyscrapers" 1,979 views, 64%. Weakest: "She landed the plane in GTA 6" 290 views, 57%.
 - Titles: always a first-person story ("threaded a plane...", "my gta 6 supercar caught fire..."). Never "GTA 6 X gone wrong", never third person ("He/She...", "jerma tried...").
 - Payoff in the first 2 seconds: the teaser must open on the peak moment itself (crash, flip, launch) from frame 1, at most 2.0 s long. Mini golf held only 47% because nothing happened up front.
+- User's daily stats (Dec 19, covering Dec 10-16: 18,310 views, +5 subs, 30 total): keep clips under 18 s. 14-17 s clips held 86% watched; 20+ s clips held 47-64%. Best: plane between skyscrapers (1,982 views, 64%). Weakest: "She landed the plane" (333, 59%). First-person lowercase titles like the skyscraper and hoop clips win; never "GTA 6 X #shorts".
 - Fresh uploads: judge by live views/hour in the first 48 h (analytics lag 2-3 days). Night-flight style clips with a slow start die (2.6 vph); open on action.
 - Subs are tiny (about 5 in a week): views are not converting. Add a follow line in the pinned comment once comment quota allows.
 - Another pipeline also posts to this channel (the lowercase titles). Check the latest upload time via yt_check before posting, so posts stay at least 2.5 h apart.
