@@ -19,26 +19,38 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Blender**: Shiv has the newest (assumed 5.3.x, the same as the sandbox tests; the scripts need 4.2+). ✔ check:
   `Help → About` shows the version; tell Claude if it isn't 5.3.x. Then set `MARA_BLENDER` to blender.exe's path so
   `test_all.sh` runs the Blender checks too.
-- [ ] **Hunyuan3D 2.1 in your ComfyUI** (Tencent's, not Microsoft's: Microsoft's is TRELLIS; doc 13 §14).
+- [ ] **TRELLIS, your model generator** (Microsoft's, already installed; first choice, doc 13 §14).
+  1. **Which one is it?** Tell Claude whether you have TRELLIS v1 or TRELLIS.2, and whether it runs inside
+     ComfyUI (native TRELLIS.2 nodes or visualbruno's ComfyUI-Trellis2) or as Microsoft's own repo.
+  2. **Fit 16 GB:** run one animal at TRELLIS.2's lower resolution (512³, then 1024³) with low-VRAM mode on, and
+     other GPU apps closed. Microsoft says TRELLIS.2 wants 24 GB and v1 16 GB.
+  3. **Shape only for the game.** Don't use its textured-GLB export: that bakes with nvdiffrast, whose licence allows
+     only non-commercial use. `prep_animal.py` bakes the maps in Blender instead.
+  ✔ check: a wildebeest from a reference photo you may use, opened in Blender, run through
+  `mara/tools/blender/prep_animal.py` (`"passed": true`), then `rig_animal.py` (`"passed": true`).
+- [ ] **Only if TRELLIS won't run (out of memory, or won't start on Windows): Hunyuan3D 2.1 in ComfyUI** (Tencent's).
   1. **Licence:** fine in the UAE; not covered in the EU/UK/South Korea; a separate licence above 1M monthly users.
-  2. **Custom node:** in ComfyUI Manager, install **ComfyUI-Hunyuan3d-2-1** by visualbruno, the one Tencent's own
-     README lists (github.com/visualbruno/ComfyUI-Hunyuan3d-2-1). Not kijai's Hunyuan3DWrapper, which is for the older
-     2.0.
-  3. **Models:** only from tencent/Hunyuan3D-2.1 on Hugging Face. The node's README says which files go where.
-  4. **VRAM on the 5070 Ti (16 GB):** shape needs ~10 GB (fits). Tencent's texture step needs ~21 GB. Try it once with
-     low-VRAM/offload on and the smaller view and texture sizes. If it runs out of memory, use shape only and colour in
-     Blender (projection paint from reference photos).
-  5. The texture step needs a compiled rasterizer: use the prebuilt wheel matching your ComfyUI's Python, Torch and
-     CUDA if the node offers one.
-  ✔ check: a wildebeest from a reference photo you may use, opened in Blender, then run through
-  `mara/tools/blender/prep_animal.py` (report says `"passed": true`). No accounts needed.
-- [ ] **Optional, motion from video: MoCapAnything V2** (MIT, code and weights released; doc 13 §13). Turns a video
-  plus our rig into skeleton animation (BVH) for four-legged animals and birds.
+  2. **Custom node:** in ComfyUI Manager, install **ComfyUI-Hunyuan3d-2-1** by visualbruno (not kijai's wrapper,
+     which is for 2.0). Get models only from tencent/Hunyuan3D-2.1 on Hugging Face.
+  3. **VRAM:** shape ~10 GB fits. The texture step needs ~21 GB, so use shape only and colour in Blender.
+  ✔ check: same as above.
+- [ ] **MoCapAnything V2, the animation generator** (MIT, free; doc 13 §15). It turns a video of a real animal plus
+  our rig into animation (BVH) for four-legged animals and birds.
   - Install only from the repo its CVPR 2026 project page links (animotionlab.github.io/MoCapAnything), in its own
     Python environment.
-  - **Check first:** the linked GitHub currently shows a different owner name; Claude verifies it before you install.
-  ✔ check: the zebra walk from a clip you're allowed to use comes out as a BVH that plays on the zebra-family rig
-  in Blender.
+  - **Check first:** the linked GitHub shows a different owner name; Claude verifies it before you install.
+  - Footage: only clips you shot, CC0/CC-BY, or licensed. No YouTube rips.
+  - If it won't run: **Animal Animator** (free Blender add-on) for base walk/run cycles instead.
+  ✔ check: a zebra walk from a clip you're allowed to use comes out as a BVH that plays on the zebra-family rig in
+  Blender.
+- [ ] **Let Claude run the pipeline on your PC** (doc 13 §16).
+  - Run Claude Code on the PC (Remote Control or a terminal in the `fleeting` folder). It drives Blender, ComfyUI,
+    TRELLIS, MoCapAnything and Unreal from the command line, which is more reliable than computer use (screen
+    clicking). Keep computer use as a last resort.
+  - For live checks, add only the official MCP servers: Blender Lab's (Claude's Blender connector, Blender 5.1+ with
+    its add-on) and Epic's Unreal MCP plugin (doc 01). Comfy-Org's comfy-mcp is optional.
+  - Licences, sign-ups and purchases stay yours to accept.
+  ✔ check: ask Claude to prep and rig one generated animal end to end; both reports say `"passed": true`.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 

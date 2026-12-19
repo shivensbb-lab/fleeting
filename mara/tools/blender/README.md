@@ -1,7 +1,7 @@
 # One-click animal prep and rig (free route: Blender only)
 
 Shiv's call (2026-12-19): **free tools only, all in Blender** (already on his PC). This folder turns a generated
-(Hunyuan3D) or sculpted high-poly animal into an Unreal-ready game mesh with one command. The quality gates come from
+(TRELLIS, or Hunyuan3D as fallback) or sculpted high-poly animal into an Unreal-ready game mesh with one command. The quality gates come from
 the game-dev skills (`create-game-assets` 3D pipeline, `game-visuals`, `performance-optimization`).
 
 ```

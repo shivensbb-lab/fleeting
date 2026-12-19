@@ -139,7 +139,7 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 | Status | Species | Count |
 |---|---|---|
 | **Pre-made, free** (CC BY, checked in §9; Shiv's decision 2026-12-19: only these two) | Elephant, Nile crocodile (Brijesh_khaped base) | 2 |
-| **Generate** (Hunyuan3D 2.1, §7) | Lion, Leopard, Giraffe, Spotted hyena (Fab lion/hyena stay only as a ≤ $10 fallback if the generated one fails), Plains zebra, Black rhino, Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 28 |
+| **Generate** (TRELLIS first, Hunyuan3D 2.1 fallback; §14) | Lion, Leopard, Giraffe, Spotted hyena (Fab lion/hyena stay only as a ≤ $10 fallback if the generated one fails), Plains zebra, Black rhino, Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 28 |
 | **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
 
 Shared skeletons (allowed; each species keeps its own model): **horse-type** zebra → wildebeest, topi, hartebeest,
@@ -196,7 +196,7 @@ removing one. Same quality with less prep isn't possible by sculpting alone. The
 
 **Best free route:**
 
-1. **Generate** in Hunyuan3D 2.1 (shape only, fits 16 GB).
+1. **Generate** in TRELLIS (Shiv has it installed; shape only, §14), or Hunyuan3D 2.1 if TRELLIS won't run.
 2. **Sculpt** fixes in **Blender's Sculpt Mode** (free, as capable as most paid sculpting apps for this). Not
    ZBrushCoreMini: free, but no remesher and it exports only a decimated OBJ, capped at 750k polygons. Not full ZBrush
    or Nomad Sculpt: paid.
@@ -352,25 +352,81 @@ demo), loop cleanly, and keep volume and proportions. The licence has to cover a
 **Footage rights:** use only video Shiv shoots himself, CC0/CC-BY clips (e.g. Wikimedia Commons, credited) or
 licensed footage. No YouTube rips.
 
-## 14. TRELLIS (Microsoft) vs Hunyuan3D 2.1 (Tencent) in ComfyUI (checked 2026-12-19)
+## 14. Generator: TRELLIS first, Hunyuan3D 2.1 as fallback (updated 2026-12-19)
 
-Shiv has ComfyUI installed. The "Microsoft one" is **TRELLIS**; Hunyuan3D is Tencent's.
+**Shiv's call (2026-12-19):** he already has **TRELLIS** (Microsoft's) installed and wants to use it, even if it's
+slower. TRELLIS is the first choice for all 34 generated species. **Hunyuan3D 2.1** (Tencent's) is the fallback if
+TRELLIS won't run on his PC.
 
-| | **Hunyuan3D 2.1** | **TRELLIS.2** |
+| | **TRELLIS** (v1 or TRELLIS.2) | **Hunyuan3D 2.1** (fallback) |
 |---|---|---|
-| VRAM | Shape **~10 GB (fits the 5070 Ti)**, texture ~21 GB, both ~29 GB | **"At least 24 GB"**; tested on A100/H100 only |
-| OS | Windows works (ComfyUI node, prebuilt wheels) | "Tested only on Linux" |
-| ComfyUI | Community node **ComfyUI-Hunyuan3d-2-1** (visualbruno), listed in Tencent's README | None official |
-| Textures | PBR paint stage (needs 21 GB; try low-VRAM mode) | Full PBR (base colour, roughness, metallic) |
-| Licence | Tencent community licence: fine in the UAE, **not covered in EU/UK/South Korea**, separate licence above 1M monthly users. "Tencent claims no rights in Outputs" | **MIT** (code and model), but its renderers nvdiffrast/nvdiffrec are under NVIDIA's own licences (check them before relying on it) |
-| Animal quality | Good shapes; fine detail needs the Blender sculpt pass | Strong detail and PBR, but can't run on his GPU |
+| Licence of the tool | **MIT**, code and weights (both versions) | Tencent community licence: fine in the UAE, not covered in EU/UK/South Korea, separate licence above 1M monthly users |
+| **Catch for a sold game** | Its texture-baking export uses **nvdiffrast**, whose licence (§3.3, read 2026-12-19) says use is "non-commercially… for research or evaluation purposes only and not for any direct or indirect monetary gain" | Check whether its paint stage uses nvdiffrast too before relying on it |
+| VRAM | v1: "at least 16 GB" (tested on A100/A6000). TRELLIS.2: Microsoft says 24 GB; community low-VRAM / GGUF builds run lower resolutions (512³–1024³) on 16 GB | Shape ~10 GB (fits); texture ~21 GB |
+| Windows | Not official (Linux; WSL works). Runs in ComfyUI: **TRELLIS.2 is now native in ComfyUI**, and visualbruno's ComfyUI-Trellis2 ships Windows wheels | ComfyUI node ComfyUI-Hunyuan3d-2-1 (visualbruno) |
+| Quality | Strong detail; TRELLIS.2 gives full PBR | Good shapes; detail needs the Blender sculpt pass |
 
-**Use Hunyuan3D 2.1** in ComfyUI: it's the one that runs on a 16 GB card on Windows. TRELLIS.2 needs 24 GB and Linux,
-so it's out until he has a bigger GPU or a Linux box. The EU/UK/South Korea gap stays a release question for later
-(§7).
-- **Colour:** try Hunyuan's paint stage in low-VRAM mode. If it runs out of memory, paint in Blender from reference
-  photos.
-- Either way, the prep script's de-lighter cleans the colour before baking.
+**How we use TRELLIS safely:**
+1. **Take only the shape** (mesh, plus vertex colour if the export gives it without the baking step).
+2. **Don't use its textured-GLB export,** which bakes with nvdiffrast. Our Blender prep script bakes the maps
+   instead (Cycles, free for commercial use), then de-lights them.
+3. **Colour:** project reference photos in Blender, or use TRELLIS's own colours only where no nvdiffrast step made
+   them.
+4. Claude checks on his install which steps call nvdiffrast before the first real animal. This is a reading of the
+   licences, not legal advice; get one written check before release.
+
+**Day one (doc 10):**
+- Check which TRELLIS he has: v1 or TRELLIS.2, ComfyUI nodes or the standalone repo.
+- Run one animal at the settings that fit 16 GB.
+- If it runs out of memory or won't start on Windows, use Hunyuan3D 2.1 instead.
+
+Sources: [TRELLIS repo](https://github.com/microsoft/TRELLIS) · [TRELLIS.2-4B card](https://huggingface.co/microsoft/trellis.2-4b) ·
+[nvdiffrast licence](https://github.com/NVlabs/nvdiffrast/blob/main/LICENSE.txt) ·
+[ComfyUI TRELLIS.2 tutorial](https://docs.comfy.org/tutorials/3d/trellis2) ·
+[ComfyUI-Trellis2 (visualbruno)](https://github.com/visualbruno/ComfyUI-Trellis2)
+
+## 15. Which animation generator are we using? (plain answer)
+
+**MoCapAnything V2.** It's a free AI animator (MIT): it turns a video of a real animal into motion on our rig. If it
+won't run on his PC, the fallback is **Animal Animator**, a free Blender add-on that makes walk/run cycles on Rigify
+rigs. Nothing paid, nothing hand-keyed by Claude.
+
+| Step | Who/what | Status |
+|---|---|---|
+| Skeleton per family | `rig_animal.py` (Rigify) | **Built and tested** |
+| Base clips (idle, walk, trot, run, graze, lie, drink, flee; birds: walk, peck, take-off, flap, glide, land) | **MoCapAnything V2** from footage we may use; fallback **Animal Animator** | To install on Shiv's PC; Claude verifies the repo owner first |
+| Fit clips to each species, loops, root motion | Claude (Blender scripts) | Next |
+| Life on top: turning, slopes, head-look, herds, reactions | Claude (Unreal systems: Control Rig, IK, Mass) | Later |
+| Hero moments (a pounce, a river crossing) | MoCapAnything on a specific clip, then cleanup | Later |
+
+## 16. Can Claude run the pipeline on his PC? MCP vs command line (checked 2026-12-19)
+
+**Best way: Claude Code running on his PC** (Remote Control, or a terminal there). It drives every tool from the
+command line, which is faster and more reliable than clicking the screen. Official MCP servers are for looking at
+scenes and making live edits. **Computer use (screen clicking) is the last resort.**
+
+| Tool | Official MCP? | Command line (what Claude uses) |
+|---|---|---|
+| **Blender** | **Yes**: Blender Lab's MCP server (Claude's Blender connector, "Anthropic verified"; Blender 5.1+ with its add-on). The older community "blender-mcp" is a separate project | `blender -b -P mara/tools/blender/prep_animal.py …` and `rig_animal.py`: already built and tested |
+| **ComfyUI** (runs TRELLIS / Hunyuan) | **Yes**: Comfy-Org's **comfy-mcp** (local, wraps comfy-cli; parts of its docs still call it early/testing) | ComfyUI's HTTP API or `comfy` CLI: queue a saved workflow per species |
+| **TRELLIS** | No | Through ComfyUI (above) or its own Python example script |
+| **MoCapAnything V2** | No | Its Python scripts: video + rig in, BVH out |
+| **Unreal** | **Yes**: Epic's own **Unreal MCP** plugin (experimental, documented for UE 5.8; doc 01) | `UnrealEditor-Cmd` with Python scripts for imports, the build tools for compiling |
+
+**Recommended set-up:**
+- Claude Code on his PC, with the command lines above.
+- Blender Lab's and Epic's MCP servers for live checks: look at a rig, move a joint, check a scene in the editor.
+- comfy-mcp is optional; the ComfyUI API is enough.
+- Only official servers, no random community MCPs.
+
+**What Claude still never does on his PC:**
+- accept a licence (NVIDIA, Tencent);
+- sign up for anything or buy anything;
+- push anywhere but the branch.
+
+Sources: [Claude Blender connector](https://claude.com/connectors/blender) · [comfy-mcp](https://github.com/Comfy-Org/comfy-mcp) ·
+[Comfy local agent docs](https://docs.comfy.org/agent-tools/local) ·
+[Unreal MCP in Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor)
 
 ## 6. Before using any model (the checklist)
 
