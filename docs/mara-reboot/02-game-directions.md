@@ -1,5 +1,7 @@
 # 02 — Game Directions (Fresh Start)
 
+> **Update 2026-12-19:** Shiv chose a different direction: a **safari-guide life simulator in a 1:1 replica of the Mara**. See [03-mara-replica-assets.md](./03-mara-replica-assets.md). The pitches below are kept for reference; Dusk Line's light-pressure and Wind Map's scent ideas carry over into the on-foot moments (walking safaris, breakdowns).
+
 **Brief:** start over. The core is **getting home across the Mara** past lions, cheetahs and other dangers. Everything below is new; none of it carries over from `docs/mara-gdd/`.
 
 ---
