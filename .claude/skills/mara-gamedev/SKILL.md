@@ -92,3 +92,8 @@ When they're installed:
 - Money is salary only; one vehicle; areas unlock over time; sleep ends the day; no fast travel;
   the clock runs at 10 real minutes per game hour; park-rule fines are 10,000 KES.
 - Push to the session's branch only; no pull request unless asked.
+- **Every animal species gets its own model**, whatever it is, from an ant to a lion: its own mesh and textures,
+  never another species' model re-used or re-coloured. Every row in `DT_Fauna` / `DT_SpeciesVisuals` needs one, and any
+  species added later (insects included) comes with its own. `test_spawn_sim.py` fails if two rows point at the same
+  Full actor or Mid mesh. (Open question for Shiv: may a skeleton or animation clips be re-used between species
+  as a starting point, as long as each ends up with its own model?)

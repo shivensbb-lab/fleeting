@@ -11,6 +11,10 @@ fails · **GAP** = no acceptable free or ≤ $10 option found yet.
 Every one used goes into a credits list (title, author, link, licence) shown in the game's credits. Don't use
 **NonCommercial (NC)**, **NoDerivatives (ND)** or "editorial" models at all.
 
+**Every species gets its own model** (Shiv, 2026-12-19), from an ant to a lion: no species borrows or re-colours
+another's model. That's 36 species in `DT_Fauna` today, so 36 models, and every species added later brings its own.
+`test_spawn_sim.py` enforces it once paths are filled in. Status per species: §8.
+
 Once a model is in, it goes into `mara/data/DT_SpeciesVisuals.csv` and the spawner (doc 12 §6.4) draws it.
 
 ## 1. Animals (first)
@@ -28,7 +32,7 @@ Once a model is in, it goes into `mara/data/DT_SpeciesVisuals.csv` and the spawn
 | **Lion** | none free (only static statues or non-commercial) | **PAID ≤ $10** | [KasitStudio Lion Pack](https://www.fab.com/listings/594f755c-9b23-46e3-bd7d-44c5249f44ea), **$6.99**: male + female, 12 clips incl. lying, sleep, eat, drink; LOD0–3 | The one buy that's really needed: lions are the main sightings. Fab licence shown only at checkout: confirm commercial use. No cubs |
 | **Hyena (fallback)** | | **PAID ≤ $10** | [KasitStudio Spotted Hyena](https://www.fab.com/listings/3610a3f4-8f62-4a7b-a7ce-3ac3ef943b71), **$5.99**: 13 clips incl. eat, rest, sleep, sneak; LOD0–3 | Only if the Animal Animator hyena isn't free |
 | **Leopard** | none free found | **PAID ≤ $10?** | KasitStudio Leopard Pack (same 12 clips as the lion, spotted variant). Price not visible on the page we read | Buy only if it's $10 or less |
-| **Wildebeest** | none free found | **GAP** | Every rigged wildebeest found was paid (cheapest pack $28.99, over the limit) | Build from the zebra base in Blender (same horse-like body): remodel the head, horns, mane and beard (white-bearded), share the rig and clips. Or keep checking Fab's free filter |
+| **Wildebeest** | none free found | **GAP** | Every rigged wildebeest found was paid (cheapest pack $28.99, over the limit) | **Its own model**: generate it with Hunyuan3D 2.1 (§7), not a re-worked zebra. Or keep checking Fab's free filter |
 | **Hippo** | none free found | **GAP** | The $4.99 Fab hippo is Blender-only, particle fur, no LODs: not game-ready | Keep looking (hippos need swim/submerged clips). A sculpt-and-rig job in Blender otherwise |
 | **Cheetah, topi, gazelle, birds** | none free found | **GAP** | | Later; search Fab's free filter and Animal Animator's request list |
 
@@ -95,7 +99,8 @@ Re-read each licence before using it; several sources disagree, as noted below.
    lights it properly (`game-visuals` rule: check under the dawn and noon sun, same seed and route).
 3. **No rig, no animation.** Rig with Blender's free **Rigify** quadruped metarig (or Meshy's auto-rig, if Shiv makes an
    account). The spawner needs idle, walk, lie, eat; hippos and crocs also swim. Re-use clips across similar bodies:
-   the zebra rig and clips drive the wildebeest; a big-cat rig drives cheetah and leopard. **UniRig** (open-source
+   each species still gets its **own model**; whether a skeleton or clips may be re-used between species (for example
+   zebra → wildebeest) is an open question for Shiv. **UniRig** (open-source
    auto-rigger from VAST/Tsinghua, handles animals) is worth a look, but its licence and training-data status weren't
    confirmed: check before using.
 4. **Species accuracy:** generators guess. Use good **reference images you're allowed to use** (Shiv's own photos,
@@ -108,10 +113,10 @@ Re-read each licence before using it; several sources disagree, as noted below.
 
 | Species / asset | Plan |
 |---|---|
-| **Wildebeest** (GAP) | **Generate** with Hunyuan3D 2.1 from 3–4 side/front references, clean up, then put it on the zebra's rig and clips |
+| **Wildebeest** (GAP) | **Generate** its own model with Hunyuan3D 2.1 from 3–4 side/front references, then clean up and rig it |
 | **Hippo** (GAP) | **Generate**, then rig (Rigify quadruped, short legs) and hand-key swim/submerge/yawn. Biggest job of the three |
-| **Cheetah** (GAP) | **Generate**; share a big-cat rig with the leopard. Note: the $6.99 lion pack's rig may fit with retargeting |
-| Topi, gazelles, hartebeest, warthog, birds (later) | **Generate** for Mid LOD first (far-off herds forgive a lot), hero versions later |
+| **Cheetah** (GAP) | **Generate** its own model (slimmer than the leopard: small head, tear lines, long legs) |
+| Every other species (§8) | **Generate** its own model, Mid LOD first (far-off herds forgive a lot), close-up versions later |
 | **Lion** ($6.99) | **Try generating first.** Keep the paid pack as the fallback if the generated lion fails up close (lions are the main sightings and need 12 good clips: the pack already has them). Total spend could drop to **$0** |
 | Elephant, croc, zebra, rhino | **Download** the free CC BY models above (they come rigged or sculpted by hand: better than a generated mesh) |
 | Kifaru LX, camp tents, props | **Download / build** as in §3–4. Generators are weak at clean hard-surface models; at most, use them to block out props |
@@ -126,6 +131,23 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 [Meshy quadruped animations](https://www.meshy.ai/animation-library/quadruped) ·
 [Tripo pricing and IP](https://www.tripo3d.ai/product-doc/getting-started/pricing-credits) ·
 [Rodin pricing](https://hyper3d.ai/pricing) · [UniRig](https://github.com/VAST-AI-Research/UniRig)
+
+## 8. One model per species: the full list
+
+36 species in `DT_Fauna`, so **36 separate models**. Where each one stands:
+
+| Status | Species | Count |
+|---|---|---|
+| Free model found (CC BY, §1) | Elephant, Nile crocodile, Plains zebra, Black rhino (the free one is likely a white rhino: needs a black-rhino head, or generate) | 4 |
+| Free if the Animal Animator pages confirm it | Giraffe (re-texture to Maasai), Spotted hyena | 2 |
+| Paid ≤ $10 fallback | Lion ($6.99, try generating first), Leopard (if ≤ $10) | 2 |
+| **Generate** (Hunyuan3D 2.1, §7) | Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 22 |
+| **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
+
+Lookalikes are still separate models: Thomson's vs Grant's gazelle, topi vs hartebeest, jackal vs bat-eared fox,
+serval vs caracal vs cheetah vs leopard. Small animals ("even an ant") aren't in `DT_Fauna` yet: if Shiv wants them
+(ants, termites and their mounds, dung beetles, butterflies, lizards, frogs...), each becomes a new row with its own
+model. Tiny ones can be cheap (a few hundred triangles, drawn only close to the camera), but each is still its own.
 
 ## 6. Before using any model (the checklist)
 

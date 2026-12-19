@@ -18,6 +18,20 @@ def test_every_species_has_visuals():
         assert float(r["SpacingM"]) > 0 and float(r["WalkSpeedMps"]) >= 0, name
 
 
+def test_every_species_has_its_own_model():
+    """Shiv's rule: every species gets its own model, from an ant to a lion. No two rows may point at the same Full
+    actor class or Mid mesh (empty = not made yet, which is allowed until the model exists)."""
+    with open(os.path.join(DATA, "DT_SpeciesVisuals.csv"), newline="") as f:
+        rows = list(csv.DictReader(f))
+    for col in ("FullActorClass", "MidMesh"):
+        used = {}
+        for r in rows:
+            path = r[col].strip()
+            if path:
+                assert path not in used, f"{r['Name']} and {used[path]} share {col} {path}"
+                used[path] = r["Name"]
+
+
 def test_members_are_stable_and_inside_the_spread():
     a = sp.member_offsets(1, 2, 3, 12, 6.0, "active")
     assert a == sp.member_offsets(1, 2, 3, 12, 6.0, "active")
