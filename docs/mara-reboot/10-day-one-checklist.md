@@ -17,11 +17,24 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
 - [ ] **Blender** (latest). Not needed today, but get it downloading.
-- [ ] **The game-dev skill `<GAME_DEV_SKILL>`** (placeholder until you send Claude the link). Install it, then put its
-  real name in place of `<GAME_DEV_SKILL>` in `CLAUDE.md`, `.claude/skills/mara-gamedev/SKILL.md` and here (or ask
-  Claude to). The rule in `CLAUDE.md` then makes every Claude session use **everything the skill offers for all MARA
-  work** and **run code in a sandbox first** (`test_all.sh`, then a real Unreal build). ✔ check: start Claude Code in
-  the `fleeting` folder and ask "what are the MARA rules?"; it should name the skill and the sandbox-first rule.
+- [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
+  installed (2.1.292 or later for the one-line form), run:
+
+  ```bash
+  claude plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+  claude plugin install unreal@awesome-gamedev-agent-skills
+  claude plugin install disciplines@awesome-gamedev-agent-skills
+  claude plugin install router@awesome-gamedev-agent-skills
+  ```
+
+  Use these plugin commands, **not** the README's `npx skills add ...`: that downloads and runs a separate npm tool,
+  and installs all 82 skills (Godot, Unity, Roblox...), including `game-loop`, which edits on its own. Skip the
+  `workflows` and `gamedev` (everything) bundles. Claude reviewed commit `47ad654` (2026-12-18). If `/plugin`
+  shows a much newer version, ask Claude to re-check it for hooks or scripts before trusting it.
+  The rule in `CLAUDE.md` then makes every Claude session use **everything the skills offer for all MARA work** and
+  **run code in a sandbox first** (`test_all.sh`, then a real Unreal build). ✔ check: start Claude Code in the
+  `fleeting` folder, run `/plugin` (you should see unreal, disciplines, router), then ask "what are the MARA rules?";
+  it should name the skills and the sandbox-first rule.
 
 ## 2. Get the repo and re-run the tests (10 min)
 

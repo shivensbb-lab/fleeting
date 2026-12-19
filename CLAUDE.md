@@ -8,8 +8,13 @@ a test to pass. Details and project rules: `.claude/skills/mara-gamedev/SKILL.md
 
 ### The game-dev skill: use all of it, sandbox first
 
-Game-dev skill: **`<GAME_DEV_SKILL>`** (placeholder: Shiv will send the link; put its real name here when it's
-installed). Once it's installed, every Claude session working on MARA (cloud or on Shiv's PC):
+Game-dev skills: **awesome-gamedev-agent-skills** (github.com/gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0),
+installed as Claude Code plugins: `unreal` (unreal-cpp-gameplay, unreal-blueprints, unreal-behavior-trees,
+unreal-niagara, unreal-enhanced-input, unreal-packaging), `disciplines` (game-ai, performance-optimization,
+procedural-gen, save-systems, camera-systems, game-ui-ux, audio-design, level-design...) and `router`. Install steps:
+doc 10 step 1. For any MARA game-development task, read `.claude/skills/mara-gamedev/SKILL.md` first, then load the
+`router` skill and follow the skill it points to. Once installed, every Claude session working on MARA (cloud or on
+Shiv's PC):
 
 1. **Uses everything the skill offers, for all MARA work**, not only testing and debugging: its agents, workflows,
    planning, design, code, review, asset and engine tools, whatever fits the task. Check what it provides at the start
@@ -19,3 +24,7 @@ installed). Once it's installed, every Claude session working on MARA (cloud or 
    Editor*) and, for gameplay changes, a Play-In-Editor run.
 3. **Keeps Shiv's rules on top.** If the skill says otherwise, his standing rules (`.claude/skills/mara-gamedev/SKILL.md`)
    and the sandbox tests win. The skill doesn't get to buy, sign up, accept licences or push anywhere but the branch.
+4. **Doesn't use `game-loop`, `prototype-fast` or `game-jam`** (the `workflows` bundle, not installed). They take
+   creative ownership and play/edit on their own; MARA's design is Shiv's. `create-game-assets` must not call paid
+   image APIs. The skills target UE 5.9: where they differ from the engine version in Shiv's `.uproject`, his version
+   wins.

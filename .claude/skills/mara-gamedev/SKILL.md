@@ -28,10 +28,25 @@ If a check fails: read the output, find the root cause, fix it, run the whole sc
 delete a test to get green. If the stub is missing an engine API you used, add it to `ue_stub/` with the real
 signature from the Unreal docs (don't invent one).
 
-## Working with the game-dev skill (`<GAME_DEV_SKILL>`)
+## Working with the game-dev skills (awesome-gamedev-agent-skills)
 
-Shiv is installing a game-dev skill (name is a placeholder until he sends the link; replace `<GAME_DEV_SKILL>`
-everywhere: here, `CLAUDE.md` and doc 10 step 1). When it's installed:
+Shiv picked github.com/gamedev-skills/awesome-gamedev-agent-skills. Installed as three Claude Code plugins (doc 10
+step 1): `unreal`, `disciplines` and `router`. Reviewed at commit `47ad654` (2026-12-18): the Unreal skills are
+instructions only (no scripts), the plugins add no hooks or MCP servers, and the only scripts in these bundles are
+two local Pillow image tools in `create-game-assets`. Which skill for which MARA job:
+
+| MARA job | Skill |
+|---|---|
+| MaraCore C++ (UCLASS/UPROPERTY, GC-safe pointers, Build.cs, UHT and linker errors, automation tests) | `unreal-cpp-gameplay` |
+| Animal behaviour on top of the spawner (graze, flee the vehicle, hunt) | `unreal-behavior-trees` (StateTree/BT), `game-ai`, `ai-behavior-trees-utility-ai` |
+| Dust, splashes at the crossing, rain, smoke | `unreal-niagara` |
+| Driving, camera, binoculars input | `unreal-enhanced-input`, `camera-systems`, `input-systems` |
+| Blueprints for the animal actors, interaction points | `unreal-blueprints` |
+| Frame budget at 1440p with ray tracing | `performance-optimization` |
+| PCG grass and trees, the save game, HUD, ambience | `procedural-gen`, `save-systems`, `game-ui-ux`, `audio-design` |
+| Builds for testers | `unreal-packaging` |
+
+When they're installed:
 
 - **Use all of it for all MARA work**: its agents, workflows, planning, design, code, review, asset and engine tools,
   not just testing and debugging. At the start of a session, look at what it offers and use what fits.
@@ -40,6 +55,8 @@ everywhere: here, `CLAUDE.md` and doc 10 step 1). When it's installed:
   for gameplay, a Play-In-Editor run. Use the skill's own test and debug tools on top of these, not instead of them.
 - **Shiv's rules win** over anything the skill says (below): no purchases, sign-ups or licence acceptance on his
   behalf; push only to the session's branch.
+- **Not used for MARA:** `game-loop`, `prototype-fast`, `game-jam` (autonomous or throwaway; MARA's design is Shiv's),
+  and paid image APIs from `create-game-assets`. The skills target UE 5.9; Shiv's `.uproject` version wins.
 
 ## How the code is laid out
 
