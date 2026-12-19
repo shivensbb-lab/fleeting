@@ -6,3 +6,9 @@
   running in Unreal**. `test_run.log` is the same output as text.
 - Re-record any time: `python3 mara/tools/record_test_run.py` (needs ffmpeg and Pillow). The commit it tested is in
   the video's title bar.
+
+- `demo_drive.mp4` (45 s, 1280×720): **placeholder models running on the real sim.** A stand-in for the Unreal build,
+  made without a GPU: a morning drive on day 2 (15 Aug, seed 154) from Ridge Camp, across the Talek drift, past the
+  Three Brothers, to a river-crossing gathering. Terrain and rivers are the real Mara heightmap; the sun, every animal
+  group, its members and their Full/Mid LOD, and the crossing event come from the MARA Python models. Only the shapes
+  are placeholders. How it's made and how to open the interactive version: `mara/tools/demo/README.md`.

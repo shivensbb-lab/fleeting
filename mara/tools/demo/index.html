@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARA placeholder drive</title>
+<meta name="claude:search" content="A 3D stand-in for the MARA safari-guide game: a morning game drive from Ridge Camp to a river crossing over real Maasai Mara terrain, with simple coloured shapes for lions, hippos, wildebeest and zebra moving as the game's simulation says. Play, pause, scrub the clock and switch between follow, crossing and map cameras. Looks like a low-poly 3D map with a clock overlay.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --ink: #f4efe4; --ink-dim: #c9c1b0; --panel: rgba(20, 17, 12, 0.72); --line: rgba(244, 239, 228, 0.18);
+    --accent: #e8b04b; --warn: #ffcf6e; --bg: #1a1610;
+  }
+  :root[data-theme="light"] { --panel: rgba(20, 17, 12, 0.72); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --panel: rgba(12, 10, 7, 0.78); } }
+  :root[data-theme="dark"] { --panel: rgba(12, 10, 7, 0.78); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+    font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  .panel { position: absolute; z-index: 2; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #hud { top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); max-width: min(360px, calc(100vw - 48px)); }
+  #hud h1 { font-size: 15px; margin: 0 0 2px; letter-spacing: .02em; }
+  #badge { display: inline-block; margin: 4px 0 8px; padding: 2px 8px; border-radius: 999px; background: var(--warn);
+    color: #241a05; font-weight: 700; font-size: 11px; }
+  #clock { font: 700 30px/1 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; color: var(--ink-dim); }
+  .row b { color: var(--ink); font-weight: 600; }
+  #status { margin-top: 6px; }
+  #legend { right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); max-width: 220px; }
+  #legend div { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  #legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  #legend .note { color: var(--ink-dim); white-space: normal; margin-top: 6px; font-size: 11px; }
+  #controls { left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; align-items: center;
+    width: min(720px, calc(100vw - 48px)); box-sizing: border-box; flex-wrap: wrap; }
+  button { font: inherit; color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; min-height: 34px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); color: #241a05; border-color: transparent; font-weight: 600; }
+  input[type=range] { flex: 1 1 160px; accent-color: var(--accent); min-width: 120px; }
+  .lbl { position: absolute; z-index: 1; transform: translate(-50%, -100%); padding: 2px 6px; border-radius: 6px; pointer-events: none;
+    background: rgba(12,10,7,.75); color: var(--ink); font-size: 11px; white-space: nowrap; border: 1px solid var(--line); }
+  .lbl.big { font-size: 12px; font-weight: 700; background: rgba(232,176,75,.92); color: #241a05; border: 0; }
+  #foot { position: absolute; left: 12px; bottom: 64px; font-size: 10px; color: var(--ink-dim); max-width: 60vw; }
+  body.rec #controls { display: none; }
+  body.rec #foot { bottom: 12px; }
+  @media (max-width: 640px) {
+    #legend { display: none; } #legend.open { display: block; top: auto; bottom: 120px; }
+    #clock { font-size: 24px; } #foot { display: none; }
+  }
+  @media (min-width: 641px) { #legendBtn { display: none; } }
+</style>
+</head>
+<body>
+<div id="hud" class="panel">
+  <h1>MARA: morning drive, placeholder models</h1>
+  <span id="badge">Stand-in, not the Unreal build</span>
+  <div id="clock">06:10</div>
+  <div class="row"><span id="date"></span><span>Sun <b id="sun"></b></span></div>
+  <div id="status" class="row"></div>
+  <div class="row"><span>Full <b id="nFull">0</b></span><span>Mid <b id="nMid">0</b></span><span>Not spawned <b id="nNone">0</b></span></div>
+</div>
+<div id="legend" class="panel"></div>
+<div id="controls" class="panel">
+  <button id="play" aria-pressed="true">Pause</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Game time">
+  <button data-cam="chase" aria-pressed="true">Follow</button>
+  <button data-cam="crossing" aria-pressed="false">Crossing</button>
+  <button data-cam="overview" aria-pressed="false">Map</button>
+  <button id="legendBtn" aria-pressed="false">Key</button>
+</div>
+<div id="foot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="demo_data.js"></script>
+<script>
+"use strict";
+const D = window.MARA_DEMO;
+const params = new URLSearchParams(location.search);
+const REC = params.has("record");
+if (REC) document.body.classList.add("rec");
+
+// ---------------------------------------------------------------- world helpers (grid km -> scene metres)
+const TER = D.terrain, EXAG = 2.0;
+const ORIGIN = { x: D.camp[0], y: D.camp[1] };
+let HBASE = Infinity; for (const v of TER.h) HBASE = Math.min(HBASE, v);
+const sx = xkm => (xkm - ORIGIN.x) * 1000;             // east
+const sz = ykm => (ykm - ORIGIN.y) * 1000;             // south
+function hAt(xkm, ykm) {                               // bilinear on the real heightmap, metres (exaggerated)
+  let fx = (xkm - TER.x0) / TER.dx, fy = (ykm - TER.y0) / TER.dx;
+  fx = Math.max(0, Math.min(TER.nx - 1.001, fx)); fy = Math.max(0, Math.min(TER.ny - 1.001, fy));
+  const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, n = TER.nx;
+  const a = TER.h[j * n + i], b = TER.h[j * n + i + 1], c = TER.h[(j + 1) * n + i], d = TER.h[(j + 1) * n + i + 1];
+  return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v - HBASE) * EXAG;
+}
+const T0 = D.minutes[0], T1 = D.minutes[1], NMIN = T1 - T0;
+const fmt = m => { m = Math.floor(m); return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+function hash(i) { let x = (i * 2654435761) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x45d9f3b) >>> 0; x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+
+// ---------------------------------------------------------------- renderer, scene
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: REC });
+renderer.setPixelRatio(REC ? 1 : Math.min(2, window.devicePixelRatio || 1));
+renderer.outputEncoding = THREE.sRGBEncoding;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 5, 60000);
+scene.fog = new THREE.Fog(0xc8b08a, 6000, 30000);
+const hemi = new THREE.HemisphereLight(0xbfd6ff, 0x5a4a2a, 0.55); scene.add(hemi);
+const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.0); scene.add(sunLight); scene.add(sunLight.target);
+const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(420, 24, 12), new THREE.MeshBasicMaterial({ color: 0xfff0c0, fog: false }));
+scene.add(sunDisc);
+
+// ---------------------------------------------------------------- terrain (real heightmap)
+{
+  const n = TER.nx, m = TER.ny, pos = new Float32Array(n * m * 3), col = new Float32Array(n * m * 3);
+  const low = new THREE.Color(0x8a8a3c), mid = new THREE.Color(0xb59a5a), high = new THREE.Color(0x9c7f4e), c = new THREE.Color();
+  let hmax = -Infinity; for (const v of TER.h) hmax = Math.max(hmax, v);
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) {
+    const k = j * n + i, xkm = TER.x0 + i * TER.dx, ykm = TER.y0 + j * TER.dx;
+    pos[3 * k] = sx(xkm); pos[3 * k + 1] = (TER.h[k] - HBASE) * EXAG; pos[3 * k + 2] = sz(ykm);
+    const e = (TER.h[k] - HBASE) / (hmax - HBASE);
+    if (e < 0.35) c.copy(low).lerp(mid, e / 0.35); else c.copy(mid).lerp(high, (e - 0.35) / 0.65);
+    const jit = 0.92 + 0.12 * hash(k); c.multiplyScalar(jit);
+    col[3 * k] = c.r; col[3 * k + 1] = c.g; col[3 * k + 2] = c.b;
+  }
+  const idx = [];
+  for (let j = 0; j < m - 1; j++) for (let i = 0; i < n - 1; i++) {
+    const a = j * n + i, b = a + 1, cc = a + n, d = cc + 1; idx.push(a, cc, b, b, cc, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+}
+
+// ---------------------------------------------------------------- rivers (real splines) and riverine trees
+const riverPts = [];
+{
+  const mat = new THREE.MeshLambertMaterial({ color: 0x4f6f78, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  for (const line of D.rivers) {
+    const pts = [];
+    for (let s = 0; s < line.length - 1; s++) {
+      const [ax, ay] = line[s], [bx, by] = line[s + 1], L = Math.hypot(bx - ax, by - ay) * 1000, k = Math.max(1, Math.ceil(L / 40));
+      for (let q = 0; q < k; q++) pts.push([ax + (bx - ax) * q / k, ay + (by - ay) * q / k]);
+    }
+    pts.push(line[line.length - 1]);
+    const pos = [], idx = [];
+    for (let s = 0; s < pts.length; s++) {
+      const p = pts[s], a = pts[Math.max(0, s - 1)], b = pts[Math.min(pts.length - 1, s + 1)];
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+      const w = 0.018, y = hAt(p[0], p[1]) + 2.5;
+      pos.push(sx(p[0] - ty * w), y, sz(p[1] + tx * w), sx(p[0] + ty * w), y, sz(p[1] - tx * w));
+      if (s) { const o = 2 * (s - 1); idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
+      riverPts.push(p);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    g.computeVertexNormals(); const mesh = new THREE.Mesh(g, mat); mesh.material.side = THREE.DoubleSide; scene.add(mesh);
+  }
+  // Placeholder acacias and riverine trees, scattered with a fixed hash (a stand-in for the game's PCG graph).
+  const trunk = new THREE.CylinderGeometry(0.4, 0.6, 5, 5); trunk.translate(0, 2.5, 0);
+  const crown = new THREE.CylinderGeometry(7, 4, 2.5, 7); crown.translate(0, 6, 0);
+  const N = 5200, tm = new THREE.InstancedMesh(trunk, new THREE.MeshLambertMaterial({ color: 0x4b3826 }), N);
+  const cm = new THREE.InstancedMesh(crown, new THREE.MeshLambertMaterial({ color: 0x5d6b2f }), N);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  let placed = 0;
+  for (let i = 0; placed < N && i < 400000; i++) {
+    let xkm, ykm;
+    if (hash(i * 3) < 0.55 && riverPts.length) {
+      const r = riverPts[Math.floor(hash(i * 3 + 1) * riverPts.length)], a = hash(i * 3 + 2) * 6.283, d = 0.03 + 0.12 * hash(i * 7);
+      xkm = r[0] + Math.cos(a) * d; ykm = r[1] + Math.sin(a) * d;
+    } else {
+      xkm = TER.x0 + hash(i * 5 + 11) * (TER.nx - 1) * TER.dx; ykm = TER.y0 + hash(i * 5 + 12) * (TER.ny - 1) * TER.dx;
+      if (hash(i * 5 + 13) > 0.35) continue;
+    }
+    if (Math.hypot(xkm - D.camp[0], ykm - D.camp[1]) < 0.06) continue;
+    const s = 0.7 + 0.8 * hash(i * 9 + 4);
+    P.set(sx(xkm), hAt(xkm, ykm) - 0.5, sz(ykm)); Q.setFromAxisAngle(up, hash(i * 9 + 5) * 6.28); S.set(s, s, s);
+    M.compose(P, Q, S); tm.setMatrixAt(placed, M); cm.setMatrixAt(placed, M); placed++;
+  }
+  tm.count = cm.count = placed; scene.add(tm, cm);
+}
+
+// ---------------------------------------------------------------- planned route, camp, crossing zone, Kifaru LX
+{
+  const pts = [];
+  for (let s = 0; s < D.path.length - 1; s++) for (let q = 0; q < 8; q++) {
+    const a = D.path[s], b = D.path[s + 1], x = a[0] + (b[0] - a[0]) * q / 8, y = a[1] + (b[1] - a[1]) * q / 8;
+    pts.push(new THREE.Vector3(sx(x), hAt(x, y) + 3, sz(y)));
+  }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const line = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0xffe08a, dashSize: 60, gapSize: 40 }));
+  line.computeLineDistances(); scene.add(line);
+}
+const camp = new THREE.Group();
+{
+  const canvas = new THREE.MeshLambertMaterial({ color: 0xe9dfc8 }), wood = new THREE.MeshLambertMaterial({ color: 0x6b4a2e });
+  const lodge = new THREE.Mesh(new THREE.BoxGeometry(24, 6, 12), wood); lodge.position.set(0, 3, -38); camp.add(lodge);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(17, 6, 4), new THREE.MeshLambertMaterial({ color: 0x8c7a52 }));
+  roof.position.set(0, 9, -38); roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.55); camp.add(roof);
+  for (let k = 0; k < 8; k++) {
+    const a = -0.4 + k * 0.42, r = 60 + 10 * (k % 2);
+    const tent = new THREE.Mesh(new THREE.BoxGeometry(9, 4, 7), canvas);
+    const top = new THREE.Mesh(new THREE.ConeGeometry(7, 3.5, 4), canvas);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r * 0.7 - 48;
+    tent.position.set(x, 2, z); top.position.set(x, 5.6, z); top.rotation.y = Math.PI / 4;
+    camp.add(tent, top);
+  }
+  camp.position.set(0, hAt(D.camp[0], D.camp[1]), 0); scene.add(camp);
+}
+const zone = new THREE.Mesh(new THREE.RingGeometry(D.event.radius_km * 1000 - 60, D.event.radius_km * 1000, 96),
+  new THREE.MeshBasicMaterial({ color: 0xffc04d, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+zone.rotation.x = -Math.PI / 2; zone.position.set(sx(D.event.x), hAt(D.event.x, D.event.y) + 30, sz(D.event.y)); scene.add(zone);
+const car = new THREE.Group();
+{
+  const body = new THREE.Mesh(new THREE.BoxGeometry(5.0, 1.3, 2.1), new THREE.MeshLambertMaterial({ color: 0x55603f }));
+  body.position.y = 1.2; car.add(body);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.0, 2.0), new THREE.MeshLambertMaterial({ color: 0xd8cfb4 }));
+  cab.position.set(-0.4, 2.35, 0); car.add(cab);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.12, 2.3), new THREE.MeshLambertMaterial({ color: 0x3e4630 }));
+  roof.position.set(-0.4, 3.2, 0); car.add(roof);
+  const wheel = new THREE.CylinderGeometry(0.45, 0.45, 0.35, 12); wheel.rotateX(Math.PI / 2);
+  for (const [x, z] of [[1.6, 1.05], [1.6, -1.05], [-1.6, 1.05], [-1.6, -1.05]]) {
+    const w = new THREE.Mesh(wheel, new THREE.MeshLambertMaterial({ color: 0x1d1d1d })); w.position.set(x, 0.45, z); car.add(w);
+  }
+  car.scale.setScalar(3); scene.add(car);
+}
+
+// ---------------------------------------------------------------- animals: real groups, real member offsets, real LODs
+const SPECIES = {
+  Lion: { c: 0xd9a441, s: [2.5, 1.1, 0.8] }, Leopard: { c: 0xe6c25a, s: [2.1, 0.75, 0.6] },
+  Cheetah: { c: 0xf0d27a, s: [2.1, 0.85, 0.5] }, SpottedHyena: { c: 0x8f7a5c, s: [1.5, 0.85, 0.6] },
+  NileCrocodile: { c: 0x4e5a2e, s: [4.0, 0.5, 0.9] }, Hippo: { c: 0x7d6a74, s: [4.0, 1.5, 1.7] },
+  Buffalo: { c: 0x2f2a26, s: [3.0, 1.6, 1.2] }, Wildebeest: { c: 0x5b5d66, s: [2.3, 1.4, 0.8] },
+  PlainsZebra: { c: 0xf2f2ee, s: [2.3, 1.4, 0.7] },
+};
+const NAMES = { NileCrocodile: "Nile crocodile", SpottedHyena: "Spotted hyena", PlainsZebra: "Zebra" };
+const STATE = { a: "active", r: "resting", k: "on a kill", x: "absent" };
+const SHOW = 3.0;   // placeholder shapes are drawn 3x real size so you can see them from the car
+const fullGeo = new THREE.SphereGeometry(0.5, 12, 8), headGeo = new THREE.SphereGeometry(0.3, 8, 6);
+const midGeo = new THREE.OctahedronGeometry(0.6, 0);
+const bySpecies = {};
+let totalMembers = 0;
+for (const g of D.groups) totalMembers += g.size;
+for (const sp of Object.keys(SPECIES)) {
+  const n = D.groups.filter(g => g.species === sp).reduce((a, g) => a + g.size, 0);
+  if (!n) continue;
+  const col = new THREE.Color(SPECIES[sp].c);
+  const full = new THREE.InstancedMesh(fullGeo, new THREE.MeshLambertMaterial({ color: col }), n);
+  const head = new THREE.InstancedMesh(headGeo, new THREE.MeshLambertMaterial({ color: col.clone().multiplyScalar(0.8) }), n);
+  const mid = new THREE.InstancedMesh(midGeo, new THREE.MeshLambertMaterial({ color: col.clone().multiplyScalar(0.75), flatShading: true }), n);
+  for (const m of [full, head, mid]) { m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); }
+  bySpecies[sp] = { full, head, mid };
+}
+// Group markers for groups the sim knows about but the spawner has not spawned (beyond 2 km): a pin on the map.
+const pinGeo = new THREE.CylinderGeometry(6, 0.5, 160, 6); pinGeo.translate(0, 80, 0);
+const pins = D.groups.map(g => {
+  const m = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({ color: SPECIES[g.species].c, transparent: true, opacity: 0.75 }));
+  scene.add(m); return m;
+});
+
+// legend
+{
+  const el = document.getElementById("legend");
+  const seen = [...new Set(D.groups.map(g => g.species))];
+  el.innerHTML = seen.map(s => `<div><i style="background:#${SPECIES[s].c.toString(16).padStart(6, "0")}"></i>${NAMES[s] || s}</div>`).join("") +
+    `<div><i style="background:#55603f"></i>Kifaru LX (your vehicle)</div><div><i style="background:#e9dfc8"></i>Ridge Camp</div>` +
+    `<div class="note">Round shape = Full LOD (under 300 m, nearest 60). Diamond = Mid LOD (under 2 km). Pin = known to the sim, not spawned. Shapes drawn 3&times; size; terrain height 2&times;.</div>`;
+  document.getElementById("foot").textContent =
+    `Seed ${D.seed}, day ${D.day} (${D.date}). Terrain: real Mara heightmap & rivers. ${TER.attribution}`;
+}
+
+// ---------------------------------------------------------------- labels
+const labels = [];
+function label(text, big) { const d = document.createElement("div"); d.className = "lbl" + (big ? " big" : ""); d.textContent = text; document.body.appendChild(d); labels.push(d); return d; }
+const L = { car: label("Kifaru LX", true), camp: label("Ridge Camp", true), crossing: label("River crossing", true), drift: label("Talek drift (ford)") };
+const groupLabels = D.groups.map(() => label(""));
+const V = new THREE.Vector3();
+function place(el, x, y, z, text) {
+  V.set(x, y, z).project(camera);
+  const on = V.z < 1 && Math.abs(V.x) < 1.05 && Math.abs(V.y) < 1.05;
+  el.style.display = on ? "block" : "none";
+  if (!on) return;
+  if (text !== undefined && el.textContent !== text) el.textContent = text;
+  el.style.left = ((V.x + 1) / 2 * innerWidth) + "px"; el.style.top = ((1 - V.y) / 2 * innerHeight) + "px";
+}
+
+// ---------------------------------------------------------------- per-frame update from the sim samples
+const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+const carPos = new THREE.Vector3(); let carYaw = 0;
+function carAt(min) {
+  const f = Math.max(0, Math.min(NMIN, min - T0)), i = Math.min(NMIN - 1, Math.floor(f)), u = f - i;
+  const a = D.car[i], b = D.car[i + 1];
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+}
+function update(min, wall) {
+  const f = Math.max(0, Math.min(NMIN, min - T0)), i = Math.min(NMIN - 1, Math.floor(f)), u = f - i, ni = Math.round(f);
+  // sun (world_sim.sun_position, sampled per game minute)
+  const [el, az] = D.sun[ni], er = el * Math.PI / 180, ar = az * Math.PI / 180;
+  const dir = new THREE.Vector3(Math.sin(ar) * Math.cos(er), Math.sin(er), -Math.cos(ar) * Math.cos(er));
+  const k = Math.max(0, Math.min(1, (el + 4) / 18));
+  sunLight.intensity = 0.15 + 0.95 * k; hemi.intensity = 0.35 + 0.3 * k;
+  sunLight.color.setHSL(0.09, 0.9, 0.55 + 0.3 * k);
+  const sky = new THREE.Color(0x2d3550).lerp(new THREE.Color(0xe7a46a), Math.max(0, Math.min(1, (el + 8) / 8)));
+  if (el > 0) sky.lerp(new THREE.Color(0x86b3df), Math.min(1, el / 14));
+  scene.background = sky; scene.fog.color.copy(sky).lerp(new THREE.Color(0xe2cfa6), 0.35);
+  // car
+  const [cx, cy] = carAt(min), [ax, ay] = carAt(min + 0.6);
+  if (Math.hypot(ax - cx, ay - cy) > 1e-6) carYaw = Math.atan2(sz(ay) - sz(cy), sx(ax) - sx(cx));
+  carPos.set(sx(cx), hAt(cx, cy), sz(cy)); car.position.copy(carPos); car.rotation.y = -carYaw;
+  sunLight.position.copy(carPos).addScaledVector(dir, 3000); sunLight.target.position.copy(carPos);
+  sunDisc.position.copy(camera.position).addScaledVector(dir, 30000); sunDisc.visible = el > -2;
+  // event zone
+  const running = min >= D.event.start && min < D.event.start + D.event.duration;
+  zone.visible = running; zone.material.opacity = 0.35 + 0.2 * Math.sin(wall * 3);
+  // animals
+  const counts = { 0: 0, 1: 0, 2: 0 };
+  for (const sp in bySpecies) { bySpecies[sp].full.count = 0; bySpecies[sp].head.count = 0; bySpecies[sp].mid.count = 0; }
+  D.groups.forEach((g, gi) => {
+    const st = g.state[ni], pin = pins[gi], lab = groupLabels[gi];
+    if (st === "x") { pin.visible = false; lab.style.display = "none"; counts[0] += 0; return; }
+    const a = g.xy[i], b = g.xy[i + 1], gx = a[0] + (b[0] - a[0]) * u, gy = a[1] + (b[1] - a[1]) * u;
+    const offs = g.offsets[{ a: "active", r: "resting", k: "on_kill" }[st]];
+    const S = SPECIES[g.species], B = bySpecies[g.species];
+    let spawned = 0;
+    for (let mI = 0; mI < g.size; mI++) {
+      const lod = +g.lod[mI][ni];
+      counts[lod]++;
+      if (!lod) continue;
+      spawned++;
+      const [dx, dy, hd] = offs[mI];
+      const mx = gx + dx / 1000, my = gy + dy / 1000, yaw = hd * Math.PI / 180;
+      const bob = st === "a" ? Math.abs(Math.sin(wall * 6 + mI)) * 0.25 * SHOW : 0;
+      const y = hAt(mx, my) + S.s[1] * 0.5 * SHOW + bob;
+      Q4.setFromAxisAngle(UP, -yaw);
+      if (lod === 2) {
+        P3.set(sx(mx), y, sz(my)); S3.set(S.s[0] * SHOW, S.s[1] * SHOW * (st === "r" || st === "k" ? 0.6 : 1), S.s[2] * SHOW);
+        M4.compose(P3, Q4, S3); B.full.setMatrixAt(B.full.count++, M4);
+        const hx = Math.cos(yaw) * S.s[0] * 0.55 * SHOW, hz = Math.sin(yaw) * S.s[0] * 0.55 * SHOW;
+        P3.set(sx(mx) + hx, y + S.s[1] * 0.3 * SHOW, sz(my) + hz); S3.setScalar(Math.max(S.s[1], 0.6) * SHOW);
+        M4.compose(P3, Q4, S3); B.head.setMatrixAt(B.head.count++, M4);
+      } else {
+        P3.set(sx(mx), y, sz(my)); S3.set(S.s[0] * SHOW * 1.3, S.s[1] * SHOW * 1.4, S.s[2] * SHOW * 2.0);
+        M4.compose(P3, Q4, S3); B.mid.setMatrixAt(B.mid.count++, M4);
+      }
+    }
+    pin.visible = spawned === 0 && camMode !== "chase";
+    pin.position.set(sx(gx), hAt(gx, gy), sz(gy)); pin.scale.setScalar(camMode === "overview" ? 3 : 1);
+    const name = (NAMES[g.species] || g.species) + (g.kind === "EventHerd" ? " (crossing herd)" : "");
+    const dist = Math.hypot(gx - cx, gy - cy);
+    const show = spawned > 0 ? dist < 1.6 : camMode !== "chase";
+    if (show) place(lab, sx(gx), hAt(gx, gy) + (spawned ? 30 : 180) * (camMode === "overview" ? 2 : 1), sz(gy),
+      `${name} ×${g.size} · ${STATE[st]}`);
+    else lab.style.display = "none";
+  });
+  for (const sp in bySpecies) for (const k of ["full", "head", "mid"]) bySpecies[sp][k].instanceMatrix.needsUpdate = true;
+  // HUD
+  document.getElementById("clock").textContent = fmt(min);
+  document.getElementById("date").textContent = `Day ${D.day}, ${D.date}`;
+  document.getElementById("sun").textContent = `${el.toFixed(1)}° up, ${az.toFixed(0)}°`;
+  document.getElementById("nFull").textContent = counts[2]; document.getElementById("nMid").textContent = counts[1];
+  document.getElementById("nNone").textContent = counts[0];
+  const phase = min < D.depart ? `At camp, leaving ${fmt(D.depart)}` : Math.hypot(cx - D.drift[0], cy - D.drift[1]) < 0.15 ? "Fording the Talek at the drift" : min < D.stop[0] ? "Driving west, south of the Talek"
+    : min < D.stop[1] ? "Stopped: the Three Brothers (lions)" : min < D.arrive ? "Driving to the crossing" : "Parked by the crossing";
+  const ev = running ? `Crossing gathering running (${fmt(D.event.start)}–${fmt(D.event.start + D.event.duration)})`
+    : min < D.event.start ? `Crossing gathering at ${fmt(D.event.start)}` : "";
+  document.getElementById("status").innerHTML = `<span><b>${phase}</b></span><span>${ev}</span>`;
+  place(L.car, carPos.x, carPos.y + 22, carPos.z);
+  place(L.camp, 0, camp.position.y + 40, 0);
+  place(L.drift, sx(D.drift[0]), hAt(D.drift[0], D.drift[1]) + 25, sz(D.drift[1]));
+  place(L.crossing, sx(D.event.x), hAt(D.event.x, D.event.y) + 120, sz(D.event.y));
+}
+
+// ---------------------------------------------------------------- cameras
+let camMode = "chase", orbitYaw = 0.6, orbitPitch = 0.35, orbitDist = 1.0;
+const tgt = new THREE.Vector3(), camPos = new THREE.Vector3();
+function placeCamera(mode, wall, blend) {
+  if (mode === "chase") {
+    const back = 110 * orbitDist, h = 50 * orbitDist, yaw = carYaw + Math.PI + (orbitYaw - 0.6) * 1.5;
+    camPos.set(carPos.x + Math.cos(yaw) * back, carPos.y + h, carPos.z + Math.sin(yaw) * back);
+    tgt.set(carPos.x + Math.cos(carYaw) * 70, carPos.y + 4, carPos.z + Math.sin(carYaw) * 70);
+    camPos.y = Math.max(camPos.y, hAt(ORIGIN.x + camPos.x / 1000, ORIGIN.y + camPos.z / 1000) + 12);
+  } else {
+    const c = mode === "crossing" ? new THREE.Vector3(sx(D.event.x), hAt(D.event.x, D.event.y), sz(D.event.y))
+      : new THREE.Vector3(sx((D.camp[0] + D.event.x) / 2), 0, sz((D.camp[1] + D.event.y) / 2));
+    const r = (mode === "crossing" ? 520 : 9500) * orbitDist, p = mode === "crossing" ? orbitPitch : 0.75 + orbitPitch * 0.4;
+    camPos.set(c.x + Math.cos(orbitYaw) * Math.cos(p) * r, c.y + Math.sin(p) * r, c.z + Math.sin(orbitYaw) * Math.cos(p) * r);
+    tgt.copy(c);
+  }
+  if (blend === undefined || blend >= 1) camera.position.copy(camPos); else camera.position.lerp(camPos, blend);
+  camera.lookAt(tgt);
+}
+
+// ---------------------------------------------------------------- recording timeline (45 s) and live play
+// 0-5 s dawn at camp | 5-8 drive | 8-17 sighting stop | 17-30 drive (drone view 22-27) | 30-45 the crossing.
+const REC_LEN = 45;
+const KEYS = [[0, T0], [5, D.depart], [8, D.stop[0]], [17, D.stop[1]], [30, D.arrive], [45, T1]];
+function recMinute(t) {
+  for (let k = 1; k < KEYS.length; k++) if (t <= KEYS[k][0]) {
+    const [ta, ma] = KEYS[k - 1], [tb, mb] = KEYS[k]; return ma + (mb - ma) * (t - ta) / (tb - ta);
+  }
+  return T1;
+}
+const sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+function orbit(c, r, yaw, h) { camPos.set(c.x + Math.cos(yaw) * r, c.y + h, c.z + Math.sin(yaw) * r); }
+const lionsAt = min => { const g = D.groups.find(x => x.key === D.stop[2]); const i = Math.round(Math.max(0, Math.min(NMIN, min - T0)));
+  return new THREE.Vector3(sx(g.xy[i][0]), hAt(g.xy[i][0], g.xy[i][1]), sz(g.xy[i][1])); };
+let prevCam = null;
+function recCamera(t) {
+  const min = recMinute(t);
+  if (t < 5) { camMode = "overview";
+    orbit(new THREE.Vector3(0, camp.position.y, 0), 430 - t * 32, 1.2 + t * 0.06, 70 + t * 4); tgt.set(0, camp.position.y + 8, 0); }
+  else if (t < 8 || (t >= 17 && t < 30)) { camMode = "chase"; orbitDist = 1; orbitYaw = 0.6 + 0.3 * Math.sin(t * 0.25); placeCamera("chase");
+    if (t >= 21 && t < 28) {                                   // drone view: rise over the car to see the route and the crossing
+      const u = sm((t - 21) / 1.5) * (1 - sm((t - 26.5) / 1.5));
+      const hi = new THREE.Vector3(carPos.x + 900, carPos.y + 1700, carPos.z + 1300);
+      camPos.lerp(hi, u);
+      if (u > 0.3) camMode = "overview";
+      const look = new THREE.Vector3(sx(D.event.x) * 0.6 + carPos.x * 0.4, carPos.y, sz(D.event.y) * 0.6 + carPos.z * 0.4);
+      tgt.lerp(look, u);
+    } }
+  else if (t < 17) { camMode = "crossing";
+    const c = carPos.clone().lerp(lionsAt(min), 0.5); orbit(c, 150, -2.3 + (t - 8) * 0.12, 55); tgt.copy(c).y += 3; }
+  else { camMode = "crossing";
+    const c = new THREE.Vector3(sx(D.event.x), hAt(D.event.x, D.event.y), sz(D.event.y)).lerp(carPos, 0.35);
+    orbit(c, 420 - (t - 30) * 12, -1.0 + (t - 30) * 0.08, 150 - (t - 30) * 5); tgt.copy(c).y += 5; }
+  // ease between shots instead of cutting
+  const cut = [5, 8, 17, 30].some(k => t >= k && t < k + 1.2);
+  if (cut && prevCam) { camera.position.copy(prevCam.p).lerp(camPos, 0.12); const lt = prevCam.t.clone().lerp(tgt, 0.12); camera.lookAt(lt); prevCam = { p: camera.position.clone(), t: lt }; return; }
+  camera.position.copy(camPos); camera.lookAt(tgt); prevCam = { p: camPos.clone(), t: tgt.clone() };
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); renderer.domElement.style.width = w + "px";
+  renderer.domElement.style.height = h + "px"; camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+window.renderAt = function (t) {            // used by the recorder: deterministic frame at video time t (s)
+  const min = recMinute(t);
+  update(min, t); recCamera(t); camera.updateMatrixWorld(); update(min, t); renderer.render(scene, camera);
+  return fmt(min);
+};
+window.REC_LEN = REC_LEN;
+
+if (!REC) {
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, gameMin = D.depart - 5, last = performance.now();
+  const speed = 2.2;                       // game minutes per real second (the real game runs 1 per 10 s)
+  const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub");
+  const setPlay = p => { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", String(p)); };
+  setPlay(playing);
+  playBtn.onclick = () => { if (gameMin >= T1) gameMin = T0; setPlay(!playing); };
+  scrub.oninput = () => { gameMin = T0 + NMIN * scrub.value / 1000; };
+  document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => {
+    camMode = b.dataset.cam; orbitDist = 1; orbitPitch = 0.35; orbitYaw = camMode === "chase" ? 0.6 : -1.0;
+    document.querySelectorAll("[data-cam]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  });
+  const lb = document.getElementById("legendBtn");
+  lb.onclick = () => { const o = document.getElementById("legend").classList.toggle("open"); lb.setAttribute("aria-pressed", String(o)); };
+  // drag to orbit, wheel or pinch to zoom
+  const ptrs = new Map(); let pinch0 = 0, dist0 = 1;
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); dist0 = orbitDist; } });
+  cv.addEventListener("pointermove", e => {
+    if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId);
+    if (ptrs.size === 1) { orbitYaw += (e.clientX - p[0]) * 0.006; orbitPitch = Math.max(0.05, Math.min(1.3, orbitPitch + (e.clientY - p[1]) * 0.004)); }
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch0) orbitDist = Math.max(0.15, Math.min(4, dist0 * pinch0 / d)); }
+  });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("wheel", e => { e.preventDefault(); orbitDist = Math.max(0.15, Math.min(4, orbitDist * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (playing) { gameMin += dt * speed; if (gameMin >= T1) { gameMin = T1; setPlay(false); } scrub.value = Math.round((gameMin - T0) / NMIN * 1000); }
+    update(gameMin, now / 1000); placeCamera(camMode, now / 1000, 0.12); camera.updateMatrixWorld(); update(gameMin, now / 1000);
+    renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

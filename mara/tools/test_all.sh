@@ -58,6 +58,26 @@ else
   echo "   (no stub check yet)"
 fi
 
+step "5. Placeholder demo is in step with the sim (mara/tools/demo)"
+if [ -f mara/tools/demo/make_demo_data.py ]; then
+  demo_fresh() {
+    python3 mara/tools/demo/make_demo_data.py --out "$BUILD/demo_data.js" >/dev/null &&
+      cmp -s "$BUILD/demo_data.js" mara/tools/demo/demo_data.js ||
+      { echo "   demo_data.js differs from a fresh export: run make_demo_data.py and re-record"; return 1; }
+  }
+  run demo_fresh
+  if command -v node >/dev/null; then
+    demo_js_parses() {
+      python3 - "$BUILD/demo_page.js" <<'PY' && node --check "$BUILD/demo_page.js" && node --check mara/tools/demo/record_demo.js
+import re, sys
+html = open("mara/tools/demo/index.html").read()
+open(sys.argv[1], "w").write("\n".join(re.findall(r"<script>(.*?)</script>", html, re.S)))
+PY
+    }
+    run demo_js_parses
+  fi
+fi
+
 echo
 if [ $FAIL -eq 0 ]; then echo "ALL CHECKS PASSED"; else echo "SOME CHECKS FAILED"; fi
 exit $FAIL
