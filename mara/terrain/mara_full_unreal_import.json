@@ -1,0 +1,32 @@
+{
+  "name": "mara_full",
+  "bbox_lonlat": [
+    34.8,
+    -1.8,
+    35.45,
+    -1.15
+  ],
+  "projection": "EPSG:32736",
+  "utm_origin_top_left_m": [
+    701534.86,
+    9871747.12
+  ],
+  "size_px": 1009,
+  "side_km": 69.84,
+  "metres_per_px": 69.286,
+  "elevation_min_m": 1376.3,
+  "elevation_max_m": 2251.0,
+  "largest_catchment_km2": 9217.6,
+  "unreal_import": {
+    "resolution": "1009 x 1009",
+    "scale_x_cm": 6928.571,
+    "scale_y_cm": 6928.571,
+    "scale_z": 170.8381,
+    "note": "Heightmap mid-value (32768) sits at the actor's Z; real elevation there is 1813.7 m above sea level."
+  },
+  "rivers_mask": {
+    "threshold_km2": 2.0,
+    "encoding": "0 = no channel; 64..255 = log10 catchment from 2.0 to 10000 km2"
+  },
+  "attribution": "Contains modified Copernicus DEM data (GLO-30). Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+}

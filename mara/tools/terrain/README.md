@@ -1,0 +1,69 @@
+# Mara terrain pipeline
+
+`build_mara_terrain.py` turns real elevation data for the Maasai Mara into files Unreal can import directly.
+It ran in the cloud session. Unreal has not been opened with these files yet, so treat the import numbers as a
+first pass to check in the editor.
+
+## What's already built (in `mara/terrain/`)
+
+| File | What it is |
+|---|---|
+| `mara_home_slice_height_r16.png` | **Hero area**: 7.8 × 7.8 km at 2017 × 2017 (3.87 m/px). Covers the Mara River crossing stretch and the Talek confluence, at about 35.009–35.081°E, 1.424–1.496°S. |
+| `mara_home_slice_rivers_mask.png` | River mask for the hero area, drawn from smoothed centrelines (Mara ≈ 33 m wide, Talek ≈ 29 m). Gullies are faint. |
+| `mara_home_slice_river_splines.json` | 6 river centrelines in Landscape-local cm, with width and catchment, for Water-plugin river splines |
+| `mara_home_slice_slope_mask.png` | Slope 0–35°. Use it for rock/erosion layers and for PCG exclusion. |
+| `mara_full_height_r16.png` | **Whole reserve and Mara Triangle blockout**: 69.8 × 69.8 km at 1009² (69 m/px). Use it for distant terrain and the world map. |
+| `mara_full_*` | The same masks and splines for the full area (42 river splines) |
+| `*_preview.png` | Hillshade previews with rivers, for people to look at |
+| `*_unreal_import.json` | Exact Landscape import numbers for each heightmap |
+
+To regenerate at full resolution (for example the whole reserve at 4033², about 17 m/px):
+
+```bash
+pip install -r requirements.txt
+python build_mara_terrain.py --out out --size 4033 --slice-center 35.045 -1.46 --slice-km 8 --slice-size 2017
+```
+
+On first run it downloads 4 tiles (about 145 MB) from the public `copernicus-dem-30m` AWS bucket. No account is needed.
+
+## Import into Unreal (UE 5.4+)
+
+1. Landscape mode → **Manage → New → Import from File**, then pick `mara_home_slice_height_r16.png`.
+2. Copy the values from `mara_home_slice_unreal_import.json`:
+   - **Scale**: X = Y = **386.845**, Z = **20.48**
+   - **Resolution**: 2017 × 2017 (the PNG's own size; let Unreal suggest components, e.g. 63 quads × 2 sections × 16×16 components)
+   - **Location**: 0, 0, 0. The heightmap's mid-grey sits at Z = 0, which is **1,525 m above sea level** in the real world.
+3. Full map: scale X = Y = **6928.571**, Z = **170.838**. Its mid-grey is 1,814 m. For the two to line up, offset the hero
+   landscape by the difference between their `utm_origin_top_left_m` values (in cm) and by (1525.2 − 1813.7) m in Z.
+4. Rivers: for each entry in `*_river_splines.json`, add a **Water Body River** and set its spline points to `points_cm`
+   (X east, Y south, local to the Landscape actor). Width comes from `width_m`. A short UE Python script that does this
+   is on the to-do list in `docs/mara-reboot/05-next-steps.md`.
+5. Paint layers: drive the auto-material with `rivers_mask` (riverine forest/mud) and `slope_mask` (rock, erosion).
+   PCG graphs can sample the same textures.
+
+## Known limits (read before sculpting)
+
+- **It's a surface model, not bare earth.** Copernicus GLO-30 includes tree canopy and buildings. The riverine forest
+  along the Mara shows up as a raised band a few metres high beside the channel. Flatten it in Gaea or with Unreal's
+  smooth/flatten tools, then put the trees back as real foliage.
+- **30 m source data.** It gives the real shape of the land (the Oloololo/Siria escarpment, the Mara and Talek valleys,
+  the lugga network), but not crossing banks, termite mounds or croton thickets. Add those with Gaea erosion and by hand.
+  The hero tile is upsampled to 3.87 m/px.
+- **Rivers are traced from the terrain** (D8 flow accumulation on a 90 m grid covering the Mau headwaters), not from a
+  surveyed map. The trace finds the Talek joining the Mara at about 35.064°E, 1.434°S, and the Sand River joining near the
+  Tanzanian border at about 35.016°E, 1.553°S, which agrees with published maps. Meander detail is approximate. Check the
+  splines against satellite imagery before final sculpting.
+- The reserve boundary, roads, camps and named crossing points are **not** included. OSM data (ODbL) can add them later;
+  the OpenStreetMap Overpass API was unreachable from the cloud session.
+
+## Licence
+
+The elevation data is Copernicus GLO-30. Keep this attribution with the files and in the game's credits:
+
+> Contains modified Copernicus DEM data (GLO-30). Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and
+> © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+GLO-30 is distributed free of charge for public use. I could not open the licence PDF from the cloud session, so
+**confirm that the terms allow commercial redistribution before a commercial release**. They can be found on ESA's
+Copernicus DEM page and the AWS open-data registry entry. Shipping derived terrain (not the raw tiles) is the usual
+case, but check it.
