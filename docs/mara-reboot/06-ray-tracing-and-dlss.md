@@ -137,6 +137,57 @@ let Frame Gen take it to 100–120.
 | Grass density (our PCG param) | 0.5 | 0.8 | 1.0 |
 | Grass cull distance | 60 m | 90 m | 140 m |
 
+## 4b. Shiv's PC: RTX 5070 Ti + Ryzen 7 7800X3D (the target dev machine)
+
+This sits in the **High** tier: roughly RTX 4070 Ti Super to 4080 raster and RT performance, **16 GB VRAM**, and
+Blackwell's **DLSS 4 Multi Frame Generation** (up to 4× displayed frames). The 7800X3D's large cache suits the CPU-heavy
+parts of this game (Mass herds, StateTree AI, PCG at runtime), so the GPU is the limit, not the CPU.
+
+**Target profile ("Mara Epic RT", the look we'll design around):**
+
+| Setting | Value |
+|---|---|
+| Output | 4K (or 1440p ultrawide/high-refresh) |
+| DLSS Super Resolution | **Performance** at 4K (1080p internal) or **Quality** at 1440p (~960p internal) |
+| Ray Reconstruction | On |
+| Lumen | Hardware RT + **Far Field** on; reflections with **hit lighting** |
+| Shadows | Virtual Shadow Maps (no RT shadows) |
+| Frame Generation | **Multi Frame Gen 3×** (4× on a 240 Hz+ monitor); Reflex on (forced) |
+| Real (base) frame rate target | **60 fps** before Frame Gen, so input feels right and generated frames look clean |
+| Displayed frame rate | ~170–230 fps with 3–4× MFG |
+| Streaming pools | Texture pool 6 GB; Nanite streaming pool 1 GB (fits in 16 GB with headroom for RT structures) |
+
+Frame Generation multiplies frames but **not responsiveness**, and its artefacts show more when the base rate is low.
+So every budget below is for the **real** 60 fps, and Frame Gen is a bonus on top. Never tune the base rate down to 30
+and rely on MFG.
+
+### Frame budget: RTX 5070 Ti, 4K output, DLSS Performance (1080p internal), base 60 fps
+
+Same benchmark shot: the river at golden hour, about 2,000 wildebeest within 1.5 km, tall grass, riverine forest.
+
+| Pass | GPU ms (16.6 total) | Notes |
+|---|---|---|
+| Nanite + base pass (terrain, grass, trees) | 4.2 | Full grass density (1.0), 140 m grass cull |
+| Virtual Shadow Maps | 2.2 | Sun; static page caching |
+| Lumen HWRT GI + Far Field | 3.2 | Grass excluded from RT; tall grass and bushes within 60 m included |
+| Lumen reflections (hit lighting) | 1.6 | River, mud, vehicle; this is the "wow" cost |
+| Water | 0.8 | |
+| Sky, clouds, volumetric fog | 1.2 | |
+| Skeletal animals + VAT herds | 0.9 | |
+| Translucency, Niagara | 0.7 | Dust, insects, splash at crossings |
+| DLSS SR + Ray Reconstruction + post | 1.4 | RR replaces Lumen's denoisers, so part of its cost comes back from Lumen |
+| Frame Generation (runs alongside) | ~0.8 extra | Optical-flow/AI pass per generated frame; counted outside the 60 fps base |
+| **Headroom** | **0.4** | Tight: if the benchmark misses, drop Far Field first, then go to hit lighting off |
+
+At 1440p DLSS Quality the internal resolution is a little lower than this (~960p), so the same settings leave ~2 ms
+more headroom. That's the safer default for development, with 4K as the showcase mode.
+
+What to watch on this card:
+- **VRAM:** 16 GB is comfortable but not unlimited. Ray-tracing acceleration structures for a big foliage scene can
+  take 1.5–3 GB. Keep an eye on `stat memory` / `rhi.DumpMemory` and the RT culling radius.
+- **Shader compile time:** the 7800X3D has 8 cores, so the first ray-tracing shader compile will take a while.
+  Leave it overnight the first time and keep the DDC (DerivedDataCache) on an SSD.
+
 ## 5. How we prove it
 
 1. In the first week of the slice (05 §6), build the "river at golden hour" benchmark shot on the hero tile and save it
@@ -147,6 +198,7 @@ let Frame Gen take it to 100–120.
 
 ## 6. What we need from Shiv
 
-- **Which GPU (and CPU/RAM) is in your PC?** That decides the tier we design the look around, and whether Frame
-  Generation is available (it needs RTX 40 series or newer).
-- Download the DLSS plugin for your exact Unreal version yourself (it involves accepting NVIDIA's licence).
+- ~~Which GPU is in your PC?~~ Answered: **RTX 5070 Ti + Ryzen 7 7800X3D** (see §4b).
+- Monitor resolution and refresh rate, to choose 3× or 4× Multi Frame Generation and 4K vs 1440p as the default.
+- Download the DLSS plugin for your exact Unreal version yourself (it involves accepting NVIDIA's licence). Use a
+  plugin version with **DLSS 4 / Multi Frame Generation** support, or the 5070 Ti only gets 2× Frame Gen.
