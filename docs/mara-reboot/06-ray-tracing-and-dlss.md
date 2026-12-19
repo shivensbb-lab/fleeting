@@ -179,6 +179,18 @@ Same benchmark shot: the river at golden hour, about 2,000 wildebeest within 1.5
 | Frame Generation (runs alongside) | ~0.8 extra | Optical-flow/AI pass per generated frame; counted outside the 60 fps base |
 | **Headroom** | **0.4** | Tight: if the benchmark misses, drop Far Field first, then go to hit lighting off |
 
+### Default for Shiv's monitor: 1440p at 240 Hz
+
+| Profile | Base (real) fps | DLSS | Frame Gen | Displayed | Use |
+|---|---|---|---|---|---|
+| **Mara Epic RT (default)** | 60 | Quality (~960p internal) + Ray Reconstruction | **4×** | ~237 (capped by Reflex/G-Sync just under 240) | Driving, sightings, photo mode. Best image |
+| **Mara Fast RT** | 80 | Balanced (~835p) + RR; Far Field off | **3×** | ~237 | If 4× shows artefacts on fast pans (herds stampeding, crossings), or for lower input lag |
+
+- Turn on **G-Sync** (or G-Sync Compatible) in the NVIDIA Control Panel. With Reflex on, the frame rate caps itself
+  just under 240 Hz so it never tears or jumps out of the G-Sync range.
+- Leave **V-Sync** off in game and on in the NVIDIA Control Panel (the usual G-Sync setup).
+- The 4K numbers above remain the "showcase" mode for trailers (Movie Render Queue renders offline anyway).
+
 At 1440p DLSS Quality the internal resolution is a little lower than this (~960p), so the same settings leave ~2 ms
 more headroom. That's the safer default for development, with 4K as the showcase mode.
 
@@ -199,6 +211,6 @@ What to watch on this card:
 ## 6. What we need from Shiv
 
 - ~~Which GPU is in your PC?~~ Answered: **RTX 5070 Ti + Ryzen 7 7800X3D** (see §4b).
-- Monitor resolution and refresh rate, to choose 3× or 4× Multi Frame Generation and 4K vs 1440p as the default.
+- ~~Monitor?~~ Answered: **1440p, 240 Hz**. Default is 1440p DLSS Quality + 4× Multi Frame Gen on a real 60 fps.
 - Download the DLSS plugin for your exact Unreal version yourself (it involves accepting NVIDIA's licence). Use a
   plugin version with **DLSS 4 / Multi Frame Generation** support, or the 5070 Ti only gets 2× Frame Gen.
