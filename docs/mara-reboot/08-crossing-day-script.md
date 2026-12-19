@@ -177,14 +177,14 @@ Only if the player is lucky or has followed signs:
 
 **End-of-drive screen** (`EndDrive(DrivingNoise)`):
 - each guest's stars and a one-line review generated from what mattered to them;
-- tips (shown as a sealed envelope at checkout, because tips aren't discussed openly);
+- each guest's review and how it moves your performance rating (no tips: money is salary only, doc 07 §8);
 - network and community goodwill changes;
 - rule breaches listed;
 - new journal entries: the Talek pride, the leopard's tree, crossing B's behaviour.
 
 **Mama Njeri's debrief** depends on how you played:
 - Clean, honest drive: "You didn't need to be close. You needed to be right. Good."
-- Breaches: "The guests may tip you today. The lions will remember you all season." (Habituation fell.)
+- Breaches: "The guests may love you today. The lions will remember you all season." (Habituation fell.)
 - Overpromised lions and got none: "Never promise what the bush hasn't promised you."
 
 **Hook to the next slice:** "Tomorrow you're on the conservancy. Off-road rules, night drive. Rest."

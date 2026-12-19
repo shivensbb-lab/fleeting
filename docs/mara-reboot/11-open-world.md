@@ -13,6 +13,10 @@ you live and work in the whole Mara, about **70 × 70 km of real terrain**, and 
 | Career grade "Junior guide" (doc 07 §10) | Your own vehicle and reserve day-trips on your own |
 | Later grades | Far corners of the map (Mara Triangle side, Sand River south), VIP and photo safaris, longer trips, flying camps |
 
+**Shiv's rules for the open world:** money only comes as a monthly **salary**; **areas unlock over time**; there is
+**one vehicle**, the Kifaru LX, for the whole game (no vehicle unlocks); and **you must sleep to end the day**. The
+systems that implement these are in doc 12.
+
 **The map is never walled off.** The limits are the ones a real guide has: fuel and range, daylight
 (reserve gates, no night driving in the reserve), park fees, the guests' patience, rules and fines, and what your
 camp lets you do at your grade. A junior can still drive to the far south on a day off; it just costs fuel and
@@ -32,7 +36,8 @@ time, and the head guide will ask why.
    - study for the guide exam;
    - rest. Fatigue is real: it lowers how far you see.
 4. **Afternoon drive (15:30–18:30):** new guests or the same ones; a sundowner spot.
-5. **Night:** a night drive (conservancy only), dinner with the guests (tips and reviews), the journal.
+5. **Night:** a night drive (conservancy only), dinner with the guests (reviews), the journal, then **sleep**. Going
+   to bed is the only way a day ends: it saves the game, restores fatigue and starts the next morning at 05:30.
 
 **Days off** (1 in 6) have no guests: pure exploring, fixing the car, or a long trip to the far corners.
 
@@ -57,7 +62,7 @@ Side work in the open world (none of it is a marker-chasing checklist; it comes 
 - **Community:** take a cultural visit with guests to a manyatta (done with care; it needs consultant review).
 - **Photo commissions:** the camp wants a leopard shot for its brochure, or a crossing at golden hour.
 - **Exams:** the practical and written guiding exams that unlock grades.
-- **Your car:** upgrades, a better radio, a fridge, a snorkel for river crossings.
+- **Your car:** the one Kifaru LX you keep for the whole game. Keep it serviced, fix faults, keep it clean.
 
 ## 5. The map: real ground at walking-level detail
 
@@ -114,7 +119,7 @@ stuff is plausible, not surveyed.
 | **OW-2** | Daily loop: booking board, morning/afternoon drives, free midday, night at camp; fuel and fatigue | 3 weeks |
 | **OW-3** | Living world: territories, the event scheduler, off-screen animal simulation, rival guides on the radio | 4–6 weeks |
 | **OW-4** | Full 9×9 map, migration over the season, more crossing sites, side work (ranger calls, research, photo jobs) | 6+ weeks |
-| **OW-5** | Career grades, exams, vehicle upgrades, seasons as Data Layers | ongoing |
+| **OW-5** | Career grades, exams, salary raises, seasons as Data Layers | ongoing |
 
 Crossing Day stays the first thing built (doc 05). It's the quality bar, and the open world reuses everything in it:
 the vehicle, the guests, the sighting scoring, the radio and the dialogue table.

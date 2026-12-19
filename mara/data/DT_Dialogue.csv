@@ -31,6 +31,6 @@ B6_C1b,6,Player,English,"Ranger Chebet, two vans are blocking the crossing line 
 B6_Croc,6,Player,English,"It's hard to watch. But it's why this place works. The crocodiles eat a few, the river feeds everything.",false,,CrocKillClose,Fear.Margaret:-0.1,,false
 B8_Leopard,8,Saitoti,English,Rosette.,false,,,LearnCode.Rosette:1,,false
 B9_Clean,9,MamaNjeri,English,"You didn't need to be close. You needed to be right. Good.",false,,NoBreaches,,B9_Tomorrow,false
-B9_Breach,9,MamaNjeri,English,"The guests may tip you today. The lions will remember you all season.",false,,Breach,,B9_Tomorrow,false
+B9_Breach,9,MamaNjeri,English,"The guests may love you today. The lions will remember you all season.",false,,Breach,,B9_Tomorrow,false
 B9_Promise,9,MamaNjeri,English,"Never promise what the bush hasn't promised you.",false,,PromisedLions&NoLion,,B9_Tomorrow,false
 B9_Tomorrow,9,MamaNjeri,English,"Tomorrow you're on the conservancy. Off-road rules, night drive. Rest.",false,,,,,false

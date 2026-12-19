@@ -39,7 +39,7 @@ is fictional, so no real camp's site is reproduced.
 |---|---|---|
 | **Guides' hut** (your bunk) | Sleep (saves the game), field journal, study for exams, check messages | Save, career, journal |
 | **Briefing board & radio room** | Morning briefing: guest list, requests, overnight reports, weather, which areas are closed | Guests, radio, weather |
-| **Workshop & fuel bunker** | Daily vehicle check, refuel (fuel is logged and paid for), fix faults, fit upgrades | Vehicles §3 |
+| **Workshop & fuel bunker** | Daily vehicle check, refuel (fuel is logged; the camp pays), fix faults | Vehicles §3 |
 | **Mess tent & fire pit** | Meet guests, take requests, tell the day's stories at dinner (score boost if accurate) | Guests §4 |
 | **Kitchen & store** | Load the cool box for bush breakfast/sundowner, first-aid kit, spare water | Kit |
 | **Askari post** | Night escorts to tents; incidents (elephant in camp, lion calling, hippo on the lawn) | Night events |
@@ -59,9 +59,8 @@ All vehicles are original designs. The hero vehicle follows the **look of a clas
 | Vehicle | Role | Notes |
 |---|---|---|
 | **Kifaru LX open safari 4x4** (hero) | Main game-drive vehicle | Open sides, canvas roof, 3 raised rows (6–7 guests), guide + spotter seats in front. Diesel, low-range box, diff lock. Rolled-up side canvas for rain. Fridge box, charging points, beanbags for cameras, rifle rack (ranger only) |
-| **Kifaru LX "Photo"** (upgrade) | Photographer and VIP guests | 4 swivel seats, camera mounts, fewer guests and more tips; quieter engine mounts |
 | **Pop-top 4x4 van** | Rival operators in the reserve; early-career borrowing | Roof hatch, 7 guests. Crowds crossings. Worse off-road. Shows the player what "budget safari" looks like |
-| **Camp utility pickup** | Supply runs, recovery, carrying the fly-camp kit | Winch, spare tyres, jerrycans |
+| **Camp utility pickup** (NPC) | Supply runs, recovery, carrying the fly-camp kit | Driven by camp staff; comes to tow you if you're stuck |
 | **Ranger patrol vehicle** (NPC) | Conservancy and reserve rangers | Enforces rules and responds to poaching or human–wildlife conflict events |
 
 ### How driving feels
@@ -85,7 +84,7 @@ All vehicles are original designs. The hero vehicle follows the **look of a clas
 
 ### Fuel
 
-- **Tank:** 130 L (180 L with the long-range tank upgrade).
+- **Tank:** 130 L.
 - **Use:** about 14 L/100 km on game drives, about 1.2 L/h at idle, more in mud and low range.
 - **Refuelling:** at the camp bunker only. Running dry means a radio call and a long, embarrassing wait.
 - **Fuel log:** fuel is logged against your drives. The manager notices wasteful driving, which costs reputation.
@@ -143,7 +142,7 @@ costs more than refusing would have.
 | "We want to visit a village" | Some | Only through the community programme, done respectfully (consultant) |
 
 **Mixed vehicles** are where the drama is: a photographer and a family with a bored 8-year-old in the same car. Seat
-plans, explaining, and splitting drives (once you have a second vehicle) are the tools.
+plans, explaining, and splitting the group between drives (other guests can go out with Mama Njeri) are the tools.
 
 ### What guests can't do
 
@@ -210,15 +209,23 @@ Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 0
 - **Ethics** is a hidden score that colours everything: guest reviews, network goodwill, community goodwill, and the
   head guide's trust.
 
-## 8. Money, tips and reputation
+## 8. Money and reputation
 
 | Currency | Earned from | Spent on |
 |---|---|---|
-| **Salary** (monthly) | Your grade (§10) | Living costs, family back home (a life-sim thread), savings |
-| **Tips** | Guest stars (`TipBaseUSD` × stars) | Personal kit: binoculars, field guides, camera, clothing, phone credit |
-| **Lodge Reputation** | Reviews, safety, sightings, ethics | Camp upgrades, the second vehicle, the hide, more and better guests |
+| **Salary** (monthly, the **only** money) | Your grade (§10) plus a yearly raise for good performance; fines are taken off it | Living costs, family back home (a life-sim thread), personal kit (binoculars, field guides, camera), savings |
+| **Lodge Reputation** | Reviews, safety, sightings, ethics | Camp upgrades (the hide, more tents), more and better guests |
 | **Network Goodwill** | Radio etiquette, helping others | Better and earlier radio information, help when stuck |
 | **Community Goodwill** | Respecting rules, training local spotters, conservation work | New areas, landowner stories, access to the guide school |
+
+**Shiv's rules:**
+- **Money only comes as a salary.** Guests' stars and reviews don't pay you directly. They feed your performance
+  rating, which decides your yearly raise and whether you can sit the next grade's exam. `TipUSD` in the scoring
+  code is now only a "how generous was this guest" signal for reviews; it isn't paid to the player.
+- **One vehicle.** You drive the same Kifaru LX for the whole game and look after it (daily check, repairs). There
+  are no vehicle purchases or unlocks. Other vehicles are driven by NPCs.
+- **New areas do unlock over time** (by grade, days worked and community goodwill; doc 12).
+- **You have to sleep to end the day** (doc 12).
 
 ## 9. Time, day and night, and seasons
 
@@ -234,7 +241,7 @@ downtime.
 | Jan–Feb | Short dry | Green plains, resident game, good predators; the migration is calving in the southern Serengeti |
 | Mar–May | **Long rains** | Black-cotton mud, closed tracks, swollen luggas, flash floods (GDD 02), few guests, cheap rates, newborns, dramatic skies |
 | Jun–Jul | Dry, migration arrives | Herds pour in from the south; the first crossings; the season fills up |
-| **Aug–Sep** | **Peak migration** | River crossings on the Mara (doc 05), lions and cheetahs feasting, crocodile ambushes, crowded crossings, full camp, high tips, high pressure |
+| **Aug–Sep** | **Peak migration** | River crossings on the Mara (doc 05), lions and cheetahs feasting, crocodile ambushes, crowded crossings, full camp, demanding guests, high pressure |
 | Oct–Nov | Short rains | Herds drift back south; quieter, green flush |
 | Dec | Festive high season | Families, full camp, green landscape |
 
@@ -301,7 +308,7 @@ positioning, rules, guests and the crossing. Camp and career come after it:
 1. **Slice 1, Crossing Day** (doc 05): drive, sightings, guests, crossing, scoring.
 2. **Slice 2, a day at camp:** briefing board, workshop check, one conservancy drive with off-road rules, a
    puncture, a sundowner, dinner stories, the askari walk.
-3. **Slice 3, a guest's stay:** 3 nights, requests, two vehicles of mixed guests, reviews and tips.
+3. **Slice 3, a guest's stay:** 3 nights, requests, mixed guests, reviews and a performance rating.
 4. Then the calendar, the career and the life threads.
 
 **After the first mission the game is an open world** (Shiv's call): from day 2 the whole ~70 km map is free

@@ -51,7 +51,7 @@ It's 06:15 in August. Three guests are aboard: a First-timer, a Photographer and
 tracks, reads signs on the way (vultures, alarm calls, fresh tracks), and finds and interprets 4–8 sightings drawn
 from `DT_Fauna` × `DT_Seasonality`. The guide then chooses where to wait for a crossing that may or may not happen,
 and either gets the guests the shot of their lives or watches a crowd of vehicles turn the herd back. The drive ends
-at about 09:45 with a star rating, tips and reputation from the satisfaction model.
+at about 09:45 with a star rating, reviews and reputation from the satisfaction model (money is salary only, doc 07 §8).
 
 Crossing Day is the **first mission**. When it ends, the game opens into the full open world (doc 11).
 
@@ -94,8 +94,8 @@ From `python mara/sim/drive_sim.py` and `--season`:
 | Birder | 2.92 | 2.16 | 2.12 |
 | Repeat / VIP | 3.00 | 2.35 | 2.19 |
 
-Over a 30-day season a pushy guide averages about 2.6 stars to the respectful guide's 3.2, and earns less than half
-the tips. Cheetah habituation collapses (1.0 → 0.05) and leopard falls to 0.25, so those sightings dry up.
+Over a 30-day season a pushy guide averages about 2.6 stars to the respectful guide's 3.2, and gets less than half
+the guest generosity score (the sim's old tip number, now a review signal only). Cheetah habituation collapses (1.0 → 0.05) and leopard falls to 0.25, so those sightings dry up.
 
 How to read this: the **baseline** guide in the sim has average skill. Reaching 4–5 stars must come from the player's
 skill (reading signs, positioning for light, timing a crossing, interpreting well), and those are the things the slice
