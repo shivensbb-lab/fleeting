@@ -4,7 +4,7 @@ Everything the first-hour script (doc 08) puts on screen or in the speakers, and
 **Nothing has been bought, downloaded or licensed.** Prices are the Fab "From" prices recorded in doc 03 on
 2026-12-19 and will have changed. Re-check every one on the listing itself.
 
-**Which exact listings to look at (with prices and checks): doc 13, the model shortlist.**
+**Which exact listings to look at: doc 13, the model shortlist (free first; Shiv's limit is $10 per model, only where nothing free works). The budget table below predates that rule.**
 
 Legend: **FREE** = free source, still read the licence · **BUILD** = make it yourself (Blender/Unreal) · **BUY?** =
 candidate purchase, verify first · **LATER** = not needed for the slice.
