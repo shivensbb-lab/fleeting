@@ -155,6 +155,29 @@ serval vs caracal vs cheetah vs leopard. Small animals ("even an ant") aren't in
 (ants, termites and their mounds, dung beetles, butterflies, lizards, frogs...), each becomes a new row with its own
 model. Tiny ones can be cheap (a few hundred triangles, drawn only close to the camera), but each is still its own.
 
+## 9. Pre-made models checked page by page (2026-12-19)
+
+Pages read today; nothing downloaded, bought or signed up for. "Account" = a free sign-up is needed to download
+(Shiv's call).
+
+| Model | Licence (confirmed?) | Quality | Verdict |
+|---|---|---|---|
+| **Elephant**, Animal Animator ([rig page](https://animalanimator.github.io/african-elephant-rig-blender/)) | **CC BY 4.0, commercial use stated** ("films, games, classes and client work"). Credit line given | 85.7k tris, 8K colour + 4K normal/roughness PBR, 107-joint rig, 5 clips (idle, walk, run, eating, threat/charge), .blend + .glb, real scale | **Use it.** Download from the GitHub release (no account mentioned); the main site's button needs a free membership. Heavy: Unreal LODs |
+| **Nile croc**, Animal Animator | **Not confirmed**: no licence named, just "Creative attribution required" | Rigged, 6 clips; tris and textures not stated | **Hold** until the licence is written down. Account needed |
+| Croc, Fion Noir (Sketchfab) | CC BY 4.0 | 5.6k tris, "quick and dirty" rig + animation for a game concept, based on another croc model | **Mid LOD only**, and only if the base model's licence checks out |
+| Croc, Brijesh_khaped (Sketchfab) | CC BY 4.0 | 36.5k tris, rigged, no animations, no description | **Usable base**: animate swim and lunge. Account needed |
+| **Zebra**, Alexa Kruckenberg (Sketchfab) | CC BY 4.0 | 127.8k tris, made for 3D printing, tagged **stylized**, not rigged | **Weak for a photoreal game.** Generate the zebra with Hunyuan3D instead, or use this as a reference sculpt |
+| **Rhino** running loop (Sketchfab) | CC BY 4.0 | 32.4k tris, one run loop, made for an AR app, a grey (likely white) rhino | **Weak**: wrong species, one clip. Generate a black rhino |
+| **Giraffe**, Animal Animator (Sketchfab download) | **Not confirmed**: the page says to check Sketchfab's licence; not named | 58.9k tris, 8K colour PBR, 91 joints, 5 clips (ruminating idle, walk, gallop, browsing, kick). Made with AI (concept, mesh, auto-rig, then cleaned up) | **Promising** once Sketchfab shows a CC BY licence. Reticulated: re-paint to Maasai. Account needed |
+| **Spotted hyena**, Animal Animator | **Not confirmed**: no licence named | Rigged, 5 clips; tris and textures not stated | **Hold**; use the Fab hyena or generate |
+| **Lion**, KasitStudio (Fab, $6.99) | Fab Standard licence summary allows commercial games, no credit needed; the listing itself shows "License terms: -": confirm at checkout | Male 45.6k tris (incl. mane cards) / female 12.5k, LOD0–3, 4K PBR, Unreal ORM maps, Rigify cat rig, 12 clips incl. eat, drink, lie, sleep. No reviews yet; only Unity named, FBX works in Unreal | **Best quality of the lot.** Fallback if Hunyuan's lion falls short |
+| **Hyena**, KasitStudio (Fab, $5.99) | Same as the lion | 58.9k tris LOD0, LOD0–3, 4K PBR, 205 bones, 13 clips incl. sneak, eat, rest, sleep | **Good** fallback; over the free rule, so only if Hunyuan fails |
+| **Leopard**, KasitStudio (Fab) | Listing not found (the seller page didn't list products) | — | Need the listing link; generate in the meantime |
+
+**Net result:** only the **elephant** is confirmed free *and* good today. Croc has a usable free base. Giraffe and the
+Animal Animator croc/hyena wait on a written licence. Zebra and rhino should move to **Hunyuan3D**. Sketchfab and
+Animal Animator downloads need free accounts.
+
 ## 6. Before using any model (the checklist)
 
 1. **Licence allows a commercial game:** CC0, CC BY, or a Fab/Megascans licence that says so. No NC, ND or editorial.
