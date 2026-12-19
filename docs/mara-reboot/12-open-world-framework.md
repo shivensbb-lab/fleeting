@@ -20,7 +20,9 @@ come first, because everything else hangs off them:
 | Sky | `MaraSunDriver.h/.cpp` (+ `unreal/Scripts/mara_sky_rig.py`) | Sun maths tested (mid-August: sunrise ~06:45, sunset ~18:40, noon ~74.5° up in the north); the actor isn't compiled yet |
 | Terrain | `mara/tools/terrain/build_mara_terrain.py --world-tiles` | Seams checked: 0.0 m difference between neighbouring tiles |
 | Drives, guests, scoring | `MaraDriveSubsystem`, `MaraScoring.h` (existing) | 300 shared vectors |
-| Resident animals + daily events | `mara/sim/territory_sim.py` → `MaraTerritory.h`; data `DT_Territories.csv`, `DT_WorldEvents.csv`; Unreal layer `MaraWildlifeSubsystem.h/.cpp` | 19 behaviour tests + **3000 shared vectors, 0 mismatches**; the subsystem isn't compiled yet |
+| Resident animals + daily events | `mara/sim/territory_sim.py` → `MaraTerritory.h`; data `DT_Territories.csv`, `DT_WorldEvents.csv`; Unreal layer `MaraWildlifeSubsystem.h/.cpp` | 19 behaviour tests + **3000 shared vectors, 0 mismatches** |
+| What events do (closures, visibility, attraction) | `mara/sim/effects_sim.py` → `MaraEffects.h`; data `DT_EventEffects.csv` | 7 behaviour tests + **1500 shared vectors, 0 mismatches** |
+| All Unreal classes | `unreal/Source/MaraCore/Private/*.cpp` | Compile-checked against a stub engine in the sandbox (`bash mara/tools/test_all.sh`); a real build still needs Shiv's PC |
 
 ## 2. From Crossing Day to the open world
 
@@ -176,6 +178,25 @@ simply end; there's no fast travel to catch them.
 
 The cooldown looks at the raw daily rolls of the days before, so it needs no saved history.
 
+### 6.3 What events do to the world (`DT_EventEffects.csv`, `MaraEffects.h`)
+
+A running event makes a **zone** around its spot (`RadiusKm`; 0 = the whole map). Full strength inside 80% of the
+radius, fading to nothing at the edge. Zones from **yesterday** count too, so evening rain still matters at dawn.
+
+| Event | Zone | While it runs | After it ends (linger) |
+|---|---|---|---|
+| Afternoon downpour | 12 km | Black cotton and minor tracks **closed**; spotting ×0.6, speed ×0.7, faults ×1.8 | Closures and faults stay **14 h** (until the next morning) |
+| River in flood | Whole map | Every **drift** across a lugga closed all day | — |
+| Grass fire | 3 km | Off-road closed; smoke: spotting ×0.8; raptors and bustards attracted (×3.5 density) | Burnt ground stays closed to off-road for 12 h |
+| Herds gathering at a crossing | 2 km | Wildebeest, zebra, crocodiles and lions attracted (density ×4 near the bank) | 1 h |
+| The rest (snare, meeting, checkpoint...) | Small | Interaction point only | — |
+
+Combining: multipliers multiply (weighted by zone strength), closures apply where strength ≥ 0.5, and each species
+keeps its strongest attraction. **In Unreal:** `UMaraWildlifeSubsystem::GetEffectsAt(location)` returns the closures,
+multipliers and attraction; `GetSpottingMultiplierAt` combines them with fatigue. The vehicle already uses it: rain
+turns dry black cotton into **wet** black cotton for faults (the classic Mara trap), and weather raises the fault
+chance. The road graph and spawners read the same call.
+
 ## 7. Unreal setup: World Partition, streaming, time of day
 
 **Landscape**
@@ -210,8 +231,8 @@ the "Fast" profile (doc 06 §4b).
 
 ## 8. What isn't built yet
 
-- **Handlers for each event** (what the downpour does to the track network, what a snare looks like) and the
-  **spawner** that turns `GetResidentsNear` into animals (Mass, doc 11 §6).
+- **Interaction actors** for the small events (the snare line, the office, the stuck vehicle) and the road graph's
+  use of `GetEffectsAt` for routing round closed tracks.
 - **Births and deaths** in the territories (group sizes vary by day today; cubs come with the `NewbornSighting` event).
 - **UI:** clock, fatigue, payslip screen, map with open and closed areas.
 - **Compiling the Unreal code** on Shiv's PC (doc 10 step 4). The maths is tested; the Unreal classes aren't.

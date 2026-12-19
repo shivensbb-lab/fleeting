@@ -12,6 +12,7 @@
 #include "CoreMinimal.h"
 #include "Containers/Ticker.h"
 #include "MaraDataRows.h"
+#include "MaraEffects.h"
 #include "MaraTerritory.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "MaraWildlifeSubsystem.generated.h"
@@ -68,6 +69,26 @@ struct FMaraWorldEventInfo
 	UPROPERTY(BlueprintReadOnly) EMaraWorldEventPhase Phase = EMaraWorldEventPhase::Upcoming;
 };
 
+/** What the day's events do at one spot right now (MaraEffects.h). */
+USTRUCT(BlueprintType)
+struct FMaraWorldEffects
+{
+	GENERATED_BODY()
+
+	/** Rain: black cotton turns to glue. Driving it anyway counts as wet ground for faults (and gets you stuck). */
+	UPROPERTY(BlueprintReadOnly) bool bBlackCottonClosed = false;
+	UPROPERTY(BlueprintReadOnly) bool bMinorTracksClosed = false;
+	/** Flood: drifts across luggas are impassable. The route planner must go round. */
+	UPROPERTY(BlueprintReadOnly) bool bDriftsClosed = false;
+	/** Fire: no off-road driving on the burn. */
+	UPROPERTY(BlueprintReadOnly) bool bOffRoadClosed = false;
+	UPROPERTY(BlueprintReadOnly) float SpottingMult = 1.f;
+	UPROPERTY(BlueprintReadOnly) float DriveSpeedMult = 1.f;
+	UPROPERTY(BlueprintReadOnly) float FaultChanceMult = 1.f;
+	/** Species -> extra density weight: spawn (1 + weight) times as many near here (herds at a crossing). */
+	UPROPERTY(BlueprintReadOnly) TMap<FName, float> Attraction;
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnWorldEvent, const FMaraWorldEventInfo&, Info);
 
 UCLASS()
@@ -95,6 +116,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "MARA|Events")
 	bool CompleteWorldEvent(FName Event, bool bHandledWell);
 
+	/** Closures, visibility, speed, fault chance and attraction from running (and lingering) events here. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Events")
+	FMaraWorldEffects GetEffectsAt(const FVector& WorldLocation) const;
+
+	/** Fatigue (UMaraWorldSubsystem) times weather and smoke here: scales spotting range and reaction time. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Events")
+	float GetSpottingMultiplierAt(const FVector& WorldLocation) const;
+
 	UPROPERTY(BlueprintAssignable) FMaraOnWorldEvent OnWorldEventStarted;
 	UPROPERTY(BlueprintAssignable) FMaraOnWorldEvent OnWorldEventEnded;
 
@@ -103,12 +132,15 @@ private:
 	void BuildFromTables();
 	/** Rolls the day's events again if the day (or career) changed since the last call. */
 	void RefreshToday();
+	/** Recomputes the active effect zones (called from Tick, so queries stay cheap). */
+	void RefreshZones();
 	FMaraResidentSighting MakeSighting(int32 Index, uint32 Seed, int32 Day, double Minute,
 	                                   const FVector2D& FromKm) const;
 	const UMaraWorldSubsystem* WorldSys() const;
 
 	UPROPERTY(Transient) TObjectPtr<UDataTable> TerritoryTable;
 	UPROPERTY(Transient) TObjectPtr<UDataTable> EventTable;
+	UPROPERTY(Transient) TObjectPtr<UDataTable> EffectTable;
 
 	// Core data (MaraTerritory.h), parallel to the name arrays.
 	TArray<FName> TerritoryNames;
@@ -120,6 +152,10 @@ private:
 	TArray<EMaraWorldEventCategory> EventCategories;
 	TArray<float> EventGoodwill;
 	std::vector<MaraTerritory::FEvent> Events;
+	/** Parallel to Events; nullptr where an event has no DT_EventEffects row. */
+	std::vector<const MaraEffects::FEffectDef*> EventEffects;
+	std::vector<MaraEffects::FEffectDef> EffectStorage;
+	std::vector<MaraEffects::FZone> Zones;
 
 	TArray<FName> AreaNames;
 	std::vector<std::vector<MaraTerritory::FCell>> AreaCells;

@@ -1,0 +1,13 @@
+Name,RadiusKm,LingerMinutes,ClosesSurfaces,SpottingMult,DriveSpeedMult,FaultChanceMult,AttractSpecies,AttractWeight,Notes
+RiverCrossingGathering,2.0,60,,1.0,1.0,1.0,Wildebeest|PlainsZebra|NileCrocodile|Lion,3.0,"Herds pack the bank; crocodiles and lions gather. Spawners multiply density by up to 1 + weight."
+AfternoonDownpour,12.0,840,BlackCotton|MinorTrack,0.6,0.7,1.8,,0,"Visibility and speed drop while it rains; black cotton and minor tracks stay shut until the next morning (linger)."
+RiverInFlood,0,0,Drift,1.0,1.0,1.0,,0,"Radius 0 = the whole map: every drift across a lugga is impassable for the day."
+StuckVehicleCall,0.3,0,,1.0,1.0,1.0,,0,"Interaction point: the colleague's vehicle."
+GrassFire,3.0,720,OffRoad,0.8,1.0,1.0,MartialEagle|Secretarybird|KoriBustard|LilacBreastedRoller,2.5,"Smoke cuts visibility; birds work the burn line. The burnt ground stays closed to off-road driving overnight."
+SnareFound,0.2,0,,1.0,1.0,1.0,,0,"Interaction point: the snare line."
+InjuredAnimal,0.5,0,,1.0,1.0,1.0,,0,"Interaction point: the vet team and the animal."
+CommunityMeeting,0.2,0,,1.0,1.0,1.0,,0,"Interaction point: the conservancy office."
+VipBooking,0,0,,1.0,1.0,1.0,,0,"No world effect; the guest system reads it."
+SupplyRun,0.2,0,,1.0,1.0,1.0,,0,"Interaction point: the trading centre."
+NewbornSighting,1.0,0,,1.0,1.0,1.0,,0,"The nearest resident group is shown with young."
+RangerCheckpoint,0.5,0,,1.0,1.0,1.0,,0,"Interaction point: the checkpoint on the main track."

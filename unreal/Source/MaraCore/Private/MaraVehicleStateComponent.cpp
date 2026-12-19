@@ -1,10 +1,13 @@
 #include "MaraVehicleStateComponent.h"
 
 #include "Engine/DataTable.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "MaraDataRows.h"
 #include "MaraScoring.h"
 #include "MaraSettings.h"
+#include "MaraWildlifeSubsystem.h"
 
 namespace
 {
@@ -103,7 +106,17 @@ void UMaraVehicleStateComponent::RollFaults(float Km)
 	{
 		return;
 	}
-	const bool bWet = MudMult() > 0.f;
+	// Today's events: rain soaks dry black cotton, and weather raises the fault chance (DT_EventEffects).
+	float EventFaultMult = 1.f;
+	bool bRainSoaked = false;
+	const UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	if (const UMaraWildlifeSubsystem* Wild = GI ? GI->GetSubsystem<UMaraWildlifeSubsystem>() : nullptr)
+	{
+		const FMaraWorldEffects Fx = Wild->GetEffectsAt(GetOwner() ? GetOwner()->GetActorLocation() : FVector::ZeroVector);
+		EventFaultMult = Fx.FaultChanceMult;
+		bRainSoaked = Fx.bBlackCottonClosed && Surface == EMaraSurface::BlackCottonDry;
+	}
+	const bool bWet = MudMult() > 0.f || bRainSoaked;
 	FaultTable->ForeachRow<FMaraVehicleFaultRow>(TEXT("Faults"), [&](const FName& Name, const FMaraVehicleFaultRow& F)
 	{
 		if (ActiveFaults.Contains(Name))
@@ -114,7 +127,7 @@ void UMaraVehicleStateComponent::RollFaults(float Km)
 		                                          bWet ? (double)F.MudMult : 1.0,
 		                                          bDailyCheckDone ? 1.0 : (double)F.SkippedCheckMult,
 		                                          Reliability);
-		if (FMath::FRand() < P)
+		if (FMath::FRand() < P * EventFaultMult)
 		{
 			ActiveFaults.Add(Name);
 			OnFault.Broadcast(Name);

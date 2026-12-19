@@ -45,6 +45,10 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraWorldEventRow"))
 	TSoftObjectPtr<UDataTable> WorldEvents;
 
+	/** DT_EventEffects (FMaraEventEffectRow): what each world event does (closures, visibility, attraction). */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraEventEffectRow"))
+	TSoftObjectPtr<UDataTable> EventEffects;
+
 	/** World position of the top-left corner (north-west) of terrain tile x0_y0, i.e. the tiled Landscape's origin.
 	 *  The Landscape must be unrotated (X east, Y south). */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")

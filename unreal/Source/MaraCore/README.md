@@ -15,6 +15,7 @@ The maths in it **is** tested.
 | `Public/MaraWorldSubsystem.h` | The open world after Crossing Day (GameInstance subsystem): runs the clock, ends the day only on sleep (or collapse at 02:00), pays the salary on the last day of the month, unlocks areas, promotes after exams, saves every night |
 | `Public/MaraWorldTypes.h`, `Public/MaraSaveGame.h` | The saved career state |
 | `Public/MaraTerritory.h` | Resident territories (where each pride, leopard, herd and hippo pod is, by seed, day and minute; kills that last days) and the day's random events. Plain C++17, **checked against `mara/sim/territory_sim.py` on 3000 shared vectors** |
+| `Public/MaraEffects.h` | What the day's events do to the world: zones that close surfaces (black cotton, tracks, drifts, off-road), cut visibility and speed, raise fault chance and attract species, including lingering after the event. Plain C++17, **checked against `mara/sim/effects_sim.py` on 1500 shared vectors** |
 | `Public/MaraWildlifeSubsystem.h` | GameInstance subsystem over `MaraTerritory.h`: `GetResidentsNear`, `GetResident`, `GetTodaysEvents`, `CompleteWorldEvent`, and `OnWorldEventStarted`/`Ended` as the clock passes |
 | `Public/MaraSunDriver.h` | Actor that turns the sky rig's DirectionalLight to the real solar position for the game clock (set the light to **Movable**) |
 
@@ -28,13 +29,19 @@ The maths in it **is** tested.
    Studio 2022.
 6. Import `mara/data/*.csv` as DataTables with the matching row structs. Set them in Project Settings → Game → MARA.
    That includes `DT_Career` (`FMaraCareerRow`), `DT_Areas` (`FMaraAreaRow`), `DT_Territories` (`FMaraTerritoryRow`)
-   and `DT_WorldEvents` (`FMaraWorldEventRow`). Also set **Landscape Grid Origin** to
+   , `DT_WorldEvents` (`FMaraWorldEventRow`) and `DT_EventEffects` (`FMaraEventEffectRow`). Also set **Landscape Grid Origin** to
    the world position of tile x0_y0's top-left corner (doc 12).
 
 When it first compiles there may be small fixes (include paths, UHT complaints). Ask Claude in a local session with
 the compiler output and it can fix them directly.
 
-## Re-checking the maths
+## Re-checking everything (the sandbox)
+
+```bash
+bash mara/tools/test_all.sh      # pytest, vector freshness, C++ parity, stub-engine compile; expect ALL CHECKS PASSED
+```
+
+The individual steps, if you need them:
 
 ```bash
 python mara/sim/make_test_vectors.py

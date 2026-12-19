@@ -192,6 +192,36 @@ void UMaraWildlifeSubsystem::BuildFromTables()
 			EventGoodwill.Add(Row->GoodwillReward);
 		}
 	}
+	// Effects, one per event (by row name).
+	EffectTable = S->EventEffects.LoadSynchronous();
+	EffectStorage.assign(Events.size(), MaraEffects::FEffectDef());
+	EventEffects.assign(Events.size(), nullptr);
+	for (int32 I = 0; I < EventNames.Num(); ++I)
+	{
+		const FMaraEventEffectRow* Row =
+			EffectTable ? EffectTable->FindRow<FMaraEventEffectRow>(EventNames[I], TEXT("MaraWildlife"), false) : nullptr;
+		if (!Row)
+		{
+			continue;
+		}
+		MaraEffects::FEffectDef& D = EffectStorage[I];
+		D.RadiusKm = Row->RadiusKm;
+		D.LingerMinutes = Row->LingerMinutes;
+		D.ClosesMask = MaraEffects::ParseSurfaces(TCHAR_TO_ANSI(*Row->ClosesSurfaces));
+		D.SpottingMult = Row->SpottingMult;
+		D.DriveSpeedMult = Row->DriveSpeedMult;
+		D.FaultChanceMult = Row->FaultChanceMult;
+		TArray<FString> Species;
+		Row->AttractSpecies.ParseIntoArray(Species, TEXT("|"));
+		for (const FString& Sp : Species)
+		{
+			D.AttractSpecies.push_back(TCHAR_TO_ANSI(*Sp));
+		}
+		D.AttractWeight = Row->AttractWeight;
+		EventEffects[I] = &EffectStorage[I];  // storage is sized once above, so the pointers stay valid
+	}
+	Zones.clear();
+
 	UE_LOG(LogMaraWildlife, Log, TEXT("%d territories, %d world events, %d areas"), TerritoryNames.Num(),
 	       EventNames.Num(), AreaNames.Num());
 	TodayDay = -1;
@@ -328,6 +358,50 @@ bool UMaraWildlifeSubsystem::CompleteWorldEvent(FName Event, bool bHandledWell)
 	return false;
 }
 
+void UMaraWildlifeSubsystem::RefreshZones()
+{
+	Zones.clear();
+	const UMaraWorldSubsystem* W = WorldSys();
+	if (!W || !W->GetState().bOpenWorld)
+	{
+		return;
+	}
+	const FMaraWorldState& State = W->GetState();
+	std::vector<bool> Open(AreaNames.Num(), false);
+	for (int32 A = 0; A < AreaNames.Num(); ++A)
+	{
+		Open[A] = State.OpenAreas.Contains(AreaNames[A]);
+	}
+	Zones = MaraEffects::ActiveZones((uint32)State.WorldSeed, Events, EventEffects, State.DayIndex, State.Minute,
+	                                 W->GetCurrentRank(), Open, AreaCells);
+}
+
+FMaraWorldEffects UMaraWildlifeSubsystem::GetEffectsAt(const FVector& WorldLocation) const
+{
+	FMaraWorldEffects Out;
+	const FVector2D P = UMaraWorldSubsystem::WorldToGridKm(WorldLocation);
+	const MaraEffects::FResult R = MaraEffects::EffectsAt(Zones, EventEffects, P.X, P.Y);
+	Out.bBlackCottonClosed = (R.ClosedMask & MaraEffects::BlackCotton) != 0;
+	Out.bMinorTracksClosed = (R.ClosedMask & MaraEffects::MinorTrack) != 0;
+	Out.bDriftsClosed = (R.ClosedMask & MaraEffects::Drift) != 0;
+	Out.bOffRoadClosed = (R.ClosedMask & MaraEffects::OffRoad) != 0;
+	Out.SpottingMult = (float)R.SpottingMult;
+	Out.DriveSpeedMult = (float)R.DriveSpeedMult;
+	Out.FaultChanceMult = (float)R.FaultChanceMult;
+	for (const auto& KV : R.Attract)
+	{
+		Out.Attraction.Add(FName(KV.first.c_str()), (float)KV.second);
+	}
+	return Out;
+}
+
+float UMaraWildlifeSubsystem::GetSpottingMultiplierAt(const FVector& WorldLocation) const
+{
+	const UMaraWorldSubsystem* W = WorldSys();
+	const float Fatigue = W ? W->GetSpottingMultiplier() : 1.f;
+	return Fatigue * GetEffectsAt(WorldLocation).SpottingMult;
+}
+
 bool UMaraWildlifeSubsystem::Tick(float DeltaSeconds)
 {
 	const UMaraWorldSubsystem* W = WorldSys();
@@ -336,6 +410,7 @@ bool UMaraWildlifeSubsystem::Tick(float DeltaSeconds)
 		return true;
 	}
 	RefreshToday();
+	RefreshZones();
 	const float Minute = W->GetState().Minute;
 	for (FMaraWorldEventInfo& Info : Today)
 	{

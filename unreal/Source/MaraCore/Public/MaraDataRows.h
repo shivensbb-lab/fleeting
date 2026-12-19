@@ -347,3 +347,24 @@ struct FMaraWorldEventRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") float GoodwillReward = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Event") FString Notes;
 };
+
+/** DT_EventEffects.csv - what each DT_WorldEvents row does to the world (row names match). See MaraEffects.h. */
+USTRUCT(BlueprintType)
+struct FMaraEventEffectRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** Zone radius around the event's spot; 0 = the whole map. Full strength inside 80%, fading to the edge. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Zone") float RadiusKm = 0.f;
+	/** After the event ends, closures and fault chance last this long (wet ground, a burnt patch). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Zone") int32 LingerMinutes = 0;
+	/** "BlackCotton|MinorTrack|Drift|OffRoad" (any of them), or empty. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") FString ClosesSurfaces;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float SpottingMult = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float DriveSpeedMult = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float FaultChanceMult = 1.f;
+	/** DT_Fauna names joined by '|': spawners raise their density near the spot by (1 + AttractWeight). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") FString AttractSpecies;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float AttractWeight = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") FString Notes;
+};
