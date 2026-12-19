@@ -95,6 +95,9 @@ def test_vehicle_tables_are_consistent():
         assert f["PlayerMustGetOut"] in ("0", "1") and f["DrivableAfter"] in ("0", "1"), name
         if float(f["FieldFixMinutes"]) == 0:
             assert f["PlayerMustGetOut"] == "0", name
-    # a 3.5 h drive (~60 km) on rough ground should usually be fault-free but not always
-    per_drive = sum(float(f["BasePer100km"]) * 0.6 for f in faults.values())
-    assert 0.3 < per_drive < 1.0
+    # A dry-season drive (~60 km) should usually be fault-free (about a puncture a week),
+    # while a long-rains drive through mud should go wrong far more often
+    dry = sum(float(f["BasePer100km"]) * 0.6 for f in faults.values())
+    wet = sum(float(f["BasePer100km"]) * float(f["MudMult"]) * 0.6 for f in faults.values())
+    assert 0.05 < dry < 0.3
+    assert wet > 2 * dry
