@@ -17,6 +17,12 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
 - [ ] **Blender** (latest). Not needed today, but get it downloading.
+- [ ] **Optional, for the model gaps: Hunyuan3D 2.1** (Tencent, free, runs on your 5070 Ti; doc 13 §7). Read its
+  licence first (commercial use is fine in the UAE, not covered in the EU/UK/South Korea). Install it from Tencent's
+  official GitHub or Hugging Face page only, in its own Python environment (not the repo's). Shape generation fits in
+  16 GB; skip its PBR texture step (needs ~21 GB) and texture in Blender. ✔ check: generate a wildebeest from a
+  reference photo you're allowed to use and open the .glb in Blender. No accounts needed; Meshy/Tripo/Rodin need
+  sign-ups, so only if you decide to.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 

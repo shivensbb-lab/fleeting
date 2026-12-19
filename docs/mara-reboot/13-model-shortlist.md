@@ -72,12 +72,69 @@ The $135 safari car and anything named after a real maker are **out** (editorial
 | **MetaHuman** (Epic) | **FREE** | The guide, tracker, guests, rangers, other guides | Its licence page needs an Epic sign-in, so we couldn't read it here. Read it yourself in the launcher. Kenyan and Maasai faces made with care (GDD 06 R7) |
 | Clothing (shúkà, beadwork, uniforms) | BUILD | Blender cloth | Cultural review; no real authority's insignia |
 
+## 7. AI model generators: fill the gaps for free (Shiv's idea)
+
+Researched 2026-12-19 from the tools' own pages and model cards plus reviews. **Nothing installed or signed up for.**
+Re-read each licence before using it; several sources disagree, as noted below.
+
+| Tool | Runs | Cost | Licence for a commercial game | Fits the 5070 Ti (16 GB)? | Verdict |
+|---|---|---|---|---|---|
+| **Hunyuan3D 2.1** (Tencent), image → mesh + PBR textures | **Locally**, open weights | **Free** | Tencent Hunyuan 3D Community Licence: commercial use allowed **inside the Territory**, which excludes **the EU, the UK and South Korea** (the UAE is inside). Above 1M monthly users you must ask Tencent for a licence (checked in the 2.0 text, assumed for 2.1). Output files are yours | **Shape: yes** (~10 GB). **PBR texture: no** (~21 GB officially; 29 GB for both). Texture in Blender instead, or try the older Hunyuan3D 2.0 painter (non-PBR, ~16 GB with shape: unverified on his card) | **First choice.** Free, offline, his GPU. If MARA is ever sold in the EU/UK/Korea, the *tool's* licence doesn't cover use there: re-check with a lawyer before selling there |
+| **TRELLIS.2** (Microsoft), image → mesh | Locally | Free | Weights MIT, but its pipeline uses NVIDIA **nvdiffrast/nvdiffrec**, whose licence is **research/evaluation only** (reported by CGWorld; another review says MIT is fine). DINOv3 part: Meta's own licence | **No**: the model card asks for a 24 GB GPU (community wrappers claim less, unverified) | **Skip** until the NVIDIA-library question is settled |
+| **Meshy** (hosted) | Browser | Free tier (monthly credits) | Free-tier outputs are **CC BY 4.0** (credit "Model created with Meshy"), and they're **public** on the free plan. Paid (Pro) = private, no credit | n/a | **Fallback**, and the only free route to a **quadruped auto-rig + walk** plus a 127-clip quadruped animation library listed as free on every plan. But one Meshy help page says free plans can't download Meshy 6/7 models, and the API needs a paid plan. **Needs an account: Shiv's call** |
+| **Tripo** (hosted) | Browser | Free tier | Tripo's own docs and terms say **Tripo keeps the IP of free-tier outputs**; its blog says CC BY. Contradictory | n/a | **Don't use the free tier** for MARA |
+| **Rodin / Hyper3D** (hosted) | Browser | 10 free credits, pay per download | Unclear: no first-party terms found, and reviews disagree on whether the free tier allows commercial use | n/a | **Skip** unless its terms page says otherwise |
+
+**What comes out, and the Blender cleanup it needs** (all generators):
+
+1. **Dense, messy mesh** (often 100k–500k triangles, legs fused to the body, tail and ears merged). Fix:
+   QuadriFlow remesh (built into Blender) or Instant Meshes (free), down to ~8–15k tris for Full LOD; Unreal makes the
+   lower LODs.
+2. **UVs and textures:** re-unwrap the low-poly mesh (Smart UV Project, or seams by hand) and **bake** colour and normal
+   maps from the generated high-poly mesh. Lighting is often painted into the colour: flatten it (de-light) so Lumen
+   lights it properly (`game-visuals` rule: check under the dawn and noon sun, same seed and route).
+3. **No rig, no animation.** Rig with Blender's free **Rigify** quadruped metarig (or Meshy's auto-rig, if Shiv makes an
+   account). The spawner needs idle, walk, lie, eat; hippos and crocs also swim. Re-use clips across similar bodies:
+   the zebra rig and clips drive the wildebeest; a big-cat rig drives cheetah and leopard. **UniRig** (open-source
+   auto-rigger from VAST/Tsinghua, handles animals) is worth a look, but its licence and training-data status weren't
+   confirmed: check before using.
+4. **Species accuracy:** generators guess. Use good **reference images you're allowed to use** (Shiv's own photos,
+   CC0/CC BY photos, or images you made). Never a copyrighted photo or another game's model. Check against field guides
+   (white-bearded wildebeest, Maasai giraffe, black rhino).
+5. **Steam disclosure:** Steam asks games to disclose AI-generated content on the store page. Record which models were
+   generated, with which tool and version, in the credits list.
+
+### Generate vs download
+
+| Species / asset | Plan |
+|---|---|
+| **Wildebeest** (GAP) | **Generate** with Hunyuan3D 2.1 from 3–4 side/front references, clean up, then put it on the zebra's rig and clips |
+| **Hippo** (GAP) | **Generate**, then rig (Rigify quadruped, short legs) and hand-key swim/submerge/yawn. Biggest job of the three |
+| **Cheetah** (GAP) | **Generate**; share a big-cat rig with the leopard. Note: the $6.99 lion pack's rig may fit with retargeting |
+| Topi, gazelles, hartebeest, warthog, birds (later) | **Generate** for Mid LOD first (far-off herds forgive a lot), hero versions later |
+| **Lion** ($6.99) | **Try generating first.** Keep the paid pack as the fallback if the generated lion fails up close (lions are the main sightings and need 12 good clips: the pack already has them). Total spend could drop to **$0** |
+| Elephant, croc, zebra, rhino | **Download** the free CC BY models above (they come rigged or sculpted by hand: better than a generated mesh) |
+| Kifaru LX, camp tents, props | **Download / build** as in §3–4. Generators are weak at clean hard-surface models; at most, use them to block out props |
+| Ground, rocks, trees, grass | Megascans / Poly Haven (§2). Don't generate |
+
+Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE) ·
+[Hunyuan3D 2.1 README (VRAM)](https://huggingface.co/spaces/victor/Hunyuan3D-2.1/blob/main/README.md) ·
+[TRELLIS.2 model card](https://huggingface.co/microsoft/TRELLIS.2-4B/blob/main/README.md) ·
+[CGWorld on TRELLIS.2's NVIDIA dependencies](https://cgworld.jp/flashnews/01-202601-TRELLIS2.html) ·
+[Meshy pricing and licence](https://docs.meshy.ai/en/webapp/pricing) ·
+[Meshy free-plan downloads](https://intercom.help/meshy/en/articles/15696428-what-is-included-on-the-free-plan) ·
+[Meshy quadruped animations](https://www.meshy.ai/animation-library/quadruped) ·
+[Tripo pricing and IP](https://www.tripo3d.ai/product-doc/getting-started/pricing-credits) ·
+[Rodin pricing](https://hyper3d.ai/pricing) · [UniRig](https://github.com/VAST-AI-Research/UniRig)
+
 ## 6. Before using any model (the checklist)
 
 1. **Licence allows a commercial game:** CC0, CC BY, or a Fab/Megascans licence that says so. No NC, ND or editorial.
 2. **Credit it:** add title, author, link and licence to the credits list the day you import it.
-3. **No sign-ups or payments** without Shiv saying so. At most $10 per model, only where the free option failed.
+3. **No sign-ups or payments** without Shiv saying so (that includes Meshy/Tripo/Rodin accounts, §7). At most $10 per model, only where the free option failed.
 4. **Species right for the Mara:** white-bearded wildebeest, plains zebra, Maasai giraffe, black rhino, Nile croc.
 5. **Make it game-ready:** LODs (Unreal can generate them), a rig, the clips the spawner needs (idle, walk, lie, eat;
    swim for water animals).
 6. **Import one, check it in the editor**, then do the rest of that species.
+7. **Generated models (§7):** the tool's licence covers where MARA is used and sold; log tool + version + reference
+   images in the credits list; disclose AI content on Steam.
