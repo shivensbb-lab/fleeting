@@ -95,5 +95,5 @@ When they're installed:
 - **Every animal species gets its own model**, whatever it is, from an ant to a lion: its own mesh and textures,
   never another species' model re-used or re-coloured. Every row in `DT_Fauna` / `DT_SpeciesVisuals` needs one, and any
   species added later (insects included) comes with its own. `test_spawn_sim.py` fails if two rows point at the same
-  Full actor or Mid mesh. (Open question for Shiv: may a skeleton or animation clips be re-used between species
-  as a starting point, as long as each ends up with its own model?)
+  Full actor or Mid mesh. Skeletons and animation clips **may** be shared between species as a
+  starting point (Shiv, 2026-12-19), as long as each species has its own model.

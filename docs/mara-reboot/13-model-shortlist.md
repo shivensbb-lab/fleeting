@@ -99,8 +99,8 @@ Re-read each licence before using it; several sources disagree, as noted below.
    lights it properly (`game-visuals` rule: check under the dawn and noon sun, same seed and route).
 3. **No rig, no animation.** Rig with Blender's free **Rigify** quadruped metarig (or Meshy's auto-rig, if Shiv makes an
    account). The spawner needs idle, walk, lie, eat; hippos and crocs also swim. Re-use clips across similar bodies:
-   each species still gets its **own model**; whether a skeleton or clips may be re-used between species (for example
-   zebra → wildebeest) is an open question for Shiv. **UniRig** (open-source
+   each species still gets its **own model**, but skeletons and clips **may** be shared as a starting point (Shiv,
+   2026-12-19): for example zebra → wildebeest, leopard → cheetah, re-tuned per species. **UniRig** (open-source
    auto-rigger from VAST/Tsinghua, handles animals) is worth a look, but its licence and training-data status weren't
    confirmed: check before using.
 4. **Species accuracy:** generators guess. Use good **reference images you're allowed to use** (Shiv's own photos,
@@ -143,6 +143,12 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 | Paid ≤ $10 fallback | Lion ($6.99, try generating first), Leopard (if ≤ $10) | 2 |
 | **Generate** (Hunyuan3D 2.1, §7) | Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 22 |
 | **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
+
+Shared skeletons (allowed; each species keeps its own model): **horse-type** zebra → wildebeest, topi, hartebeest,
+eland; **antelope** impala → gazelles, waterbuck, dik-dik, klipspringer; **big cat** lion/leopard → cheetah, serval,
+caracal; **dog-type** hyena → wild dog, jackal, bat-eared fox; **primate** baboon → vervet; **bird** one ground-bird
+rig (secretarybird, bustard, crane, hornbill) and one flier (eagle, roller); one-offs: elephant, giraffe, hippo,
+rhino, buffalo, croc, warthog, honey badger.
 
 Lookalikes are still separate models: Thomson's vs Grant's gazelle, topi vs hartebeest, jackal vs bat-eared fox,
 serval vs caracal vs cheetah vs leopard. Small animals ("even an ant") aren't in `DT_Fauna` yet: if Shiv wants them
