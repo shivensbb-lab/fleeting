@@ -330,31 +330,47 @@ def render():
     w("3. **Signature clips**, the stock ones first; the hard ones last, with the generated fallback.")
     w("4. **Fill in the credit list** as files are used.")
     w("")
-    w("## 6. Zebra test run: what's been found")
+    w("## 6. Stock found so far")
     w("")
-    zebra = [c for c in credits if c["Species"] == "PlainsZebra"]
-    picked = [c for c in zebra if c["Status"] in ("Picked", "Backup")]
-    w(f"The first test animal (§5). Found and checked 2026-12-20: licence read on each item's page, view checked by "
-      f"eye on Commons thumbnails (Pexels and Pixabay clips by their page description: check the motion before "
-      f"MoCap). {len(picked)} picked or backup, {len(zebra) - len(picked)} rejected. Logged in "
-      f"`mara/data/reference_credits.csv`, the credit list.")
+    w("Found and checked 2026-12-20: licence read on each item's page (Commons through its API), views checked by "
+      "eye on thumbnails for pictures; clips go by their page description, so watch each before MoCap. **Candidate** "
+      "means the licence is fine but the content still needs a look. Everything is logged in "
+      "`mara/data/reference_credits.csv`, the credit list.")
     w("")
-    w("| Use | Status | Item | Author | Licence | Where |")
-    w("|---|---|---|---|---|---|")
-    for c in zebra:
-        w(f"| {c['Kind']}: {c['Use']} | {c['Status']} | [{c['Title']}]({c['URL']}) | {c['Author']} | "
-          f"{c['Licence']} | {c['Location']} |")
+    all_sa = []
+    for sp, label in (("PlainsZebra", "Plains zebra (the test animal, §5)"), ("Lion", "Lion"),
+                      ("Wildebeest", "Wildebeest"), ("Elephant", "Elephant")):
+        rows = [c for c in credits if c["Species"] == sp]
+        picked = [c for c in rows if c["Status"] in ("Picked", "Backup")]
+        w(f"### {label}")
+        w("")
+        w("| Use | Status | Item | Author | Licence | Where |")
+        w("|---|---|---|---|---|---|")
+        for c in rows:
+            w(f"| {c['Kind']}: {c['Use']} | {c['Status']} | [{c['Title']}]({c['URL']}) | {c['Author']} | "
+              f"{c['Licence']} | {c['Location']} |")
+        w("")
+        covered = {c["Use"].split(" ")[0].split(":")[0] for c in picked if c["Kind"] == "Clip"}
+        fam = next(r for r in beh if r["Name"] == sp)
+        base = next(r for r in sets if r["Name"] == fam["Family"])["BaseClips"].split("|")
+        need = [c for c in base + fam["SpecialClips"].split("|") if c not in covered]
+        need = list(dict.fromkeys(n for n in need if not (n == "GrazeStep" and "Graze" in covered)))
+        cand = sorted({c["Use"] for c in rows if c["Status"] == "Candidate" and c["Kind"] == "Clip"})
+        w(f"**Clips with no picked stock yet:** {', '.join(need)}. " +
+          (f"Candidates to watch first: {', '.join(cand)}. " if cand else "") +
+          "Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** "
+          "and logged as generated." +
+          (" The elephant model is bought ready-made, so these clips are for animation only." if sp == "Elephant" else ""))
+        w("")
+        all_sa += [f"{label.split(' (')[0].lower()} {c['Kind'].lower()} {c['Use'].lower()}"
+                   for c in picked if "-SA" in c["Licence"]]
+    w("**Pexels leads not yet checked** (Pexels blocks automated reads, so open these in a browser and log them if "
+      "the licence and motion are right): zebra 11760740 (herd running from water: Bolt, Canter) and 6168935 "
+      "(drone, running); lion 40581226, 13061900, 31525128, 37551601; wildebeest 40083338, 30026175, 26832320, "
+      "31833459; elephant 30418797, 11760785, 11760786, 11760787, 35023064. Address: `pexels.com/video/<number>/`.")
     w("")
-    covered = {c["Use"].split(" ")[0].split(":")[0] for c in picked if c["Kind"] == "Clip"}
-    zfam = next(r for r in beh if r["Name"] == "PlainsZebra")
-    base = next(r for r in sets if r["Name"] == zfam["Family"])["BaseClips"].split("|")
-    need = [c for c in base + zfam["SpecialClips"].split("|") if c not in covered and c != "GrazeStep"]
-    w("**Clips still to find** (stock first, then generate): " + ", ".join(need) + ". Graze covers GrazeStep. "
-      "The idle and alert clips can come from any of the clips above.")
-    w("")
-    sa = [f"{c['Kind'].lower()} {c['Use'].lower()} ({c['Status'].lower()})" for c in picked if "-SA" in c["Licence"]]
-    w(f"**Notes:** the {len(sa)} share-alike files ({', '.join(sa)}) are fine for a game that isn't sold; replace "
-      "them first if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.")
+    w(f"**Notes:** the {len(all_sa)} share-alike files picked are fine for a game that isn't sold; replace them first "
+      "if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.")
     w("")
     return "\n".join(out) + "\n"
 

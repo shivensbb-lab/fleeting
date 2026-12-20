@@ -226,9 +226,11 @@ Sources: [Open Generative AI README](https://github.com/Anil-matcha/Open-Generat
 3. **Signature clips**, the stock ones first; the hard ones last, with the generated fallback.
 4. **Fill in the credit list** as files are used.
 
-## 6. Zebra test run: what's been found
+## 6. Stock found so far
 
-The first test animal (§5). Found and checked 2026-12-20: licence read on each item's page, view checked by eye on Commons thumbnails (Pexels and Pixabay clips by their page description: check the motion before MoCap). 14 picked or backup, 1 rejected. Logged in `mara/data/reference_credits.csv`, the credit list.
+Found and checked 2026-12-20: licence read on each item's page (Commons through its API), views checked by eye on thumbnails for pictures; clips go by their page description, so watch each before MoCap. **Candidate** means the licence is fine but the content still needs a look. Everything is logged in `mara/data/reference_credits.csv`, the credit list.
+
+### Plains zebra (the test animal, §5)
 
 | Use | Status | Item | Author | Licence | Where |
 |---|---|---|---|---|---|
@@ -247,8 +249,56 @@ The first test animal (§5). Found and checked 2026-12-20: licence read on each 
 | Clip: Drink | Picked | [Plains Zebra coming to drink](https://commons.wikimedia.org/wiki/File:Plains_Zebra_(Equus_quagga_burchellii)_coming_to_drink_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kruger, South Africa |
 | Clip: Graze | Picked | [Zebras at Watering Hole in African Safari](https://www.pexels.com/video/zebras-at-watering-hole-in-african-safari-39120738/) | Magda Ehlers | Pexels License | not stated |
 | Clip: Gallop (herd) | Rejected | [Zebra herd running across the African savanna](https://pixabay.com/videos/zebra-herd-running-african-savanna-365027/) | flutie8211 | Pixabay Content License | not stated |
+| Clip: Idle | Candidate | [2024-06-01 LJUBLJANA ZOO LJUBLJANA - Equus quagga 2.webm](https://commons.wikimedia.org/wiki/File:2024-06-01_LJUBLJANA_ZOO_LJUBLJANA_-_Equus_quagga_2.webm) | NaIzletuSi | CC BY 3.0 | Ljubljana Zoo, Slovenia |
+| Clip: TurnL | Candidate | [2024-06-01 LJUBLJANA ZOO LJUBLJANA - Equus quagga.webm](https://commons.wikimedia.org/wiki/File:2024-06-01_LJUBLJANA_ZOO_LJUBLJANA_-_Equus_quagga.webm) | NaIzletuSi | CC BY 3.0 | Ljubljana Zoo, Slovenia |
+| Clip: Alert | Candidate | [Plains Zebra (Equus quagga burchellii) aroused stallion ....webm](https://commons.wikimedia.org/wiki/File:Plains_Zebra_(Equus_quagga_burchellii)_aroused_stallion_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kruger, South Africa |
 
-**Clips still to find** (stock first, then generate): Idle, IdleLook, Trot, Canter, TurnL, TurnR, LieDown, LieIdle, StandUp, Alert, Bolt, Kick, Struggle, Dead, Bite, Bray, SwimCross, MutualGroom. Graze covers GrazeStep. The idle and alert clips can come from any of the clips above.
+**Clips with no picked stock yet:** Idle, IdleLook, Trot, Canter, TurnL, TurnR, LieDown, LieIdle, StandUp, Alert, Bolt, Kick, Struggle, Dead, Bite, Bray, SwimCross, MutualGroom. Candidates to watch first: Alert, Idle, TurnL. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated.
 
-**Notes:** the 4 share-alike files (picture 3/4 front-left (backup), picture plain side (backup), picture front (picked), clip drink (picked)) are fine for a game that isn't sold; replace them first if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.
+### Lion
+
+| Use | Status | Item | Author | Licence | Where |
+|---|---|---|---|---|---|
+| Picture: Plain side | Picked | [Panthera leo melanochaita - Skjold Søndergaard - 464535708.jpeg](https://commons.wikimedia.org/wiki/File:Panthera_leo_melanochaita_-_Skjold_S%C3%B8ndergaard_-_464535708.jpeg) | Skjold Søndergaard | CC BY 4.0 | Botswana |
+| Picture: Pose: lying (sphinx) | Picked | [Lioness Watchful Luangwa Zambia Jul23 A7C 06316.jpg](https://commons.wikimedia.org/wiki/File:Lioness_Watchful_Luangwa_Zambia_Jul23_A7C_06316.jpg) | Timothy A. Gonsalves | CC BY-SA 4.0 | South Luangwa, Zambia |
+| Picture: Pose: lying (side) | Backup | [African Lion (Panthera leo melanochaita (45537933232).jpg](https://commons.wikimedia.org/wiki/File:African_Lion_(Panthera_leo_melanochaita_(45537933232).jpg) | Gregory Smith | CC BY-SA 2.0 | Botswana |
+| Clip: Walk | Picked | [Lions in the wild.webm](https://commons.wikimedia.org/wiki/File:Lions_in_the_wild.webm) | unknown (CC0 on Commons) | CC0 | not stated |
+| Clip: Walk | Backup | [Lions (Panthera leo) on the move ....webm](https://commons.wikimedia.org/wiki/File:Lions_(Panthera_leo)_on_the_move_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kruger, South Africa |
+| Clip: Sleep | Picked | [Lions (Panthera leo) pride sleeping ....webm](https://commons.wikimedia.org/wiki/File:Lions_(Panthera_leo)_pride_sleeping_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kgalagadi, South Africa |
+| Clip: Feed | Candidate | [Lion kill, Madikwe (53506362029).webm](https://commons.wikimedia.org/wiki/File:Lion_kill,_Madikwe_(53506362029).webm) | flowcomm (Flickr) | CC BY 2.0 | Madikwe, South Africa |
+| Clip: Groom | Candidate | [Social grooming lions.ogv](https://commons.wikimedia.org/wiki/File:Social_grooming_lions.ogv) | NJR ZA | CC BY-SA 3.0 | Rietvlei, South Africa |
+| Clip: Mount | Candidate | [Lions (Panthera leo) pair after mating ....webm](https://commons.wikimedia.org/wiki/File:Lions_(Panthera_leo)_pair_after_mating_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kgalagadi, South Africa |
+| Clip: Idle | Candidate | [MVI 3429.webm](https://commons.wikimedia.org/wiki/File:MVI_3429.webm) | not stated on the file page | CC BY-SA 2.0 | Masai Mara, Kenya |
+
+**Clips with no picked stock yet:** Idle, Sit, LieSternal, LieSide, Yawn, Groom, Trot, Gallop, Stalk, Crouch, Pounce, Grapple, Feed, Drink, Snarl, TurnL, TurnR, Roar, Mount, CubCarry, DragKill. Candidates to watch first: Feed, Groom, Idle, Mount. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated.
+
+### Wildebeest
+
+| Use | Status | Item | Author | Licence | Where |
+|---|---|---|---|---|---|
+| Picture: Plain side | Picked | [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Serengeti.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Serengeti.jpg) | Charles J. Sharp | CC BY-SA 4.0 | Serengeti, Tanzania |
+| Picture: Pose: river leap | Picked | [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2f jumping.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_2f_jumping.jpg) | Charles J. Sharp | CC BY-SA 4.0 | Mara River |
+| Picture: Crossing layout | Picked | [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 1b.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_1b.jpg) | Charles J. Sharp | CC BY-SA 4.0 | Mara River |
+| Picture: Crossing: crocodile | Picked | [Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 1d crocodile attacks.jpg](https://commons.wikimedia.org/wiki/File:Western_white-bearded_wildebeest_(Connochaetes_taurinus_mearnsi)_Mara_River_crossing_1d_crocodile_attacks.jpg) | Charles J. Sharp | CC BY-SA 4.0 | Mara River |
+
+**Clips with no picked stock yet:** Idle, IdleLook, Walk, Trot, Canter, Gallop, TurnL, TurnR, Graze, GrazeStep, Drink, LieDown, LieIdle, StandUp, Alert, Bolt, Kick, Roll, Struggle, Dead, Buck, HeadToss, RiverLeap, SwimCross, Calve. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated.
+
+### Elephant
+
+| Use | Status | Item | Author | Licence | Where |
+|---|---|---|---|---|---|
+| Clip: Walk | Picked | [Elephants at Naibosho Conservancy, Kenya.webm](https://commons.wikimedia.org/wiki/File:Elephants_at_Naibosho_Conservancy,_Kenya.webm) | Regina Hart | CC BY 2.0 | Mara Naboisho Conservancy, Kenya |
+| Clip: Walk | Backup | [African bush elephants (Loxodonta africana).webm](https://commons.wikimedia.org/wiki/File:African_bush_elephants_(Loxodonta_africana).webm) | Paul Keller | CC BY 2.0 | not stated |
+| Clip: Graze | Picked | [Elephants Grazing in Ngorongoro.webm](https://commons.wikimedia.org/wiki/File:Elephants_Grazing_in_Ngorongoro.webm) | Eric Kilby | CC BY-SA 2.0 | Ngorongoro, Tanzania |
+| Clip: Alert | Picked | [Savanna Elephant (Loxodonta africana) big bull coming a little too close ....webm](https://commons.wikimedia.org/wiki/File:Savanna_Elephant_(Loxodonta_africana)_big_bull_coming_a_little_too_close_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kruger, South Africa |
+| Clip: Drink | Backup | [Elephant drinking water - KNP - 001.ogv](https://commons.wikimedia.org/wiki/File:Elephant_drinking_water_-_KNP_-_001.ogv) | NJR ZA | CC BY-SA 3.0 | Kruger, South Africa |
+| Clip: MudWallow | Candidate | [African elephants (Loxodonta africana) splashing.webm](https://commons.wikimedia.org/wiki/File:African_elephants_(Loxodonta_africana)_splashing.webm) | Kent Wang | CC BY-SA 2.0 | Kruger, South Africa |
+| Clip: LieDown | Candidate | [A young African elephant resting.webm](https://commons.wikimedia.org/wiki/File:A_young_African_elephant_resting.webm) | Regina Hart | CC BY 2.0 | not stated |
+| Clip: Trumpet | Candidate | [African elephant (Loxodonta africana) rumbling.webm](https://commons.wikimedia.org/wiki/File:African_elephant_(Loxodonta_africana)_rumbling.webm) | Kent Wang | CC BY-SA 2.0 | Kruger, South Africa |
+
+**Clips with no picked stock yet:** Idle, FastWalk, TurnL, TurnR, Browse, LieDown, StandUp, EarFlap, TrunkSwing, DustBath, MudWallow, Trumpet, ShakeHead, PushTree, Suckle. Candidates to watch first: LieDown, MudWallow, Trumpet. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated. The elephant model is bought ready-made, so these clips are for animation only.
+
+**Pexels leads not yet checked** (Pexels blocks automated reads, so open these in a browser and log them if the licence and motion are right): zebra 11760740 (herd running from water: Bolt, Canter) and 6168935 (drone, running); lion 40581226, 13061900, 31525128, 37551601; wildebeest 40083338, 30026175, 26832320, 31833459; elephant 30418797, 11760785, 11760786, 11760787, 35023064. Address: `pexels.com/video/<number>/`.
+
+**Notes:** the 15 share-alike files picked are fine for a game that isn't sold; replace them first if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.
 
