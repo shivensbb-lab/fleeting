@@ -8,6 +8,7 @@ Branch `claude/quirky-brown-yqeldd`; stage upload files on `yt-upload-tmp` (scra
 - Never imply official status. No leaks, exploits, sexual content, slurs, animal cruelty, story spoilers or cutscenes. No VTubers, no tiny facecams.
 - Credit every clip (on screen and in the description). A removal request from a streamer or the user: make the video private the same day and log it in `takedowns.md`.
 - Never post the same source clip twice (`posted.jsonl` is the ledger; check `source_url` before cutting).
+- Skip any moment other channels have already posted (user rule, Dec 20: U-035/U-036 stalled at 0-2 views after 3 channels posted the same moments 2-5 days earlier). Before queuing, and again right before posting, run 2-3 searches with no API quota: `yt-dlp --flat-playlist --print "%(channel)s | %(title)s | %(duration)s" "ytsearch15:<streamer> gta 6 <what happens>"` plus one without the streamer name. Skip the clip if another channel has a short or video of that moment. A multi-streamer compilation that only names the streamer is not enough to skip, but log it. Prefer clips under 24 h old: older moments are more likely already up.
 - At most one post per run, at least 2.5 h apart. No post within 2 h of a profile edit.
 - API keys stay in env vars, never printed.
 
