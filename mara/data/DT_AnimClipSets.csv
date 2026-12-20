@@ -1,0 +1,16 @@
+Name,BaseClips,FootageForMoCap
+horse_type,Idle|IdleLook|Walk|Trot|Canter|Gallop|TurnL|TurnR|Graze|GrazeStep|Drink|LieDown|LieIdle|StandUp|Alert|Bolt|Kick|Roll|Struggle|Dead,"Wildlife video of zebra or wildebeest from the side, walking and galloping"
+antelope,Idle|Alert|Walk|Trot|Gallop|TurnL|TurnR|Graze|Browse|Drink|LieDown|LieIdle|StandUp|Bolt|Struggle|Dead,"Impala or gazelle video, side view, including leaps"
+big_cat,Idle|Sit|LieSternal|LieSide|Sleep|Yawn|Groom|Walk|Trot|Gallop|Stalk|Crouch|Pounce|Grapple|Feed|Drink|Snarl|TurnL|TurnR,Lion walking and lying video; cheetah sprint footage separately
+dog_type,Idle|Sit|Lie|Walk|Trot|Lope|Gallop|Sniff|Feed|Drink|Snap|TurnL|TurnR,"Hyena or wild dog trotting, side view"
+primate,Idle|Sit|Walk|Run|Climb|Forage|Groom|Threat|TurnL|TurnR,Baboon walking on all fours and sitting; hands need clean views
+ground_bird,Idle|Walk|Run|Peck|Preen|Alert|TakeOff|Flap|Glide|Land,"Crane or bustard walking, side view, and take-off"
+flier,Perch|Preen|LookAround|TakeOff|Flap|Glide|Soar|Land,Eagle or roller take-off and landing; soaring can be procedural
+elephant,Idle|Walk|FastWalk|TurnL|TurnR|Graze|Browse|Drink|Alert|LieDown|StandUp,"Elephant walking side view, drinking, ears and trunk visible"
+giraffe,Idle|Pace|Gallop|TurnL|TurnR|Browse|Alert|LieDown|StandUp,Giraffe pacing and galloping side view
+hippo,Idle|Walk|Run|Graze|Swim|Alert|LieDown|StandUp,Hippo walking on land at dusk; underwater walk can be procedural
+rhino,Idle|Walk|Trot|Gallop|TurnL|TurnR|Browse|Alert|Wallow|LieDown|StandUp|Charge,Black rhino trotting and turning
+buffalo,Idle|Walk|Trot|Gallop|TurnL|TurnR|Graze|Alert|LieDown|StandUp|Charge,Buffalo herd walking and stampede
+warthog,Idle|Walk|Trot|Run|TurnL|TurnR|Alert|LieDown|StandUp,Warthog trotting with tail up
+honey_badger,Idle|Walk|Trot|Run|TurnL|TurnR|Sniff,Honey badger trotting and digging
+crocodile,Idle|Bask|BellyCrawl|HighWalk|Gallop|Swim|Submerge|Lunge|Feed,Crocodile high-walk and slide-in footage

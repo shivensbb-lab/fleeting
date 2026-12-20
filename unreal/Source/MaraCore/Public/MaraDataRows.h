@@ -47,6 +47,17 @@ enum class EMaraActivityPattern : uint8
 	Cathemeral
 };
 
+UENUM(BlueprintType)
+enum class EMaraAnimalReaction : uint8
+{
+	Ignore,
+	Watch,
+	MoveOff,
+	Flee,
+	MockCharge,
+	Charge
+};
+
 /** DT_Fauna.csv - one row per species. Distances in metres; values are tuning starting points. */
 USTRUCT(BlueprintType)
 struct FMaraFaunaRow : public FTableRowBase
@@ -387,4 +398,50 @@ struct FMaraSpeciesVisualRow : public FTableRowBase
 	/** Out to 2 km: a static mesh with baked vertex animation (AnimToTexture), drawn as instances. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual") TSoftObjectPtr<UStaticMesh> MidMesh;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Visual") FString Notes;
+};
+
+/** DT_SpeciesBehaviour.csv - how each species moves and reacts (doc 15, written from this table). Speeds in m/s.
+ *  Row name = DT_Fauna name. WalkMps must equal DT_SpeciesVisuals.WalkSpeedMps (checked by test_behaviour_sheets). */
+USTRUCT(BlueprintType)
+struct FMaraSpeciesBehaviourRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** Skeleton family (mara/tools/blender/rig_families.json); its base clips are in DT_AnimClipSets. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Body") FName Family;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Body") float ShoulderHeight_m = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Body") float BodyLength_m = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Body") float Mass_kg = 50.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") float WalkMps = 1.2f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") float TrotMps = 3.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") float RunMps = 8.f;
+	/** Short burst only (a hunt or an escape). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") float SprintMps = 12.f;
+	/** 0 = doesn't fly. Perched fliers have all ground speeds at 0. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") float FlyMps = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speed") FString Gaits;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Social") FName Social;
+	/** Inside DT_Fauna.FlightDistanceVehicle_m. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Reaction") EMaraAnimalReaction VehicleReaction = EMaraAnimalReaction::Watch;
+	/** Inside DT_Fauna.AlertDistanceOnFoot_m. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Reaction") EMaraAnimalReaction FootReaction = EMaraAnimalReaction::Flee;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feeding") FName Diet;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feeding") FName HuntStyle;
+	/** Signature clips on top of the family's base set. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation") FString SpecialClips;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Notes") FString Movement;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Notes") FString Reactions;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Notes") FString Feeding;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Notes") FString AnimatorNotes;
+};
+
+/** DT_AnimClipSets.csv - base animation clips per skeleton family (row name = family). Shared and retargeted. */
+USTRUCT(BlueprintType)
+struct FMaraAnimClipSetRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation") FString BaseClips;
+	/** What video to feed the motion generator (doc 13 §15). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation") FString FootageForMoCap;
 };

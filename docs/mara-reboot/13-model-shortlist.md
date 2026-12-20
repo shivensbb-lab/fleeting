@@ -393,6 +393,8 @@ Sources: [TRELLIS repo](https://github.com/microsoft/TRELLIS) · [TRELLIS.2-4B c
 won't run on his PC, the fallback is **Animal Animator**, a free Blender add-on that makes walk/run cycles on Rigify
 rigs. Nothing paid, nothing hand-keyed by Claude.
 
+**Which clips, per species and family, and what footage to feed it:** doc 15 (animal behaviour sheets).
+
 | Step | Who/what | Status |
 |---|---|---|
 | Skeleton per family | `rig_animal.py` (Rigify) | **Built and tested** |
