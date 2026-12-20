@@ -2,8 +2,9 @@
 
     python3 mara/sim/reference_plan.py      # rewrite docs/mara-reboot/18-reference-pictures-and-footage.md
 
-Shiv's call (2026-12-20): free stock pictures and footage first, from sources whose licence allows commercial use in
-a game; only where stock can't be found, generate locally on his PC with open models cleared for commercial use. Pictures feed the image-to-3D generator (TRELLIS first, Hunyuan3D 2.1
+Shiv's calls (2026-12-20): free stock pictures and footage first; only where stock can't be found, generate locally
+on his PC with Open Generative AI (Wan, MiniMax). He isn't selling the game, so non-commercial licences are fine (that
+changes if he ever sells it). Pictures feed the image-to-3D generator (TRELLIS first, Hunyuan3D 2.1
 fallback: doc 13 §14) for the 34 species that aren't bought ready-made. Footage feeds MoCapAnything (doc 13 §15) for
 each skeleton family's base clips and each species' signature clips (doc 15). test_reference_plan.py checks every
 species and clip is covered and the doc is fresh.
@@ -110,7 +111,7 @@ ADDITIVE = {
     "Twitter", "ChirpCall", "KneeClick", "Ossicone", "Yawn", "Gape", "PerchScan", "Listen", "NoseUp", "Submerge",
     "Surface", "TipToeStand", "SentinelSit", "DenRest", "MoundStand", "MoundLookout", "TreeRest", "ShakeHead",
 }
-# Species whose clean, commercially usable photos are likely scarce (a guess to check while searching): expect the
+# Species whose clean, usable photos are likely scarce (a guess to check while searching): expect the
 # generated-picture fallback for these.
 SCARCE_PICTURES = {"Topi", "Hartebeest", "Klipspringer", "Caracal", "BatEaredFox", "HoneyBadger", "GroundHornbill"}
 
@@ -140,17 +141,16 @@ SOURCES = [
     # (source, what, licence, how to use it)
     ("Shiv's own photos and video", "pictures, footage", "his own", "the best source: any safari trip or zoo visit "
      "counts"),
-    ("Pexels", "pictures, footage", "Pexels License: free for commercial use, no credit needed, may be modified",
+    ("Pexels", "pictures, footage", "Pexels License: free, no credit needed, may be modified",
      "can't resell the files as they are; fine as model and motion reference"),
-    ("Pixabay", "pictures, footage", "Pixabay Content License: free for commercial use, no credit needed, may be "
-     "modified", "same; skip anything marked AI-generated"),
-    ("Unsplash", "pictures", "Unsplash License: free for commercial use, no credit needed", "pictures only"),
-    ("Wikimedia Commons", "pictures, footage", "per file: use only CC0, public domain or CC BY",
-     "credit CC BY files; skip CC BY-SA (share-alike), NC and ND"),
-    ("iNaturalist", "pictures", "per photo: use only CC0 or CC BY (the site's default, CC BY-NC, is out)",
-     "good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence"),
-    ("Flickr", "pictures, some video", "per file: filter 'commercial use allowed', then check the file",
-     "credit CC BY files"),
+    ("Pixabay", "pictures, footage", "Pixabay Content License: free, no credit needed, may be modified", "same; skip anything marked AI-generated"),
+    ("Unsplash", "pictures", "Unsplash License: free, no credit needed", "pictures only"),
+    ("Wikimedia Commons", "pictures, footage", "per file: CC0, public domain, CC BY or CC BY-NC",
+     "credit CC BY / BY-NC files; skip ND and, where you can, SA (see rules)"),
+    ("iNaturalist", "pictures", "per photo: CC0, CC BY or CC BY-NC (the site's default)",
+     "the biggest pool; good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence"),
+    ("Flickr", "pictures, some video", "per file: filter to Creative Commons, then check the file",
+     "credit CC files"),
 ]
 
 
@@ -170,9 +170,12 @@ def render():
     w("# 18: Reference pictures and footage for the animals")
     w("")
     w("What to feed the 3D generator and the animator so every animal starts from the right picture and the right "
-      "motion. **Shiv's call (2026-12-20): free stock pictures and footage first,** from sources whose licence allows "
-      "commercial use in a game. **Only where stock can't be found**, generate the picture or clip locally on his "
-      "PC with open models cleared for commercial use (§4).")
+      "motion. **Shiv's calls (2026-12-20): free stock pictures and footage first. Only where stock can't be found, "
+      "generate** the picture or clip on his PC with **Open Generative AI** (Wan, MiniMax; §4).")
+    w("")
+    w("**Licences:** Shiv isn't selling MARA, so non-commercial (NC) licences are fine for pictures, footage and "
+      "models. **If he ever sells it, or earns from it, re-check every file and model in the credit list first:** "
+      "NC files and NC models would then have to be replaced.")
     w("")
     w("- **Pictures** go to image-to-3D: TRELLIS first, Hunyuan3D 2.1 if TRELLIS won't run (doc 13 §14).")
     w("- **Footage** goes to MoCapAnything (doc 13 §15).")
@@ -186,7 +189,7 @@ def render():
       f"fallback), {len(by_src['Additive'])} small additive layers that need no footage. Pictures: expect the "
       f"generated fallback for {len(SCARCE_PICTURES)} species.")
     w("")
-    w("## 1. Where to look (free, commercial use allowed)")
+    w("## 1. Where to look (free)")
     w("")
     w("| Source | For | Licence | Notes |")
     w("|---|---|---|---|")
@@ -196,9 +199,13 @@ def render():
     w("Rules:")
     w("- **Check the licence on each file, not just the site.** Sites that mix licences (Commons, iNaturalist, "
       "Flickr) need a per-file check.")
-    w("- **Not allowed:** anything non-commercial (NC), no-derivatives (ND), share-alike (SA), unclear, "
-      "\"editorial use only\", YouTube or other rips, and AI-generated stock (we generate our own only as the "
-      "fallback, with models we know are cleared).")
+    w("- **Fine for a game that isn't sold:** CC0, public domain, CC BY, CC BY-NC, and the Pexels, Pixabay and "
+      "Unsplash licences.")
+    w("- **Not allowed:** no-derivatives (ND: a model or motion made from it is a derivative), unclear licences, "
+      "\"editorial use only\", YouTube or other rips, and AI-generated stock (ours is generated only as the "
+      "fallback, so we know where it came from).")
+    w("- **Share-alike (SA) only if nothing else works:** a model or motion made from it may have to be shared under "
+      "the same licence.")
     w("- **Keep a credit list**: file, author, licence and link for every file used, even where no credit is "
       "required. It's the proof the file was allowed, and the CC BY ones go in the game's credits.")
     w("- **Nothing is bought.** Paid stock footage is out unless Shiv decides otherwise.")
@@ -225,7 +232,7 @@ def render():
     w("**Search tip:** search by the exact name below plus \"side\" or \"standing\" (e.g. \"Masai giraffe "
       "standing side\"), and on iNaturalist pick the species page and filter photos to CC0 / CC BY.")
     w("")
-    w("**Source:** *stock* = expect to find usable stock photos; *stock, likely generate* = clean commercial photos are "
+    w("**Source:** *stock* = expect to find usable stock photos; *stock, likely generate* = clean usable photos are "
       "probably scarce, so expect the generated fallback (§4). Both start with a stock search.")
     w("")
     w("| Species | Skeleton | Size (shoulder, length) | Must show | Male and female? | Source |")
@@ -282,30 +289,42 @@ def render():
         if cs:
             w(f"- **{cname(n)}:** " + ", ".join(cs))
     w("")
-    w("## 4. Fallback: generate locally (only where stock can't be found)")
+    w("## 4. Fallback: Open Generative AI (only where stock can't be found)")
     w("")
-    w("Open models running in ComfyUI on Shiv's PC, licences that allow commercial use, no paid APIs (CLAUDE.md).")
+    w("Shiv's app for this is **Open Generative AI** (open source, MIT), with **Wan** and **MiniMax** models. "
+      "How to use it here:")
     w("")
-    w("| Job | Tool | Licence | On the RTX 5070 Ti (16 GB) |")
+    w("- **Local mode only.** The app's default is cloud models through Muapi.ai, which takes credits and an "
+      "account. That breaks two rules: no paid APIs, and nothing signed up for or bought. Use the desktop app's "
+      "local generation instead.")
+    w("- **Pictures:** the desktop app's local engine runs SDXL (and SD 1.5, Z-Image). Wan2GP (below) adds more "
+      "image models.")
+    w("- **Clips:** **Wan 2.2 image-to-video**, through a Wan2GP server on his own PC that the app points at. "
+      "Start from the species' reference picture so the animal matches its model.")
+    w("- **MiniMax: check it runs locally.** In the app, MiniMax looks like a cloud model reached through Muapi "
+      "(that's what the project's README suggests). If his copy only reaches it through the cloud, skip it and use "
+      "Wan. If it truly runs on his GPU, it's fine.")
+    w("- **VRAM:** Wan2GP is made for consumer GPUs; whether a given Wan 2.2 model fits his 16 GB card at the "
+      "length needed is to be checked on the card.")
+    w("")
+    w("| Job | In Open Generative AI | Runs where | Licence (game not sold) |")
     w("|---|---|---|---|")
-    w("| Picture | **SDXL 1.0** | CreativeML Open RAIL++-M: commercial use allowed, with its use rules | Runs "
-      "comfortably |")
-    w("| Picture (alternative) | **FLUX.1 [schnell]** | Apache 2.0 | Runs with fp8 weights (to check) |")
-    w("| Not allowed | FLUX.1 [dev] | Non-commercial | Don't use |")
-    w("| Keeping proportions | ControlNet (depth or canny) from a grey stand-in posed in Blender at the species' size "
-      "(doc 17 §4) | Check each ControlNet model's licence | Runs |")
-    w("| Clip | **Wan 2.2** (or 2.1) image-to-video, starting from the species' reference picture | Apache 2.0 | The "
-      "5B model with ComfyUI's offloading should fit 16 GB; to verify on his card |")
+    w("| Picture | SDXL (local engine) | His PC | Fine |")
+    w("| Clip | Wan 2.2 image-to-video (Wan2GP) | His PC | Fine (Apache 2.0) |")
+    w("| Clip | MiniMax | Check: cloud via Muapi means credits | Fine if local; skip if cloud |")
     w("")
-    w("- **Fine-tunes and LoRAs carry their own licences:** use one only if it allows commercial use.")
-    w("- **Picture prompt** (SDXL): `full body photo of a single adult <species>, <must show>, standing, side-on "
+    w("**Checks (generated pictures and clips get these wrong often):**")
+    w("- **Picture prompt**: `full body photo of a single adult <species>, <must show>, standing, side-on "
       "three-quarter view, plain light grey background, soft even light, sharp focus, wildlife field guide plate`. "
       "Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.")
-    w("- **Check every generated picture** against the species' markings and the scale sheet; generated animals "
-      "often get legs, horns and markings wrong.")
+    w("- **Check every generated picture** against the species' markings and the scale sheet: legs, horns, ears, "
+      "markings.")
     w("- **Check every generated clip frame by frame** before MoCap: legs don't merge or swap, feet don't slide, "
       "the footfall order matches the behaviour sheet. Then check the motion on the rig by eye.")
-    w("- **Mark generated files** in the credit list as generated, with the model and its licence.")
+    w("- **Mark generated files** in the credit list as generated, with the app, model and licence.")
+    w("")
+    w("Sources: [Open Generative AI README](https://github.com/Anil-matcha/Open-Generative-AI) · "
+      "[releases](https://github.com/anil-matcha/Open-Generative-AI/releases) (checked 2026-12-20).")
     w("")
     w("## 5. Order of work on Shiv's PC")
     w("")

@@ -1,6 +1,8 @@
 # 18: Reference pictures and footage for the animals
 
-What to feed the 3D generator and the animator so every animal starts from the right picture and the right motion. **Shiv's call (2026-12-20): free stock pictures and footage first,** from sources whose licence allows commercial use in a game. **Only where stock can't be found**, generate the picture or clip locally on his PC with open models cleared for commercial use (§4).
+What to feed the 3D generator and the animator so every animal starts from the right picture and the right motion. **Shiv's calls (2026-12-20): free stock pictures and footage first. Only where stock can't be found, generate** the picture or clip on his PC with **Open Generative AI** (Wan, MiniMax; §4).
+
+**Licences:** Shiv isn't selling MARA, so non-commercial (NC) licences are fine for pictures, footage and models. **If he ever sells it, or earns from it, re-check every file and model in the credit list first:** NC files and NC models would then have to be replaced.
 
 - **Pictures** go to image-to-3D: TRELLIS first, Hunyuan3D 2.1 if TRELLIS won't run (doc 13 §14).
 - **Footage** goes to MoCapAnything (doc 13 §15).
@@ -9,21 +11,23 @@ Written by `mara/sim/reference_plan.py` from `DT_SpeciesBehaviour`, `DT_AnimClip
 
 **In numbers:** 34 species need pictures (8 of them twice, male and female); 15 skeleton families need base-clip footage; 112 signature clips: 56 common on stock footage, 26 hard to find (expect the generated fallback), 30 small additive layers that need no footage. Pictures: expect the generated fallback for 7 species.
 
-## 1. Where to look (free, commercial use allowed)
+## 1. Where to look (free)
 
 | Source | For | Licence | Notes |
 |---|---|---|---|
 | Shiv's own photos and video | pictures, footage | his own | the best source: any safari trip or zoo visit counts |
-| Pexels | pictures, footage | Pexels License: free for commercial use, no credit needed, may be modified | can't resell the files as they are; fine as model and motion reference |
-| Pixabay | pictures, footage | Pixabay Content License: free for commercial use, no credit needed, may be modified | same; skip anything marked AI-generated |
-| Unsplash | pictures | Unsplash License: free for commercial use, no credit needed | pictures only |
-| Wikimedia Commons | pictures, footage | per file: use only CC0, public domain or CC BY | credit CC BY files; skip CC BY-SA (share-alike), NC and ND |
-| iNaturalist | pictures | per photo: use only CC0 or CC BY (the site's default, CC BY-NC, is out) | good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence |
-| Flickr | pictures, some video | per file: filter 'commercial use allowed', then check the file | credit CC BY files |
+| Pexels | pictures, footage | Pexels License: free, no credit needed, may be modified | can't resell the files as they are; fine as model and motion reference |
+| Pixabay | pictures, footage | Pixabay Content License: free, no credit needed, may be modified | same; skip anything marked AI-generated |
+| Unsplash | pictures | Unsplash License: free, no credit needed | pictures only |
+| Wikimedia Commons | pictures, footage | per file: CC0, public domain, CC BY or CC BY-NC | credit CC BY / BY-NC files; skip ND and, where you can, SA (see rules) |
+| iNaturalist | pictures | per photo: CC0, CC BY or CC BY-NC (the site's default) | the biggest pool; good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence |
+| Flickr | pictures, some video | per file: filter to Creative Commons, then check the file | credit CC files |
 
 Rules:
 - **Check the licence on each file, not just the site.** Sites that mix licences (Commons, iNaturalist, Flickr) need a per-file check.
-- **Not allowed:** anything non-commercial (NC), no-derivatives (ND), share-alike (SA), unclear, "editorial use only", YouTube or other rips, and AI-generated stock (we generate our own only as the fallback, with models we know are cleared).
+- **Fine for a game that isn't sold:** CC0, public domain, CC BY, CC BY-NC, and the Pexels, Pixabay and Unsplash licences.
+- **Not allowed:** no-derivatives (ND: a model or motion made from it is a derivative), unclear licences, "editorial use only", YouTube or other rips, and AI-generated stock (ours is generated only as the fallback, so we know where it came from).
+- **Share-alike (SA) only if nothing else works:** a model or motion made from it may have to be shared under the same licence.
 - **Keep a credit list**: file, author, licence and link for every file used, even where no credit is required. It's the proof the file was allowed, and the CC BY ones go in the game's credits.
 - **Nothing is bought.** Paid stock footage is out unless Shiv decides otherwise.
 - The 3D generator and MoCapAnything only read a file to make our model or motion; nothing is trained on it.
@@ -47,7 +51,7 @@ Rules:
 
 **Search tip:** search by the exact name below plus "side" or "standing" (e.g. "Masai giraffe standing side"), and on iNaturalist pick the species page and filter photos to CC0 / CC BY.
 
-**Source:** *stock* = expect to find usable stock photos; *stock, likely generate* = clean commercial photos are probably scarce, so expect the generated fallback (§4). Both start with a stock search.
+**Source:** *stock* = expect to find usable stock photos; *stock, likely generate* = clean usable photos are probably scarce, so expect the generated fallback (§4). Both start with a stock search.
 
 | Species | Skeleton | Size (shoulder, length) | Must show | Male and female? | Source |
 |---|---|---|---|---|---|
@@ -194,23 +198,29 @@ Small motions (ears, tail, jaw, a pose on a mound or in a tree) made as an addit
 - **Secretarybird:** CrestRaise
 - **Lilac-breasted roller:** PerchScan
 
-## 4. Fallback: generate locally (only where stock can't be found)
+## 4. Fallback: Open Generative AI (only where stock can't be found)
 
-Open models running in ComfyUI on Shiv's PC, licences that allow commercial use, no paid APIs (CLAUDE.md).
+Shiv's app for this is **Open Generative AI** (open source, MIT), with **Wan** and **MiniMax** models. How to use it here:
 
-| Job | Tool | Licence | On the RTX 5070 Ti (16 GB) |
+- **Local mode only.** The app's default is cloud models through Muapi.ai, which takes credits and an account. That breaks two rules: no paid APIs, and nothing signed up for or bought. Use the desktop app's local generation instead.
+- **Pictures:** the desktop app's local engine runs SDXL (and SD 1.5, Z-Image). Wan2GP (below) adds more image models.
+- **Clips:** **Wan 2.2 image-to-video**, through a Wan2GP server on his own PC that the app points at. Start from the species' reference picture so the animal matches its model.
+- **MiniMax: check it runs locally.** In the app, MiniMax looks like a cloud model reached through Muapi (that's what the project's README suggests). If his copy only reaches it through the cloud, skip it and use Wan. If it truly runs on his GPU, it's fine.
+- **VRAM:** Wan2GP is made for consumer GPUs; whether a given Wan 2.2 model fits his 16 GB card at the length needed is to be checked on the card.
+
+| Job | In Open Generative AI | Runs where | Licence (game not sold) |
 |---|---|---|---|
-| Picture | **SDXL 1.0** | CreativeML Open RAIL++-M: commercial use allowed, with its use rules | Runs comfortably |
-| Picture (alternative) | **FLUX.1 [schnell]** | Apache 2.0 | Runs with fp8 weights (to check) |
-| Not allowed | FLUX.1 [dev] | Non-commercial | Don't use |
-| Keeping proportions | ControlNet (depth or canny) from a grey stand-in posed in Blender at the species' size (doc 17 §4) | Check each ControlNet model's licence | Runs |
-| Clip | **Wan 2.2** (or 2.1) image-to-video, starting from the species' reference picture | Apache 2.0 | The 5B model with ComfyUI's offloading should fit 16 GB; to verify on his card |
+| Picture | SDXL (local engine) | His PC | Fine |
+| Clip | Wan 2.2 image-to-video (Wan2GP) | His PC | Fine (Apache 2.0) |
+| Clip | MiniMax | Check: cloud via Muapi means credits | Fine if local; skip if cloud |
 
-- **Fine-tunes and LoRAs carry their own licences:** use one only if it allows commercial use.
-- **Picture prompt** (SDXL): `full body photo of a single adult <species>, <must show>, standing, side-on three-quarter view, plain light grey background, soft even light, sharp focus, wildlife field guide plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.
-- **Check every generated picture** against the species' markings and the scale sheet; generated animals often get legs, horns and markings wrong.
+**Checks (generated pictures and clips get these wrong often):**
+- **Picture prompt**: `full body photo of a single adult <species>, <must show>, standing, side-on three-quarter view, plain light grey background, soft even light, sharp focus, wildlife field guide plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.
+- **Check every generated picture** against the species' markings and the scale sheet: legs, horns, ears, markings.
 - **Check every generated clip frame by frame** before MoCap: legs don't merge or swap, feet don't slide, the footfall order matches the behaviour sheet. Then check the motion on the rig by eye.
-- **Mark generated files** in the credit list as generated, with the model and its licence.
+- **Mark generated files** in the credit list as generated, with the app, model and licence.
+
+Sources: [Open Generative AI README](https://github.com/Anil-matcha/Open-Generative-AI) · [releases](https://github.com/anil-matcha/Open-Generative-AI/releases) (checked 2026-12-20).
 
 ## 5. Order of work on Shiv's PC
 
