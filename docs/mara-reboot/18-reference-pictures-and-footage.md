@@ -200,18 +200,16 @@ Small motions (ears, tail, jaw, a pose on a mound or in a tree) made as an addit
 
 ## 4. Fallback: Open Generative AI (only where stock can't be found)
 
-Shiv's app for this is **Open Generative AI** (open source, MIT), with **Wan** and **MiniMax** models. How to use it here:
+Shiv's app for this is **Open Generative AI** (open source, MIT), with **MiniMax** and **Wan**; both run locally on his PC (Shiv, 2026-12-20).
 
-- **Local mode only.** The app's default is cloud models through Muapi.ai, which takes credits and an account. That breaks two rules: no paid APIs, and nothing signed up for or bought. Use the desktop app's local generation instead.
-- **Pictures:** the desktop app's local engine runs SDXL (and SD 1.5, Z-Image). Wan2GP (below) adds more image models.
-- **Clips:** **Wan 2.2 image-to-video** (runs locally on his PC, Shiv 2026-12-20), through the app's local route. Start from the species' reference picture so the animal matches its model.
-- **MiniMax** runs locally on his PC too (Shiv, 2026-12-20: "Both run locally"), so it's a second clip model next to Wan. Use whichever gives cleaner legs for the species; keep it in local mode.
+- **Who runs it: Claude on Shiv's PC.** It already knows how to drive Open Generative there, so it **checks its memory first** for the steps (Shiv: "Claude alr knows how to use them say use memory"). No new setup steps are written here.
+- **Local only, never the cloud route.** The app can also send jobs to Muapi.ai, which costs credits and needs an account: no paid APIs, nothing signed up for or bought.
+- **Clips start from the species' reference picture** so the animal matches its model. Try MiniMax and Wan on the same picture and keep whichever gives cleaner legs.
 
 | Job | In Open Generative AI | Runs where | Licence (game not sold) |
 |---|---|---|---|
-| Picture | SDXL (local engine) | His PC | Fine |
-| Clip | Wan 2.2 image-to-video (Wan2GP) | His PC | Fine (Apache 2.0) |
-| Clip | MiniMax | His PC | Fine (not sold) |
+| Picture | the image model Claude uses there (from memory) | His PC | Fine (not sold) |
+| Clip | MiniMax or Wan image-to-video | His PC | Fine (not sold) |
 
 **Checks (generated pictures and clips get these wrong often):**
 - **Picture prompt**: `full body photo of a single adult <species>, <must show>, standing, side-on three-quarter view, plain light grey background, soft even light, sharp focus, wildlife field guide plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.
