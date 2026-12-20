@@ -387,6 +387,8 @@ Sources: [TRELLIS repo](https://github.com/microsoft/TRELLIS) · [TRELLIS.2-4B c
 [ComfyUI TRELLIS.2 tutorial](https://docs.comfy.org/tutorials/3d/trellis2) ·
 [ComfyUI-Trellis2 (visualbruno)](https://github.com/visualbruno/ComfyUI-Trellis2)
 
+**Reference pictures (views, pose, what each species must show) and which clips need generated video:** doc 18.
+
 ## 15. Which animation generator are we using? (plain answer)
 
 **MoCapAnything V2.** It's a free AI animator (MIT): it turns a video of a real animal into motion on our rig. If it
