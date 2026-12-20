@@ -47,6 +47,11 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   - If it won't run: **Animal Animator** (free Blender add-on) for base walk/run cycles instead.
   ✔ check: a zebra walk from a clip you're allowed to use comes out as a BVH that plays on the zebra-family rig in
   Blender.
+- [ ] **Cycles on the GPU, for every Blender render** (Shiv: Cycles and ultra-realistic models, doc 17 §8).
+  In Blender, `Edit → Preferences → System → Cycles Render Devices → OptiX`, tick the RTX 5070 Ti. Every Blender
+  render uses Cycles, and finished stills use 128–512 samples with the denoiser on.
+  ✔ check: render the Ridge Camp concept (`concept_ridge_camp.py`, doc 17 §6) at 1600×900 with `--samples 256`. It
+  should take minutes on the GPU, not the CPU's hour, and look clean.
 - [ ] **Let Claude run the pipeline on your PC** (doc 13 §16).
   - Run Claude Code on the PC (Remote Control or a terminal in the `fleeting` folder). It drives Blender, ComfyUI,
     TRELLIS, MoCapAnything and Unreal from the command line, which is more reliable than computer use (screen

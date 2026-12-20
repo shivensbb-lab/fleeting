@@ -497,6 +497,25 @@ SHOTS = {
 }
 
 
+def pick_device():
+    """Cycles on the RTX card when Blender can see one (OptiX first), else the CPU. Same order as prep_animal.py."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            if any(d.type == kind for d in prefs.devices):
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                return "GPU"
+    except Exception as exc:  # no Cycles GPU support in this build
+        print("GPU check failed:", exc)
+    return "CPU"
+
+
 def render_shot(name, out_dir, samples, res):
     hour, loc, look, lens, _ = SHOTS[name]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -504,7 +523,8 @@ def render_shot(name, out_dir, samples, res):
     rng = random.Random(SEED)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    scene.cycles.device = pick_device()   # Shiv: always Cycles; the GPU on his PC, the CPU in the sandbox
+    print(f"{name}: Cycles on the {scene.cycles.device}, {samples} samples")
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.render.resolution_x, scene.render.resolution_y = res

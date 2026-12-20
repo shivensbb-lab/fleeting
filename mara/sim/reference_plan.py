@@ -330,6 +330,10 @@ def render():
     w("3. **Signature clips**, the stock ones first; the hard ones last, with the generated fallback.")
     w("4. **Fill in the credit list** as files are used.")
     w("")
+    w("**Quality bar (Shiv, 2026-12-20):** every Blender model is ultra-realistic and every Blender render uses "
+      "Cycles. The references here feed that: the sculpt, the projected textures and the fur are checked against "
+      "these photos in a Cycles turntable. The full standard is in doc 17 §8.")
+    w("")
     w("## 6. Stock found so far")
     w("")
     w("Found and checked 2026-12-20: licence read on each item's page (Commons through its API), views checked by "

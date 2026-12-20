@@ -65,7 +65,7 @@ blender -b --factory-startup -P mara/tools/blender/concept_ridge_camp.py -- OUT_
 python3 mara/sim/scale_sheet.py
 ```
 
-`--shots aerial,deck,night` picks shots. One run of all three takes about 6 minutes at 1600×900 on 4 CPU cores.
+`--shots aerial,deck,night` picks shots. One run of all three takes about 6 minutes at 1600×900 on 4 CPU cores; on an RTX card it switches to OptiX by itself.
 Exposure is set automatically for the day shots and fixed for the night. `test_scale_sheet.py` checks that the SVG
 matches the table.
 
@@ -73,3 +73,39 @@ matches the table.
 
 These blockouts, then Unreal screenshots, are the concept art. Reference for the animals comes from free stock
 pictures and footage first, with generation in Open Generative AI only where stock can't be found (doc 18, Shiv 2026-12-20).
+
+## 8. Standing rule: Cycles, and ultra-realistic models (Shiv, 2026-12-20)
+
+**Shiv: "we're rendering in cycles which is the most premium way to render, also all blender models should be ultra
+realistic."**
+
+**Every Blender render uses Cycles**, never EEVEE or Workbench: these concept shots, model turntables and the
+look-checks of each animal. The bakes in `prep_animal.py` already run in Cycles. On the PC, use the RTX card
+(`Preferences → System → OptiX`), with 128–512 samples and the OptiX or OIDN denoiser for finished stills. The
+sandbox can only use the CPU at 48 samples, so its renders are previews.
+
+**What Cycles does and doesn't cover:** Cycles is Blender's path tracer, so it's the right tool for stills,
+turntables and baking texture maps. **It does not render the game.** The game's picture comes from Unreal: Lumen with
+hardware ray tracing, plus DLSS (doc 06). A model has to look real in both. Check it in a Cycles turntable first, then
+in Unreal under the same sun, time of day and seed.
+
+**The photoreal standard for every model** (free tools only: Blender, the free local generators in doc 13, CC0/CC-BY
+references from doc 18; no paid apps):
+
+| Part | Target | How (free) |
+|---|---|---|
+| Shape | Real proportions from the scale sheet (§4) and the species ranges (doc 15); correct sex and age differences | TRELLIS shape → Blender sculpt (Multires) against the reference views |
+| Surface detail | Skin folds, wrinkles, scars, muscle and bone under the skin (elephant and hippo skin, the lion's face, the wildebeest's neck) | Sculpted at high resolution in Blender, then baked to the normal map by `prep_animal.py`. The game mesh stays at 30–80k triangles |
+| Textures | Full PBR: colour (de-lit), normal, roughness, AO. 4096² per animal (the `prep_animal.py` default), and 8192² only where a close-up needs it | Projected from the doc 18 reference photos and hand-painted in Blender; the de-light gate in `prep_animal.py` keeps sunlight out of the colour |
+| Fur and hair | Real strands wherever the animal has them: the lion's mane, the zebra's and wildebeest's manes and tail tufts, the eartips, the giraffe's ossicone tufts | Blender hair curves → Alembic → **Unreal Groom**: strands up close, cards at a distance (doc 13 §16) |
+| Eyes, mouth, hooves, claws | Wet eyes with a separate cornea, real teeth and gums where the mouth opens, worn hooves | Separate meshes and materials in Blender |
+| Check | A Cycles turntable against the reference photo, side by side, under soft light, plus the same check in Unreal | `prep_animal.py` and `rig_animal.py` gates must pass, plus Shiv's own look |
+
+**What can't be promised:**
+- Free image-to-3D (TRELLIS, Hunyuan3D) gives a **starting shape**, not a finished photoreal animal. The sculpt,
+  textures and groom on top are where the realism comes from, and they take hand work for each species.
+- Real-time hair costs frame time. Strand grooms run up close, cards and textures further away. The fps target in
+  doc 06 decides how much fur each LOD gets.
+- The blockouts in §1–4 stay grey boxes until the real models exist. Then the shots get rendered again in Cycles with
+  them.
+
