@@ -9,6 +9,7 @@ def test_every_generated_species_has_a_picture_brief():
     assert list(rp.MUST_SHOW) == generated  # same order as the table, none missing, none extra
     assert len(generated) == 34
     assert set(rp.VARIANTS) <= set(generated)
+    assert set(rp.SCARCE_PICTURES) <= set(generated)
 
 
 def test_every_family_has_views():

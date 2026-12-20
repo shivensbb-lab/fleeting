@@ -71,5 +71,5 @@ matches the table.
 
 ## 7. Painted concepts: not planned
 
-Shiv's call (2026-12-20): no image or video generation. These blockouts, then Unreal screenshots, are the concept
-art. Reference for the animals comes from free stock pictures and footage (doc 18).
+These blockouts, then Unreal screenshots, are the concept art. Reference for the animals comes from free stock
+pictures and footage first, with local generation only where stock can't be found (doc 18, Shiv 2026-12-20).
