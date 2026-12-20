@@ -116,7 +116,7 @@ stuff is plausible, not surveyed.
 | Phase | What | Rough time |
 |---|---|---|
 | **OW-1** | 3×3 tiles (23 km): cols 3–5, rows 3–5, holding the camp and Crossing Day; World Partition; drive from camp to the crossing and back; save/load | 3–4 weeks |
-| **OW-2** | Daily loop: booking board, morning/afternoon drives, free midday, night at camp; fuel and fatigue | 3 weeks |
+| **OW-2** | Daily loop: booking board, morning/afternoon drives, free midday, night at camp; fuel and fatigue; **the full walkable lodge** (doc 14 §9) | 3–4 weeks |
 | **OW-3** | Living world: territories, the event scheduler, off-screen animal simulation, rival guides on the radio | 4–6 weeks |
 | **OW-4** | Full 9×9 map, migration over the season, more crossing sites, side work (ranger calls, research, photo jobs) | 6+ weeks |
 | **OW-5** | Career grades, exams, salary raises, seasons as Data Layers | ongoing |

@@ -49,8 +49,11 @@ is fictional, so no real camp's site is reproduced.
 | **Waterhole hide** (unlockable) | Low-level photo hide; photographer guests love it | Upgrades |
 | **Community** (consultant-designed) | Landowner meetings, the guide school, cultural visits done respectfully | Community goodwill |
 
-Camp upgrades come from **Lodge Reputation** (more tents, a second vehicle, a fly-camp kit, a hide). The head guide
-(an NPC mentor) runs the camp's guiding side until you take that role.
+Camp upgrades come from **Lodge Reputation** (more tents, a fly-camp kit, a hide, a spa tent; **no second vehicle**,
+per Shiv's one-vehicle rule). The head guide (an NPC mentor) runs the camp's guiding side until you take that role.
+
+**Ridge Camp is a full lodge you walk around on foot** (Shiv, 2026-12-20). Its layout, daily use, guests, staff,
+build and stages are in **doc 14**.
 
 ## 3. Vehicles
 
@@ -309,7 +312,7 @@ positioning, rules, guests and the crossing. Camp and career come after it:
 
 1. **Slice 1, Crossing Day** (doc 05): drive, sightings, guests, crossing, scoring.
 2. **Slice 2, a day at camp:** briefing board, workshop check, one conservancy drive with off-road rules, a
-   puncture, a sundowner, dinner stories, the askari walk.
+   puncture, a sundowner, dinner stories, the askari walk. It builds the core of the walkable lodge (doc 14 §9).
 3. **Slice 3, a guest's stay:** 3 nights, requests, mixed guests, reviews and a performance rating.
 4. Then the calendar, the career and the life threads.
 

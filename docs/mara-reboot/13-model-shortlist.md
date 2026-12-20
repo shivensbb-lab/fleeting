@@ -62,6 +62,8 @@ The $135 safari car and anything named after a real maker are **out** (editorial
 
 ## 4. The camp (Ridge Camp, on the river)
 
+Now a full walkable lodge (doc 14). Its asset list is in doc 14 §8; the picks below still apply.
+
 | Pick | Type | Use |
 |---|---|---|
 | **Build the tents in Blender** | FREE | Canvas box on a raised deck, fly sheet, veranda: simple shapes |
