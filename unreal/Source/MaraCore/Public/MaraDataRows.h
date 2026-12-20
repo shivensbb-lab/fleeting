@@ -534,3 +534,58 @@ struct FMaraLodgeIncidentRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guests") float Thrill = 0.5f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") FString Notes;
 };
+
+UENUM(BlueprintType)
+enum class EMaraMapPlaceKind : uint8
+{
+	Gate,
+	Bridge,
+	Crossing,
+	Village,
+	Landmark,
+	Airstrip,
+	Camp
+};
+
+/** DT_MapPlaces.csv - real places on the reserve map (OpenStreetMap, ODbL) plus Ridge Camp; made by
+ *  mara/tools/map/make_map_data.py. Grid km: x east, y south from the top-left of grid cell (0,0). */
+USTRUCT(BlueprintType)
+struct FMaraMapPlaceRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") EMaraMapPlaceKind Kind = EMaraMapPlaceKind::Landmark;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") double Lon = 0.0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") double Lat = 0.0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") float GridXKm = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") float GridYKm = 0.f;
+	/** True where the spot is an estimate (the wildebeest crossings). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") bool Approximate = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Source;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Notes;
+};
+
+UENUM(BlueprintType)
+enum class EMaraMapRouteKind : uint8
+{
+	Road,
+	Track,
+	River,
+	Boundary
+};
+
+/** DT_MapRoutes.csv - main roads, rivers and the reserve boundary as polylines in grid km ("x:y|x:y|..."). */
+USTRUCT(BlueprintType)
+struct FMaraMapRouteRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FText DisplayName;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") EMaraMapRouteKind Kind = EMaraMapRouteKind::Road;
+	/** Graded road: 50 km/h limit; everything else 30 (MaraVehicle.h). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") bool Graded = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString PointsKm;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Source;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Notes;
+};

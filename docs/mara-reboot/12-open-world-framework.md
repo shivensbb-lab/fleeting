@@ -121,6 +121,38 @@ row  col: 0   1   2   3   4   5   6   7   8
   cell (5,3) of the home area: setting `CampGridLocalCm`. The reserve (Talek & central plains) is just across the
   water in row 4.
 
+### 5.1 The real map: roads, rivers, crossings (2026-12-20)
+
+`mara/tools/map/make_map_data.py` puts the reserve's real geography on the grid as two data tables (grid km: x east,
+y south from the top-left of cell (0,0), the frame `world_sim` and the demo use):
+
+- **`DT_MapPlaces`**: the gates (Sekenani, Talek, Oloololo, Oloolaimutia), Purungat and Mara Rianta bridges, Keekorok,
+  Talek and Mara Rianta villages, Lookout Hill, Rhino Ridge, Musiara and Serena airstrips, Iseiya campsite,
+  two wildebeest crossings and Ridge Camp.
+- **`DT_MapRoutes`**: the graded roads (C12 from Sekenani, C14 at Talek, E176 Keekorok to Purungat Bridge, the
+  Mara Triangle main road), the Talek and Sand rivers, the Mara River and the reserve boundary.
+
+| Source | Used for | Licence |
+|---|---|---|
+| OpenStreetMap through Nominatim (`mara/data/sources/osm_mara_extract.json`) | roads, Talek and Sand rivers, gates, bridges, villages, landmarks, the reserve boundary | ODbL 1.0: credit "© OpenStreetMap contributors" in the game's credits |
+| Copernicus DEM river trace (`mara/terrain/mara_full_river_splines.json`) | the Mara River (OSM had only short pieces) | as the terrain (doc 11) |
+| Management plan 2023–32 (doc 07 §7) | the gate list, zones, Mara River Zone (1.5 km either side) | cited |
+
+**Check:** the DEM river and OSM's two bridges are independent, and both bridges sit within 40 m of the river, so
+the projection and grid are right. Tests: `mara/sim/test_map_data.py` (tables up to date, all on the grid, camp where
+the sim puts it, bridges and crossings on the Mara).
+
+**Approximate:** the crossings are put on the river nearest Lookout Hill and Iseiya; check them against a crossing
+map before building the Crossing Day set. The roads are the main OSM ways only; the hundreds of game-drive tracks
+are not in yet.
+
+**Conflict to settle (Shiv's call):** by the OSM boundary, **Ridge Camp's spot is about 9 km inside the national
+reserve**, not in a conservancy. At the camp's longitude the reserve runs from y ≈ 22 km to y ≈ 54 km; the camp is at
+y = 31 km. The home area (rows 2–3, cols 4–5) is mostly reserve land in reality. That matters because the reserve
+bans night drives and off-road driving, and the game lets you do both at home. Options: move the camp (and the home
+area) north of the boundary, about 9–10 km, keeping the same view type; or keep the spot and make Ridge Camp a camp
+inside the reserve (no night drives from camp, off-road only under the reserve rules).
+
 ## 6. Wildlife across days
 
 | What | How |

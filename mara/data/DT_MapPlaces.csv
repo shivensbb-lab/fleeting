@@ -1,0 +1,18 @@
+Name,DisplayName,Kind,Lon,Lat,GridXKm,GridYKm,Approximate,Source,Notes
+SekenaniGate,Sekenani Gate,Gate,35.33743,-1.52097,59.827,41.856,false,OpenStreetMap (ODbL),
+TalekGate,Talek Gate,Gate,35.20730,-1.44317,45.349,33.235,false,OpenStreetMap (ODbL),
+OloololoGate,Oloololo Gate,Gate,34.99762,-1.25840,22.025,12.778,false,OpenStreetMap (ODbL),
+OloolaimutiaGate,Oloolaimutia Gate,Gate,35.38477,-1.61790,65.085,52.584,false,OpenStreetMap (ODbL),
+PurungatBridge,Purungat Bridge,Bridge,35.01891,-1.54603,24.367,44.591,false,OpenStreetMap (ODbL),
+MaraRiantaBridge,Mara Rianta Bridge,Bridge,35.03616,-1.22290,26.318,8.855,false,OpenStreetMap (ODbL),
+Keekorok,Keekorok,Village,35.23528,-1.58786,48.447,49.243,false,OpenStreetMap (ODbL),
+Talek,Talek,Village,35.21598,-1.44217,46.315,33.125,false,OpenStreetMap (ODbL),
+MaraRianta,Mara Rianta,Village,35.05221,-1.21586,28.105,8.077,false,OpenStreetMap (ODbL),
+LookoutHill,Lookout Hill,Landmark,35.05018,-1.51549,27.851,41.217,false,OpenStreetMap (ODbL),
+RhinoRidge,Rhino Ridge,Landmark,35.06801,-1.36251,29.851,24.299,false,OpenStreetMap (ODbL),
+MusiaraAirstrip,Musiara airstrip,Airstrip,35.06357,-1.29865,29.363,17.235,false,OpenStreetMap (ODbL),
+SerenaAirstrip,Serena airstrip (Mara Triangle),Airstrip,35.00816,-1.40493,23.185,28.985,false,OpenStreetMap (ODbL),
+IseiyaCampsite,Iseiya public campsite,Landmark,35.01793,-1.40053,24.273,28.499,false,OpenStreetMap (ODbL),
+LookoutCrossing,Crossing below Lookout Hill,Crossing,35.02677,-1.50925,25.246,40.525,true,DEM river (Copernicus) + OSM landmark,Approximate: the river point nearest Lookout Hill; check against a crossing map
+SerenaCrossing,Crossing near Iseiya,Crossing,35.02341,-1.39048,24.884,27.388,true,DEM river (Copernicus) + OSM landmark,Approximate: the river point nearest Iseiya campsite; check against a crossing map
+RidgeCamp,Ridge Camp,Camp,35.15820,-1.42349,39.884,31.053,false,game (fictional camp),"The player's lodge: 15 tents on the north bank, in the home conservancy"
