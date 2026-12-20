@@ -16,8 +16,9 @@ Ground rules, unchanged:
 
 ## 1. Where it sits
 
-- **Site:** the north bank of the big river in home cell (5,3), about 150 m back from the water (setting
-  `CampGridLocalCm`, doc 12 §5). The reserve is across the river.
+- **Site:** the east bank of the river through home cell (5,2), about 150 m back from the water, in the conservancy
+  1.6 km north of the reserve boundary (setting `CampGridLocalCm`, doc 12 §5). Moved there on 2026-12-20 (Shiv:
+  "Move the camp"): the first spot was 9 km inside the national reserve, where night drives aren't allowed.
 - **Unfenced,** like real conservancy camps. Animals walk through, which is half the magic and most of the night
   events.
 - **The shared airstrip** is a short drive away. Guests arrive by light aircraft, and you drive to collect them.

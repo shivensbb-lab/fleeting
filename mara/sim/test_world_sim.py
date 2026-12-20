@@ -44,7 +44,7 @@ def test_a_game_hour_lasts_ten_real_minutes():
 def test_camp_is_on_the_river_in_the_home_area():
     cell = w.cell_from_local_cm(*w.CAMP_LOCAL_CM)
     home = next(a for a in w.load_areas() if a["Name"] == "HomeConservancy")
-    assert cell == (5, 3) and cell in w.parse_cells(home["Cells"])
+    assert cell == (5, 2) and cell in w.parse_cells(home["Cells"])
 
 
 def test_calendar_and_payday():

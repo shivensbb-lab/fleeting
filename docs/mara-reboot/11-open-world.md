@@ -126,9 +126,9 @@ the vehicle, the guests, the sighting scoring, the radio and the dialogue table.
 
 ## 8. Decided (Shiv)
 
-- **The camp is on the river:** Ridge Camp sits on the north bank of the big river in cell (5,3), ~13 km east-north-east
-  of the Crossing Day tile, with the reserve across the water. The phase-1 3×3 block is therefore **cols 3–5, rows
-  3–5** (it holds both the camp and the Crossing Day tile).
+- **The camp is on the river:** Ridge Camp sits on the east bank of a river in cell (5,2), in the conservancy 1.6 km
+  north of the reserve (moved 2026-12-20, doc 12 §5.1). The phase-1 3×3 block is therefore **cols 3–5, rows
+  2–4** (it holds both the camp and the Crossing Day tile).
 - **No fast travel.** Every trip is driven.
 - **A game hour lasts 10 real minutes** (6× real time; setting `RealMinutesPerGameDay` = 240). Doc 12 §3 lists what
   this means in real time and distance.

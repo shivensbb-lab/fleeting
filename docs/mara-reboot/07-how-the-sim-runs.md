@@ -21,8 +21,8 @@ job done well.
 ## 2. Home: the camp
 
 **Name: "Ridge Camp"** (Shiv kept it, 2026-12-20; check the final name isn't a real Mara camp before using it), on the
-fictional **Olare Ridge Conservancy**. **It sits on the river** (Shiv): the north bank of the big river through home
-cell (5,3), about 150 m back from the water, at 35.1582 °E, 1.4235 °S, with the reserve across the river (doc 12 §5).
+fictional **Olare Ridge Conservancy**. **It sits on the river** (Shiv): the east bank of the river through home
+cell (5,2), about 150 m back from the water, at 35.1509 °E, 1.3170 °S, 1.6 km north of the reserve (doc 12 §5).
  It's modelled on the *type* of camp found in the real northern conservancies:
 
 - **15 guest tents** (Shiv, 2026-12-20) on raised wooden decks along the riverbank: canvas walls, en-suite bucket or hot showers, a

@@ -17,7 +17,7 @@ Usage:
   pip install rasterio pysheds pillow numpy
   python build_mara_terrain.py --out ./out            # full reserve + home-area slice
   python build_mara_terrain.py --out ./out --slice-center 35.05 -1.50 --slice-km 8
-  python build_mara_terrain.py --out ./out --world-tiles 3,3 4,3 5,3 3,4 4,4 5,4 3,5 4,5 5,5   # open world, phase 1
+  python build_mara_terrain.py --out ./out --world-tiles 3,2 4,2 5,2 3,3 4,3 5,3 3,4 4,4 5,4   # open world, phase 1 (camp at 5,2)
 
 Only standard, documented libraries are used; nothing here talks to Unreal directly.
 """

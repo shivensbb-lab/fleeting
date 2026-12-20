@@ -1,10 +1,10 @@
 Name,DisplayName,Kind,Cells,UnlockRank,UnlockDay,UnlockCommunityGoodwill,OffRoadAllowed,NightDrivesAllowed,ReserveZone,Notes
-HomeConservancy,Olare Ridge Conservancy (home),Conservancy,4-5/2-3,0,0,0,true,true,None,"Fictional conservancy around Ridge Camp, which sits on the north bank of the river in cell (5,3)"
-TalekCentral,Talek & central plains,Reserve,2-5/4-4,1,0,0,false,false,HighUse,"Contains the Crossing Day tile (3,4). Crossing Day itself is a mentored trip before this opens"
+HomeConservancy,Olare Ridge Conservancy (home),Conservancy,4-5/1-2,0,0,0,true,true,None,"Fictional conservancy around Ridge Camp, on the river in cell (5,2), north of the reserve boundary (moved 2026-12-20)"
+TalekCentral,Talek & central plains,Reserve,2-5/4-4|4-5/3-3,1,0,0,false,false,HighUse,"Contains the Crossing Day tile (3,4). Crossing Day itself is a mentored trip before this opens"
 MusiaraNorth,Musiara & the northern river,Reserve,2-3/2-3,1,14,0,false,false,LowUse,"Northern Mara River crossings"
 EasternConservancies,Eastern conservancies (neighbours),Partner,6-8/0-4,1,21,0.3,true,true,None,"Other operators' land: visits by reciprocal agreement. Fictional, no real conservancy names"
 SandRiverPlains,Sand River & southern plains,Reserve,2-5/5-6,2,30,0,false,false,LowUse,"Sand River junction near (35.016E, 1.553S)"
 KeekorokEast,Keekorok & eastern plains,Reserve,6-8/5-6,2,45,0,false,false,HighUse,"Long drive from camp: plan fuel"
-NorthernConservancies,Northern conservancies,Partner,0-5/0-1,2,0,0.5,true,true,None,"Other operators' land: needs good community goodwill. Fictional, no real conservancy names"
+NorthernConservancies,Northern conservancies,Partner,0-3/0-1|4-5/0-0,2,0,0.5,true,true,None,"Other operators' land: needs good community goodwill. Fictional, no real conservancy names"
 MaraTriangle,Mara Triangle (west of the river),Reserve,0-1/2-6,2,60,0,false,false,HighUse,"Separately managed side of the reserve: entry via a bridge, its own fees. Plan zones its north HighUse and south LowUse; the game treats it all as HighUse (strict)"
 BorderCountry,Southern border country,Reserve,0-8/7-8,3,90,0,false,false,LowUse,"CHECK the Kenya-Tanzania border against a boundary map before placing content; the guide can never cross it"

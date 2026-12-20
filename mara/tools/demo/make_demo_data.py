@@ -33,7 +33,7 @@ DEPART, DRIVE_MIN, STOP_MIN = 410, 50, 10   # leave camp 06:50; 50 min at the wh
 SIGHTING = "ThreeBrothers"       # the guide stops for the first lions the route passes (closest approach)
 WIN = (24.0, 44.0, 25.0, 38.0)   # x0, x1, y0, y1 in grid km (X east, Y south)
 STEP_PX = 1                      # full heightmap resolution (mara_full is 69.3 m/px)
-CAMP = (w.CAMP_LOCAL_CM[0] / 1e5, w.CAMP_LOCAL_CM[1] / 1e5)   # grid km, in cell (5,3)
+CAMP = (w.CAMP_LOCAL_CM[0] / 1e5, w.CAMP_LOCAL_CM[1] / 1e5)   # grid km, in cell (5,2)
 
 
 def terrain():

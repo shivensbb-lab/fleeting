@@ -100,9 +100,9 @@ The 9 × 9 terrain grid (doc 11 §5) is split into nine areas (`DT_Areas.csv`):
 ```
 row  col: 0   1   2   3   4   5   6   7   8
  0       N   N   N   N   N   N   E   E   E      N = Northern conservancies (Guide, goodwill 0.5)
- 1       N   N   N   N   N   N   E   E   E      E = Eastern conservancies (Junior, day 21, goodwill 0.3)
+ 1       N   N   N   N   H   H   E   E   E      E = Eastern conservancies (Junior, day 21, goodwill 0.3)
  2       T   T   M   M   H   H   E   E   E      H = Home: Olare Ridge Conservancy (from the start)
- 3       T   T   M   M   H   H   E   E   E      M = Musiara & northern river (Junior, day 14)
+ 3       T   T   M   M   C   C   E   E   E      M = Musiara & northern river (Junior, day 14)
  4       T   T   C  [C]  C   C   E   E   E      C = Talek & central plains (Junior); [C] = Crossing Day tile
  5       T   T   S   S   S   S   K   K   K      S = Sand River & southern plains (Guide, day 30)
  6       T   T   S   S   S   S   K   K   K      K = Keekorok & eastern plains (Guide, day 45)
@@ -117,9 +117,10 @@ row  col: 0   1   2   3   4   5   6   7   8
 - **Off the map** (`OnLeftMap`): turn the vehicle back with a "track ends" moment.
 - **Check before placing content:** the area boundaries are approximate, the conservancy names are fictional, the
   **Kenya–Tanzania border in the bottom rows must be checked against a boundary map**.
-- **Ridge Camp** (where you wake and sleep) is on the river at Landscape-grid local (39,884.47 m, 31,052.68 m), in
-  cell (5,3) of the home area: setting `CampGridLocalCm`. The reserve (Talek & central plains) is just across the
-  water in row 4.
+- **Ridge Camp** (where you wake and sleep) is on the river at Landscape-grid local (39,079.68 m, 19,271.64 m), in
+  cell (5,2) of the home area, 1.6 km north of the reserve boundary: setting `CampGridLocalCm`. The reserve
+  (Talek & central plains, now also cells (4,3) and (5,3)) starts about 1.6 km south of
+  camp; the river through camp flows south into it.
 
 ### 5.1 The real map: roads, rivers, crossings (2026-12-20)
 
@@ -146,12 +147,11 @@ the sim puts it, bridges and crossings on the Mara).
 map before building the Crossing Day set. The roads are the main OSM ways only; the hundreds of game-drive tracks
 are not in yet.
 
-**Conflict to settle (Shiv's call):** by the OSM boundary, **Ridge Camp's spot is about 9 km inside the national
-reserve**, not in a conservancy. At the camp's longitude the reserve runs from y ≈ 22 km to y ≈ 54 km; the camp is at
-y = 31 km. The home area (rows 2–3, cols 4–5) is mostly reserve land in reality. That matters because the reserve
-bans night drives and off-road driving, and the game lets you do both at home. Options: move the camp (and the home
-area) north of the boundary, about 9–10 km, keeping the same view type; or keep the spot and make Ridge Camp a camp
-inside the reserve (no night drives from camp, off-road only under the reserve rules).
+**Camp moved (Shiv, 2026-12-20: "Move the camp"):** by the OSM boundary the first spot was about 9 km inside the
+national reserve, where night drives and off-road driving are banned. Ridge Camp now sits on the river 1.6 km north of
+the boundary, about 12 km north of the old spot (the nearest river bank with a safe margin); the home area moved up a
+row (cells 4–5 / 1–2), its old row 3 cells joined Talek & central plains, and the Ridge pride and the camp hippo pod
+moved with the camp. `test_map_data.py` now checks the camp stays outside the reserve.
 
 ## 6. Wildlife across days
 
@@ -178,7 +178,7 @@ minute)**, so nothing about it is saved and it's the same for every system that 
 
 | Group | Where | Why it's there |
 |---|---|---|
-| Ridge pride, Camp hippo pod | Around camp (cell 5,3) | Something to find on day 1 of the open world; hippos you hear from the tent |
+| Ridge pride, Camp hippo pod | Around camp (cell 5,2) | Something to find on day 1 of the open world; hippos you hear from the tent |
 | Confluence pride, Crossing hippo pod, Crossing crocodiles | Crossing Day tile (3,4) | The animals of doc 08, still there afterwards |
 | 9 prides | At least one in **every area** (tested) | Each unlock has its own lions |
 | Leopards | Within 2 km of a river (Talek luggas, the Mara) or on a kopje | Riverine cover |

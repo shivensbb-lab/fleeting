@@ -105,7 +105,7 @@ def build():
     lon, lat = back.transform(GRID_ORIGIN[0] + cx * 1000.0, GRID_ORIGIN[1] - cy * 1000.0)
     places.append(dict(Name="RidgeCamp", DisplayName="Ridge Camp", Kind="Camp", Lon=f"{lon:.5f}", Lat=f"{lat:.5f}",
                        GridXKm=f"{cx:.3f}", GridYKm=f"{cy:.3f}", Approximate="false", Source="game (fictional camp)",
-                       Notes="The player's lodge: 15 tents on the north bank, in the home conservancy"))
+                       Notes="The player's lodge: 15 tents on the east bank of the river, in the home conservancy, 1.6 km north of the reserve"))
 
     routes = []
     for line in osm["lines"]:

@@ -82,3 +82,17 @@ def test_kinds_and_credit():
     import json
     osm = json.load(open(os.path.join(ROOT, "mara", "data", "sources", "osm_mara_extract.json")))
     assert "OpenStreetMap contributors" in osm["attribution"] and "ODbL" in osm["attribution"]
+
+
+def test_camp_is_outside_the_reserve():
+    # Shiv (2026-12-20): the camp sits in the conservancy, so night drives and off-road stay allowed near home.
+    route = next(r for r in rows("DT_MapRoutes.csv") if r["Name"] == "ReserveBoundary")
+    poly = pts(route["PointsKm"])
+    cx, cy = (v / 1e5 for v in world_sim.CAMP_LOCAL_CM)
+    inside = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+        if (y1 > cy) != (y2 > cy) and cx < (x2 - x1) * (cy - y1) / (y2 - y1) + x1:
+            inside = not inside
+    assert not inside
+    assert dist_to((cx, cy), poly + poly[:1]) > 1.0

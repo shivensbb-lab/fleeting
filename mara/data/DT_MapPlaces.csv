@@ -15,4 +15,4 @@ SerenaAirstrip,Serena airstrip (Mara Triangle),Airstrip,35.00816,-1.40493,23.185
 IseiyaCampsite,Iseiya public campsite,Landmark,35.01793,-1.40053,24.273,28.499,false,OpenStreetMap (ODbL),
 LookoutCrossing,Crossing below Lookout Hill,Crossing,35.02677,-1.50925,25.246,40.525,true,DEM river (Copernicus) + OSM landmark,Approximate: the river point nearest Lookout Hill; check against a crossing map
 SerenaCrossing,Crossing near Iseiya,Crossing,35.02341,-1.39048,24.884,27.388,true,DEM river (Copernicus) + OSM landmark,Approximate: the river point nearest Iseiya campsite; check against a crossing map
-RidgeCamp,Ridge Camp,Camp,35.15820,-1.42349,39.884,31.053,false,game (fictional camp),"The player's lodge: 15 tents on the north bank, in the home conservancy"
+RidgeCamp,Ridge Camp,Camp,35.15087,-1.31699,39.080,19.272,false,game (fictional camp),"The player's lodge: 15 tents on the east bank of the river, in the home conservancy, 1.6 km north of the reserve"

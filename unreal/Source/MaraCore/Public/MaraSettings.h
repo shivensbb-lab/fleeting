@@ -69,7 +69,7 @@ public:
 	/** Ridge Camp, on the north bank of the river in home cell (5,3), in Landscape-grid local cm (add
 	 *  LandscapeGridOrigin for world space). 35.1582 E, 1.4235 S. Where you wake and where the tent bed is. */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")
-	FVector CampGridLocalCm = FVector(3988447.0, 3105268.0, 0.0);
+	FVector CampGridLocalCm = FVector(3907968.0, 1927164.0, 0.0);
 
 	/** Real minutes per in-game 24 h. Shiv: 10 real minutes per game hour = 240. Same speed whatever you're doing. */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World", meta = (ClampMin = "1"))

@@ -150,9 +150,10 @@ def can_sit_exam(days_in_grade, avg_stars, serious_breaches, req_days, req_stars
 
 
 # ---- camp ----
-# Ridge Camp sits on the river (Shiv): north bank of the large river through home cell (5,3), ~150 m from the
-# channel, conservancy side; the reserve (Talek & central plains) is across the water. 35.1582 E, 1.4235 S.
-CAMP_LOCAL_CM = (3988447.0, 3105268.0)
+# Ridge Camp sits on the river (Shiv), ~150 m from the channel on the east bank of the river through home cell (5,2),
+# in the conservancy 1.6 km north of the reserve boundary (OSM). Moved 2026-12-20 (Shiv: "Move the camp"): the old
+# spot was 9 km inside the national reserve, where night drives and off-road driving are banned. ~35.1505 E, 1.3171 S.
+CAMP_LOCAL_CM = (3907968.0, 1927164.0)
 
 
 # ---- areas ------------------------------------------------------------------------------------------------------------
