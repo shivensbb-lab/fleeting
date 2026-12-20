@@ -89,23 +89,30 @@ turntables and baking texture maps. **It does not render the game.** The game's 
 hardware ray tracing, plus DLSS (doc 06). A model has to look real in both. Check it in a Cycles turntable first, then
 in Unreal under the same sun, time of day and seed.
 
-**The photoreal standard for every model** (free tools only: Blender, the free local generators in doc 13, CC0/CC-BY
-references from doc 18; no paid apps):
+**The photoreal standard for every model.** Shiv: *"Claude does all of this."* The work is **run by Claude through
+Blender Python on Shiv's PC**, not done by hand, and stays free: Blender, the free local generators in doc 13, CC0
+maps from Poly Haven and ambientCG, and the CC0/CC-BY references from doc 18. No paid apps.
 
-| Part | Target | How (free) |
+| Part | Target | How Claude does it (scripted, free) |
 |---|---|---|
-| Shape | Real proportions from the scale sheet (§4) and the species ranges (doc 15); correct sex and age differences | TRELLIS shape → Blender sculpt (Multires) against the reference views |
-| Surface detail | Skin folds, wrinkles, scars, muscle and bone under the skin (elephant and hippo skin, the lion's face, the wildebeest's neck) | Sculpted at high resolution in Blender, then baked to the normal map by `prep_animal.py`. The game mesh stays at 30–80k triangles |
-| Textures | Full PBR: colour (de-lit), normal, roughness, AO. 4096² per animal (the `prep_animal.py` default), and 8192² only where a close-up needs it | Projected from the doc 18 reference photos and hand-painted in Blender; the de-light gate in `prep_animal.py` keeps sunlight out of the colour |
-| Fur and hair | Real strands wherever the animal has them: the lion's mane, the zebra's and wildebeest's manes and tail tufts, the eartips, the giraffe's ossicone tufts | Blender hair curves → Alembic → **Unreal Groom**: strands up close, cards at a distance (doc 13 §16) |
-| Eyes, mouth, hooves, claws | Wet eyes with a separate cornea, real teeth and gums where the mouth opens, worn hooves | Separate meshes and materials in Blender |
-| Check | A Cycles turntable against the reference photo, side by side, under soft light, plus the same check in Unreal | `prep_animal.py` and `rig_animal.py` gates must pass, plus Shiv's own look |
+| Base mesh | Real proportions from the scale sheet (§4) and the species ranges (doc 15) | **One detailed base mesh per body plan** (big cat, horse type, antelope, cattle type, dog type, and so on: the families in `DT_AnimClipSets`), from TRELLIS or a free model, cleaned once. Each species is that base **reshaped by script** to its measurements and reference views, so the families share a skeleton and its clips |
+| Surface detail | Skin folds, wrinkles, scars, muscle under the skin | Multires subdivision plus **displacement by script**, from maps derived from the reference photos and CC0 skin, leather and hide maps (Poly Haven, ambientCG). Baked down to normal and AO maps by `prep_animal.py`; the game mesh stays at 30–80k triangles |
+| Textures | Full PBR: colour (de-lit), normal, roughness, AO. 4096² per animal, 8192² only where a close-up needs it | **Markings painted by script from Shiv's stock photos**: projected from the doc 18 views onto the UVs, blended, then de-lit (the de-light gate in `prep_animal.py`) |
+| Fur and hair | Real strands where the animal has them: manes, tail tufts, eartips, ossicone tufts | **Blender hair curves groomed by script** (density, length and direction from the reference) → Alembic → **Unreal Groom**. Strands only on the close LODs, cards further out |
+| Eyes, mouth, hooves, claws | Wet eyes with a cornea, teeth and gums, worn hooves | Shared per-family parts placed by script |
+| LODs and export | LOD0–LOD3, FBX/Alembic for Unreal | By script, with the `prep_animal.py` and `rig_animal.py` gates |
+| Check | A Cycles turntable side by side with the reference photo, then the same in Unreal | Rendered by script; **Shiv looks and approves each species** |
+
+**Where Shiv still has to look:** Claude's scripts pass measurable gates (size, shape error, leftover light in the
+colour, triangle counts, rig coverage), but "does this look like a real lion" can't be scored by a script. Every
+species gets a side-by-side (Cycles turntable next to the reference photo) for **Shiv to approve or send back** with a
+note. The tricky ones are the markings (stripes, rosettes, the wild dog's patches), the faces, and the fur, which most
+often need a second pass.
 
 **What can't be promised:**
-- Free image-to-3D (TRELLIS, Hunyuan3D) gives a **starting shape**, not a finished photoreal animal. The sculpt,
-  textures and groom on top are where the realism comes from, and they take hand work for each species.
-- Real-time hair costs frame time. Strand grooms run up close, cards and textures further away. The fps target in
-  doc 06 decides how much fur each LOD gets.
+- Free image-to-3D gives a starting shape, not a finished photoreal animal. The scripted reshape, displacement,
+  painting and groom add the realism; how close each one gets is decided at Shiv's review.
+- Real-time hair costs frame time. Strand grooms run only on the close LODs, cards and textures further away. The fps
+  target in doc 06 decides how much fur each LOD gets.
 - The blockouts in §1–4 stay grey boxes until the real models exist. Then the shots get rendered again in Cycles with
   them.
-

@@ -52,6 +52,11 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   render uses Cycles, and finished stills use 128–512 samples with the denoiser on.
   ✔ check: render the Ridge Camp concept (`concept_ridge_camp.py`, doc 17 §6) at 1600×900 with `--samples 256`. It
   should take minutes on the GPU, not the CPU's hour, and look clean.
+- [ ] **Photoreal models, run by Claude** (doc 17 §8). Claude drives Blender Python on this PC: a base mesh per body
+  plan, reshaped per species, with scripted displacement, markings painted from your stock photos, scripted fur
+  (Groom) and LODs. Free CC0 maps come from Poly Haven and ambientCG. **Your part:** look at each species'
+  Cycles turntable next to its reference photo, then approve it or say what's off.
+  ✔ check: the zebra test animal (doc 18 §5) gets your yes.
 - [ ] **Let Claude run the pipeline on your PC** (doc 13 §16).
   - Run Claude Code on the PC (Remote Control or a terminal in the `fleeting` folder). It drives Blender, ComfyUI,
     TRELLIS, MoCapAnything and Unreal from the command line, which is more reliable than computer use (screen
