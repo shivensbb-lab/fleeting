@@ -161,6 +161,7 @@ def render():
     gen = [r for r in beh if r["Name"] not in PRE_MADE]
     clips = [(r["Name"], c) for r in beh for c in r["SpecialClips"].split("|")]
     by_src = {s: [(n, c) for n, c in clips if clip_source(c) == s] for s in ("Film", "Hard", "Additive")}
+    credits = read("reference_credits.csv")
 
     def cname(n):
         return fauna[n]["CommonName"]
@@ -332,6 +333,32 @@ def render():
       "crossing).")
     w("3. **Signature clips**, the stock ones first; the hard ones last, with the generated fallback.")
     w("4. **Fill in the credit list** as files are used.")
+    w("")
+    w("## 6. Zebra test run: what's been found")
+    w("")
+    zebra = [c for c in credits if c["Species"] == "PlainsZebra"]
+    picked = [c for c in zebra if c["Status"] in ("Picked", "Backup")]
+    w(f"The first test animal (§5). Found and checked 2026-12-20: licence read on each item's page, view checked by "
+      f"eye on Commons thumbnails (Pexels and Pixabay clips by their page description: check the motion before "
+      f"MoCap). {len(picked)} picked or backup, {len(zebra) - len(picked)} rejected. Logged in "
+      f"`mara/data/reference_credits.csv`, the credit list.")
+    w("")
+    w("| Use | Status | Item | Author | Licence | Where |")
+    w("|---|---|---|---|---|---|")
+    for c in zebra:
+        w(f"| {c['Kind']}: {c['Use']} | {c['Status']} | [{c['Title']}]({c['URL']}) | {c['Author']} | "
+          f"{c['Licence']} | {c['Location']} |")
+    w("")
+    covered = {c["Use"].split(" ")[0].split(":")[0] for c in picked if c["Kind"] == "Clip"}
+    zfam = next(r for r in beh if r["Name"] == "PlainsZebra")
+    base = next(r for r in sets if r["Name"] == zfam["Family"])["BaseClips"].split("|")
+    need = [c for c in base + zfam["SpecialClips"].split("|") if c not in covered and c != "GrazeStep"]
+    w("**Clips still to find** (stock first, then generate): " + ", ".join(need) + ". Graze covers GrazeStep. "
+      "The idle and alert clips can come from any of the clips above.")
+    w("")
+    sa = [f"{c['Kind'].lower()} {c['Use'].lower()} ({c['Status'].lower()})" for c in picked if "-SA" in c["Licence"]]
+    w(f"**Notes:** the {len(sa)} share-alike files ({', '.join(sa)}) are fine for a game that isn't sold; replace "
+      "them first if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.")
     w("")
     return "\n".join(out) + "\n"
 

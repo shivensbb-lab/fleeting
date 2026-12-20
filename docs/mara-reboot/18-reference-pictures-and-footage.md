@@ -228,3 +228,29 @@ Sources: [Open Generative AI README](https://github.com/Anil-matcha/Open-Generat
 3. **Signature clips**, the stock ones first; the hard ones last, with the generated fallback.
 4. **Fill in the credit list** as files are used.
 
+## 6. Zebra test run: what's been found
+
+The first test animal (§5). Found and checked 2026-12-20: licence read on each item's page, view checked by eye on Commons thumbnails (Pexels and Pixabay clips by their page description: check the motion before MoCap). 14 picked or backup, 1 rejected. Logged in `mara/data/reference_credits.csv`, the credit list.
+
+| Use | Status | Item | Author | Licence | Where |
+|---|---|---|---|---|---|
+| Picture: 3/4 front-left | Picked | [Zebra in the Serengeti (28596410006).jpg](https://commons.wikimedia.org/wiki/File:Zebra_in_the_Serengeti_(28596410006).jpg) | Richard Mortel | CC BY 2.0 | Serengeti, Tanzania |
+| Picture: 3/4 front-left | Backup | [A Zebra in the Masai Mara.jpg](https://commons.wikimedia.org/wiki/File:A_Zebra_in_the_Masai_Mara.jpg) | Muntaka Chasant | CC BY-SA 4.0 | Masai Mara, Kenya |
+| Picture: Plain side | Picked | [Zebra (37484142522).jpg](https://commons.wikimedia.org/wiki/File:Zebra_(37484142522).jpg) | Regina Hart | CC BY 2.0 | Masai Mara, Kenya |
+| Picture: Plain side | Backup | [Equus quagga boehmi (male).jpg](https://commons.wikimedia.org/wiki/File:Equus_quagga_boehmi_(male).jpg) | Hans Hillewaert | CC BY-SA 3.0 | South Luangwa, Zambia |
+| Picture: Front | Picked | [Zebra Standing in Tall Grass.jpg](https://commons.wikimedia.org/wiki/File:Zebra_Standing_in_Tall_Grass.jpg) | Eric Kilby | CC BY-SA 2.0 | Serengeti, Tanzania |
+| Picture: Rear | Picked | [Zebra (23663258608).jpg](https://commons.wikimedia.org/wiki/File:Zebra_(23663258608).jpg) | Regina Hart | CC BY 2.0 | Masai Mara, Kenya |
+| Picture: Head | Picked | [Portrait of a zebra (43858345424).jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_zebra_(43858345424).jpg) | Kandukuru Nagarjun | CC BY 2.0 | Lake Nakuru, Kenya |
+| Picture: Pose: mutual grooming | Picked | [Zebra (36722224683).jpg](https://commons.wikimedia.org/wiki/File:Zebra_(36722224683).jpg) | Regina Hart | CC BY 2.0 | Masai Mara, Kenya |
+| Clip: Walk | Picked | [Two Zebras in Savannah](https://www.pexels.com/video/two-zebras-in-savannah-11025499/) | Roman Odintsov | Pexels License | not stated |
+| Clip: Walk | Backup | [Zebras walking through green foliage](https://pixabay.com/videos/zebra-plains-zebra-animal-mammal-44236/) | NickyPe | Pixabay Content License | not stated |
+| Clip: Gallop | Picked | [Zebras Running Around the Savanna](https://www.pexels.com/video/zebras-running-around-the-savanna-7421701/) | DoomFilms | Pexels License | not stated |
+| Clip: Roll | Picked | [A Zebra Rolling on the Ground](https://www.pexels.com/video/a-zebra-rolling-on-the-ground-5146631/) | Taryn Elliott | Pexels License | not stated |
+| Clip: Drink | Picked | [Plains Zebra coming to drink](https://commons.wikimedia.org/wiki/File:Plains_Zebra_(Equus_quagga_burchellii)_coming_to_drink_....webm) | Bernard Dupont | CC BY-SA 2.0 | Kruger, South Africa |
+| Clip: Graze | Picked | [Zebras at Watering Hole in African Safari](https://www.pexels.com/video/zebras-at-watering-hole-in-african-safari-39120738/) | Magda Ehlers | Pexels License | not stated |
+| Clip: Gallop (herd) | Rejected | [Zebra herd running across the African savanna](https://pixabay.com/videos/zebra-herd-running-african-savanna-365027/) | flutie8211 | Pixabay Content License | not stated |
+
+**Clips still to find** (stock first, then generate): Idle, IdleLook, Trot, Canter, TurnL, TurnR, LieDown, LieIdle, StandUp, Alert, Bolt, Kick, Struggle, Dead, Bite, Bray, SwimCross, MutualGroom. Graze covers GrazeStep. The idle and alert clips can come from any of the clips above.
+
+**Notes:** the 4 share-alike files (picture 3/4 front-left (backup), picture plain side (backup), picture front (picked), clip drink (picked)) are fine for a game that isn't sold; replace them first if that ever changes. Pexels and Pixabay need no credit, but they're logged anyway.
+
