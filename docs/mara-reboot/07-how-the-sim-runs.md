@@ -20,13 +20,13 @@ job done well.
 
 ## 2. Home: the camp
 
-**Working name: "Ridge Camp"** (check the final name isn't a real Mara camp before using it), on the
+**Name: "Ridge Camp"** (Shiv kept it, 2026-12-20; check the final name isn't a real Mara camp before using it), on the
 fictional **Olare Ridge Conservancy**. **It sits on the river** (Shiv): the north bank of the big river through home
 cell (5,3), about 150 m back from the water, at 35.1582 °E, 1.4235 °S, with the reserve across the river (doc 12 §5).
  It's modelled on the *type* of camp found in the real northern conservancies:
 
-- **10 guest tents** on raised wooden decks along a lugga edge: canvas walls, en-suite bucket or hot showers, a
-  verandah facing the plains.
+- **15 guest tents** (Shiv, 2026-12-20) on raised wooden decks along the riverbank: canvas walls, en-suite bucket or hot showers, a
+  verandah facing the river.
 - **Low-density conservancy rules** (one tent per ~700 acres is the real conservancy norm), which is why guiding here
   is different from the crowded reserve.
 - **Solar power, a borehole and a staff of about 40**, mostly from the local Maasai community that owns the land.
@@ -215,6 +215,24 @@ Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 0
 - **Other guides report you too.**
 - **Ethics** is a hidden score that colours everything: guest reviews, network goodwill, community goodwill, and the
   head guide's trust.
+
+### The game's rules checked against the real reserve (2026-12-20)
+
+| Rule | Real reserve | In the game | Status |
+|---|---|---|---|
+| Speed | 50 km/h on graded roads, 30 km/h on all other roads (reserve management plan visitor rules, as quoted by park guides [1][2]; one site says 40 km/h everywhere [3]) | Road 50, Track **30** (was 40), conservancy off-road 25 (a game value), 5 km/h tolerance, 10 s grace (`vehicle_sim.py`) | Changed to match |
+| Fine | Rangers can fine **KES 10,000 on the spot** [3]; the Mara Triangle's fines are on a 2019 chart image [5]. Guides quote up to KES 50,000 for off-road driving in the main reserve [6] | 10,000 KES per breach off the next salary (Shiv's rule) | Matches the on-the-spot fine. A bigger off-road fine is Shiv's call |
+| Unpaid fines | Banned from the Mara Triangle for up to six months [5] | Warning, fine, then suspension from the reserve | Matches |
+| Off-road | Banned in most of the reserve; in the low-use zone only to view lion, leopard or cheetah seen from the road, then straight back [1][2] | No off-road in the reserve; yes in the conservancy | Close. The low-use-zone cat exception is not in yet |
+| Hours | Ticket 06:00–18:00; no entry after 18:30; back in camp (or out) by 19:00; no night drives in the reserve [4] | Afternoon drive ends 18:30; night drives only in the conservancy | Matches. Add a 19:00 "out of the reserve" breach |
+| Busy sightings | More than five vehicles waiting: 10 minutes' viewing, others wait 100 m back (Mara Triangle) [5] | Conservancy caps at 5 per sighting; reserve has no cap | Add the 10-minute / 100 m rule in the reserve |
+
+Still to do: read the management plan PDF itself to confirm the speeds, and the Mara Triangle chart for each fine.
+
+Sources (read 2026-12-20): [1] https://serengetimasaimara.com/self-drive-masai-mara/ ·
+[2] https://masaimara.ke/masai-mara/ · [3] https://masaimara.ke/rules-and-regulations/ ·
+[4] https://maasaimara.ke/entry-fees-rules/ · [5] https://www.maratriangle.org/visit/park-rules ·
+[6] https://www.4x4kenya.com/masai-mara-park-fees-self-drive/
 
 ## 8. Money and reputation
 

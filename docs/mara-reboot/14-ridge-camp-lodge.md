@@ -24,7 +24,7 @@ Ground rules, unchanged:
 
 ## 2. Layout
 
-The lodge is laid out along the riverbank, roughly 600 m end to end. Guests live on the river side, staff on the
+The lodge has **15 guest tents** (Shiv, 2026-12-20) and is laid out along the riverbank, roughly 650 m end to end. Guests live on the river side, staff on the
 landward side, joined by raised boardwalks and sand paths lit with low lanterns.
 
 Concept blockouts of this layout (from the air, the deck and the boardwalk at night): doc 17.
@@ -38,9 +38,9 @@ Concept blockouts of this layout (from the air, the deck and the boardwalk at ni
    guides' quarters      kitchen ── staff mess        askari post
    (your room)               |                          |
  ------------------- back-of-house fence line (a low hedge, not a wall) ----------
-   Tents 1-4      ARRIVAL BOMA ── MAIN AREA (lounge, bar, library, dining deck)    Tents 5-8   Family   Honeymoon
-   (boardwalk)    car park          |            |            |                    (boardwalk) tents    tent
-                                fire pit (boma)  pool deck    spa tent (upgrade)                9-10     (far end)
+   Tents 1-6      ARRIVAL BOMA ── MAIN AREA (lounge, bar, library, dining deck)    Tents 7-12  Family   Honeymoon
+   (boardwalk)    car park          |            |            |                    (boardwalk) tents    tent 15
+                                fire pit (boma)  pool deck    spa tent (upgrade)                13-14    (far end)
                                     |
                           river viewing deck ── waterhole hide (upgrade, upstream)
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ the river (hippos) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -56,9 +56,9 @@ Concept blockouts of this layout (from the air, the deck and the boardwalk at ni
 | **Fire pit (boma)** | Circle of chairs round a fire, facing the river | Dinner stories (doc 07 §4), sundowners in camp on wet days |
 | **Pool deck** | Small plunge pool, loungers, river view | Guests' midday downtime |
 | **River viewing deck** | Benches, a mounted spotting scope | Watching hippos and crocs, quick guest chats |
-| **Guest tents 1–8** | Canvas tents on raised wooden decks: bed, en-suite bucket shower, verandah facing the river | Guests' own space; you only visit by invitation or for an incident |
-| **Family tents 9–10** | Two linked tents sharing a deck | Families (doc 07 guest archetypes) |
-| **Honeymoon tent** | At the far, quietest end, with an outdoor bath | Honeymooners; the longest night walk |
+| **Guest tents 1–12** | Canvas tents on raised wooden decks: bed, en-suite bucket shower, verandah facing the river | Guests' own space; you only visit by invitation or for an incident |
+| **Family tents 13–14** | Two linked tents sharing a deck | Families (doc 07 guest archetypes) |
+| **Honeymoon tent (15)** | At the far, quietest end, with an outdoor bath | Honeymooners; the longest night walk |
 | **Spa tent** (upgrade) | Two treatment beds | Guest happiness on long stays |
 | **Waterhole hide** (upgrade) | Low sunken hide at a waterhole upstream | Photographer guests (already in doc 07 §2) |
 
@@ -109,7 +109,7 @@ The room only changes how it looks and these small perks. It never buys a second
 
 | Game time | On foot at the lodge |
 |---|---|
-| **05:30** | Wake in your room. Walk to the radio room for the briefing board: guests, requests, weather, closed areas |
+| **05:30** | **Every day starts here (Shiv, 2026-12-20): you wake at dawn in your room** (first light is about 06:10, sunrise about 06:30 all year this close to the equator). Never in the vehicle at the gate. Walk to the radio room for the briefing board: guests, requests, weather, closed areas |
 | **05:45** | Workshop: vehicle check, fuel, load the cool box at the kitchen |
 | **06:00** | Collect your guests at the arrival boma and drive out |
 | **10:30** | Back for brunch on the dining deck: talk to your guests and log the morning in the journal |
@@ -155,7 +155,7 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 
 ## 6. Upgrades (Lodge Reputation; the lodge pays, not you)
 
-- **More tents:** 10, then 12, then 14 (the conservancy cap).
+- **More tents:** none needed. The lodge starts at 15 (Shiv, 2026-12-20). Going bigger is Shiv's call.
 - **Spa tent.**
 - **Waterhole hide.**
 - **Fly-camp kit.**
@@ -171,7 +171,7 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 | **Level** | A Level Instance `LI_RidgeCamp` on the home tile, streamed by World Partition like the rest of the map. Tents and open-sided buildings, so **no loading screens and no interiors to stream**, just canvas walls |
 | **Walking** | **First person.** The same on-foot character that changes tyres and does walking safaris, with a full body you can see (legs, hands, shadow; in ray-traced reflections too). Get in and out of the vehicle at the arrival boma and the workshop |
 | **Nap** | An interaction on your bed, 11:00–15:00 only (`TakeMiddayNap()`): fade out, run the simulation forward to 15:15 (guests, staff, animals keep their schedules), fade in. Interrupted by radio calls or incidents. Not a save |
-| **People** | Staff and guests as characters with **StateTree** schedules using **Smart Objects** (a bar stool, a pool lounger, the workshop pit). Up to ~70 people, LODed; off-screen people stay as schedule data only |
+| **People** | Staff and guests as characters with **StateTree** schedules using **Smart Objects** (a bar stool, a pool lounger, the workshop pit). Up to ~75 people (about 30 guests in 15 tents, about 40 staff, a few visitors), LODed; off-screen people stay as schedule data only |
 | **Wildlife in camp** | The same animal actors and territories (doc 12 §6). Camp "visitor" spawns at night (elephant, hippo, bushbuck) and by day (vervets, baboons, hornbills) |
 | **Light at night** | Lanterns and path lights, with only a few shadow-casting lights. **Hardware ray tracing** gives the canvas and thatch their soft night look. Check the cost on Shiv's PC (the `game-visuals` rule: same view, time and seed before and after) |
 | **Save** | Sleeping in your room is the nightly save (doc 11 §6). Guest and staff state, upgrades, the calendar and the things you've bought for your room go into it |
@@ -193,7 +193,7 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 | **Slice 1: Crossing Day** (doc 05) | None: it starts on the road |
 | **Slice 2: a day at camp** (doc 07 §13) | The **core lodge**: your room, radio room, workshop, kitchen, arrival boma, main area, fire pit, two guest tents, the askari path. Walking on foot, staff schedules, one night incident |
 | **OW-1** (doc 11 §7) | Lodge placed on the real terrain on the river; drive between it and Crossing Day |
-| **OW-2: the daily loop** | **The full lodge:** all ten tents, pool, viewing deck, staff mess, back of house, guest schedules, airstrip arrivals, night events |
+| **OW-2: the daily loop** | **The full lodge:** all 15 tents, pool, viewing deck, staff mess, back of house, guest schedules, airstrip arrivals, night events |
 | **OW-5: career** | Upgrades (tents, spa, hide, fly-camp), head-guide duties, teaching spotters |
 
 ## 10. Decided (Shiv, 2026-12-20)
@@ -202,5 +202,6 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 2. **Midday: both.** The 45 real minutes stay fully playable, and you can nap in your room to skip to the afternoon
    (it doesn't end the day or save).
 3. **Your room: yes,** you can spend your salary on things for it (§2).
-4. **Size:** not answered yet, so it stays at **10 guest tents** to start (as in doc 07), growing to 12 and 14 with
-   upgrades. Still open if you want it bigger.
+4. **Size: 15 guest tents** from the start (tents 1–12, family tents 13–14, honeymoon tent 15).
+5. **Name: Ridge Camp** stays (still check it isn't a real Mara camp's name before release).
+6. **Day start: wake at dawn in your room** (05:30), not in the vehicle at the gate.

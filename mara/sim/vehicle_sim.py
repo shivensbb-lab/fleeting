@@ -28,7 +28,10 @@ FOUR_LOW_TOP_KMH = 30.0                   # the low range runs out of gears
 DIFF_LOCK_TURN_LIMIT = 0.5                # locked, the steering fights you: at most half lock
 
 FORD_MAX_KMH = 7.0                        # faster than this, the bow wave swamps the air intake
-SPEED_LIMIT_KMH = {"Road": 50.0, "Track": 40.0, "OffRoad": 25.0}  # game values: check against the park rules
+# Reserve management plan visitor rules (as quoted by several park guides, 2026-12-20; the plan PDF itself not yet
+# read): 50 km/h on graded roads, 30 km/h on all other roads. Off-road is banned in most of the reserve; in the
+# conservancy it's allowed, and 25 km/h there is a game value (slower than any road).
+SPEED_LIMIT_KMH = {"Road": 50.0, "Track": 30.0, "OffRoad": 25.0}
 SPEED_TOLERANCE_KMH = 5.0
 SPEEDING_GRACE_S = 10.0                   # a brief spike isn't a breach; ten seconds over the limit is
 

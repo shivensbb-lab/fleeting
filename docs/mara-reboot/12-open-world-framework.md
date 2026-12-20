@@ -57,16 +57,16 @@ save point, which fits the "sleep ends the day" rule. An autosave for crashes ca
 ### Time, distance and no fast travel (Shiv: 10 real minutes per game hour, no fast travel)
 
 The clock runs at **6×** in every activity (`RealMinutesPerGameDay` = 240). The vehicle drives at real speed, so one
-game hour of driving covers about 7 km at 40 km/h:
+game hour of driving covers about 5 km at 30 km/h, the legal limit on reserve tracks (50 km/h on graded roads; doc 07 §7):
 
-| | Game time | Real time | Distance at 40 km/h on a track |
+| | Game time | Real time | Distance at 30 km/h on a track |
 |---|---|---|---|
-| Morning drive 06:15–09:45 | 3 h 30 | **35 min** | ~23 km |
-| Afternoon drive 16:00–18:30 | 2 h 30 | 25 min | ~17 km |
+| Morning drive 06:15–09:45 | 3 h 30 | **35 min** | ~17 km |
+| Afternoon drive 16:00–18:30 | 2 h 30 | 25 min | ~12 km |
 | Waking day 05:30 → bed at 20:00 | 14 h 30 | 2 h 25 | |
 | Waking day 05:30 → bed at 22:00 | 16 h 30 | **2 h 45** | |
 | A whole 24 h | 24 h | 4 h (the night is skipped by sleeping) | |
-| Camp → Crossing Day tile (~13 km) | **~2 h** | ~20 min | 13 km |
+| Camp → Crossing Day tile (~13 km) | **~2 h 30** | ~25 min | 13 km |
 
 A full working day fits in an evening's play, and the bed (the save point) is a natural place to stop. The catch is
 distance: a drive covers about half the ground a real one would, so the good sightings have to be **close to where

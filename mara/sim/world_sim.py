@@ -15,7 +15,7 @@ import os
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 
 # ---- clock ---------------------------------------------------------------------------------------------------------
-WAKE_MINUTE = 5 * 60 + 30          # alarm, 05:30
+WAKE_MINUTE = 5 * 60 + 30          # alarm, 05:30: every day starts at dawn in your room (Shiv, 2026-12-20)
 EARLIEST_BED_MINUTE = 20 * 60      # the tent bed is offered from 20:00; before that it's a nap
 LATE_MINUTE = 23 * 60              # guide starts yawning; the HUD nags
 COLLAPSE_MINUTE = 26 * 60          # 02:00: you fall asleep wherever you are

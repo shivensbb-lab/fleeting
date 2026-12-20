@@ -11,8 +11,8 @@ the scale sheet. No paid image APIs, no downloads, and no one else's art.
 ![Ridge Camp from the air](media/concept_aerial.jpg)
 
 17:36 on 14 August (Crossing Day), sun 16° up in the west-north-west. The camp sits on the north bank:
-- tents 1–4 to the west of the main area, 5–8 to the east;
-- the two family tents and the honeymoon tent at the quiet end;
+- 15 tents (Shiv, 2026-12-20): tents 1–6 to the west of the main area, 7–12 to the east;
+- the two family tents (13–14) and the honeymoon tent (15) at the quiet end;
 - the boardwalk runs along the bank between them (doc 14 §2).
 
 Across the river are open plains with a few acacias and a plains herd. That view is the reason the camp faces south.

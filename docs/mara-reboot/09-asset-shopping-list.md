@@ -79,7 +79,7 @@ can't fake.
 | Ranger patrol vehicle | BUILD | No real KWS/county insignia |
 | Spare tyre, jack, pump, tools for the tyre minigame | BUILD / FREE | — |
 | Camp yard, fuel bunker, breakfast deck | BUILD | Fictional camp ("Ridge Camp" is a placeholder); no real camp's architecture copied |
-| The full lodge: 10 tents, main area, pool, back of house (doc 14) | BUILD | Blender shapes, Poly Haven / Megascans materials and props, MetaHuman staff and guests; all free |
+| The full lodge: 15 tents, main area, pool, back of house (doc 14) | BUILD | Blender shapes, Poly Haven / Megascans materials and props, MetaHuman staff and guests; all free |
 
 ### Effects
 

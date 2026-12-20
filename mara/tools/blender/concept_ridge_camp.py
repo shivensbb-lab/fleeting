@@ -7,7 +7,8 @@ Free route only: everything is built here from simple shapes and procedural mate
 CPU. No downloads, no image APIs. It's a blockout, not final art:
 - the riverbank is procedural, shaped like the real Mara near camp (33 m wide, ~2.2 m deep: the river-map bake), not
   the real DEM;
-- the camp follows doc 14 §2: tents 1-4 west of the main area, 5-8 east, family tents 9-10, then the honeymoon tent;
+- the camp follows doc 14 §2 (15 tents, Shiv): tents 1-6 west of the main area, 7-12 east, family tents 13-14, then the
+  honeymoon tent (15);
   boardwalk along the bank; back of house behind;
 - the sun comes from world_sim.sun_position for 14 August (Crossing Day) at camp, so a shot's light is reproducible
   (the game-visuals rule: same view, time and seed before and after).
@@ -339,18 +340,18 @@ def plains_herd(cx, cy, n, rng):
 
 # ---- the camp (doc 14 §2) ------------------------------------------------------------------------------------------
 def build_camp(rng, night=False):
-    xs_west = [-150, -122, -94, -66]           # tents 1-4
-    xs_east = [62, 90, 118, 146]               # tents 5-8
+    xs_west = [-206, -178, -150, -122, -94, -66]   # tents 1-6
+    xs_east = [62, 90, 118, 146, 174, 202]         # tents 7-12
     tents = []
     for i, x in enumerate(xs_west + xs_east):
         y = river_y(x) + RIVER_W / 2 + 24
         guest_tent("Tent%d" % (i + 1), x, y, lit=night and i % 3 != 1)
         tents.append((x, y))
-    for i, x in enumerate((180, 200)):         # family tents 9-10, linked
+    for i, x in enumerate((236, 256)):         # family tents 13-14, linked
         y = river_y(x) + RIVER_W / 2 + 26
-        guest_tent("Family%d" % (i + 9), x, y, big=True, lit=night)
+        guest_tent("Family%d" % (i + 13), x, y, big=True, lit=night)
         tents.append((x, y))
-    x = 250                                    # honeymoon tent at the far, quiet end
+    x = 306                                    # honeymoon tent (15) at the far, quiet end
     y = river_y(x) + RIVER_W / 2 + 22
     guest_tent("Honeymoon", x, y, big=True, lit=night)
     zh = ground_h(x + 7, y - 2)
@@ -382,7 +383,7 @@ def build_camp(rng, night=False):
         box("Boma_chair", (fx + 4.5 * math.cos(a), fy + 4.5 * math.sin(a), zf + 0.4), (0.7, 0.7, 0.8), "canvas")
 
     # Boardwalk linking everything along the bank
-    path = tents[:4] + [(-14, my), (6, my - 2), (24, my + 2)] + tents[4:]
+    path = tents[:6] + [(-14, my), (6, my - 2), (24, my + 2)] + tents[6:]
     for (x0, y0), (x1, y1) in zip(path, path[1:]):
         mx, my2 = (x0 + x1) / 2, (y0 + y1) / 2 + 9
         length = math.hypot(x1 - x0, y1 - y0)
@@ -419,7 +420,7 @@ def build_camp(rng, night=False):
 
     # Trees: riverine canopy over the camp bank, scattered acacia on the plains across the river
     for _ in range(70):
-        x = rng.uniform(-300, 320)
+        x = rng.uniform(-340, 360)
         y = river_y(x) + RIVER_W / 2 + rng.uniform(8, 95)
         if 24 < y - river_y(x) - RIVER_W / 2 < 42:
             continue  # keep the boardwalk line clear
