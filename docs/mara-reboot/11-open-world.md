@@ -83,7 +83,7 @@ fit together exactly:
 ```bash
 cd mara/tools/terrain
 # Phase 1: the 3x3 block around Crossing Day (23 km square)
-python build_mara_terrain.py --out ./out --world-tiles 3,3 4,3 5,3 3,4 4,4 5,4 3,5 4,5 5,5
+python build_mara_terrain.py --out ./out --world-tiles 3,2 4,2 5,2 3,3 4,3 5,3 3,4 4,4 5,4
 # Everything
 python build_mara_terrain.py --out ./out --world-tiles all
 ```

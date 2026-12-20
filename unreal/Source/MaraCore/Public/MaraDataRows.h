@@ -589,3 +589,56 @@ struct FMaraMapRouteRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Source;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Map") FString Notes;
 };
+
+/** Radio channels (doc 07 §3). Order matches radio_lines.CHANNELS. */
+UENUM(BlueprintType)
+enum class EMaraRadioChannel : uint8
+{
+	Camp,
+	ConservancyGuides,
+	ReserveShared,
+	Emergency
+};
+
+/** What makes someone talk on the radio. Order matches radio_lines.TRIGGERS and MaraRadioLines::ETrigger. */
+UENUM(BlueprintType)
+enum class EMaraRadioTrigger : uint8
+{
+	CurfewWarning,
+	AfterCurfew,
+	OffRoad,
+	TooCloseToCat,
+	SightingFull,
+	Overstayed,
+	Speeding,
+	ClosedArea,
+	FineIssued,
+	RadioNearWildlife,
+	SightingShared,
+	SightingAskedFor,
+	SightingOver,
+	CrossingBuilding,
+	CrossingOn,
+	VehicleStuck,
+	Breakdown,
+	GuestHurt,
+	CampCheckIn,
+	CampRequest
+};
+
+/** DT_RadioLines.csv - what rangers, other guides, the head guide and the camp manager say on the radio. Tokens in
+ *  Line: {Player} {Species} {Place} {Minutes} {Fine} {Code}. Speaker: Ranger, HeadGuide, CampManager, RivalGuide. */
+USTRUCT(BlueprintType)
+struct FMaraRadioLineRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") EMaraRadioTrigger Trigger = EMaraRadioTrigger::CampCheckIn;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") FName Speaker;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") EMaraRadioChannel Channel = EMaraRadioChannel::Camp;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") FName Language;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") FText Line;
+	/** Relative chance among the lines for the same trigger. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") float Weight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Radio") FString Notes;
+};

@@ -1,0 +1,40 @@
+Name,Trigger,Speaker,Channel,Language,Line,Weight,Notes
+Curfew_1,CurfewWarning,HeadGuide,Camp,English,"{Player}, it's half past six. Start heading out, the gate rangers won't wait for you.",1.0,"Mama Njeri at 18:30 if you're still in the reserve: no entry after 18:30, out by 19:00 (management plan, doc 07 §7)"
+Curfew_2,CurfewWarning,HeadGuide,Camp,Swahili,"{Player}, saa moja jioni inakaribia. Rudi sasa.",0.5,"EN: '{Player}, seven in the evening is close. Come back now.' Saa moja jioni = 19:00. Check with a native speaker"
+Curfew_3,CurfewWarning,RivalGuide,ReserveShared,English,"Clock's ticking, friends. Whoever's still out by {Place}, start rolling.",0.5,Another guide reminding everyone on the shared channel
+AfterCurfew_1,AfterCurfew,Ranger,ReserveShared,English,"Vehicle near {Place}, it's after seven. You should be out of the reserve. Come to the gate.",1.0,Ranger call after 19:00 inside the reserve; a breach (park_rules.after_curfew)
+AfterCurfew_2,AfterCurfew,HeadGuide,Camp,English,"{Player}, where are you? It's past seven. Talk to me.",0.7,Mama Njeri worried; the camp hears it too
+OffRoad_1,OffRoad,Ranger,ReserveShared,English,"Vehicle at {Place}, you're off the road. Back on the track, now.",1.0,Off-road where it isn't allowed: High Use zone or within 1.5 km of the Mara (park_rules.off_road_allowed)
+OffRoad_2,OffRoad,Ranger,ReserveShared,English,"Driver, this is the river zone. No leaving the road here. I'm writing it down.",0.6,Use when the breach is in the Mara River Zone
+OffRoad_3,OffRoad,RivalGuide,ConservancyGuides,English,"Eh, someone's cutting across the plain near {Place}. Rangers will see that.",0.4,A rival notices; costs network goodwill
+TooClose_1,TooCloseToCat,Ranger,ReserveShared,English,"You're too close to the {Species}. Twenty-five metres, back off.",1.0,Closer than 25 m to a big cat (park_rules.sighting_breach)
+TooClose_2,TooCloseToCat,RivalGuide,ConservancyGuides,English,"Take it easy, my friend, you're pushing that {Species}.",0.6,Kamau's line from doc 08 beat 3 in another form
+SightingFull_1,SightingFull,Ranger,ReserveShared,English,"Five cars already on the {Species}. Wait a hundred metres back for your turn.",1.0,Joining a sighting that already has five vehicles
+SightingFull_2,SightingFull,RivalGuide,ConservancyGuides,English,"We're five here at {Place}. Hold back, we'll call you in.",0.7,Polite queueing between guides
+Overstay_1,Overstayed,Ranger,ReserveShared,English,"You've had your {Minutes} minutes with the {Species}. Others are waiting. Move on.",1.0,"15 minutes once others are waiting, 10 in the Mara Triangle"
+Overstay_2,Overstayed,RivalGuide,ConservancyGuides,English,"Rafiki, we've been waiting. Give us a turn at the {Species}?",0.8,"Rafiki = friend. Costs network goodwill if ignored"
+Speeding_1,Speeding,Ranger,ReserveShared,English,"Vehicle on the {Place} road, slow down. Fifty on the main road, thirty on the tracks.",1.0,Speed limits from the management plan (vehicle_sim)
+Speeding_2,Speeding,HeadGuide,Camp,Swahili,"Pole pole, {Player}. Guests first, speed last.",0.6,"EN: 'Slowly, {Player}...' (mixed Swahili/English, how guides talk). Check with a native speaker"
+ClosedArea_1,ClosedArea,HeadGuide,Camp,English,"{Player}, that area isn't yours yet. Turn back before a ranger finds you there.",1.0,OnEnteredClosedArea (doc 12 §5); fine follows if you stay
+Fine_1,FineIssued,Ranger,ReserveShared,English,"That's a fine, driver. {Fine} shillings. Your camp will hear about it.",1.0,"10,000 KES per breach, off the next salary (doc 07 §7)"
+Fine_2,FineIssued,CampManager,Camp,English,"{Player}, the rangers called. {Fine} shillings. We'll talk when you're back.",0.8,The camp manager hears about every fine
+RadioQuiet_1,RadioNearWildlife,HeadGuide,Camp,English,"{Player}, turn your radio down at sightings. The animals hear it before the guests do.",1.0,Plan visitor code: no two-way radios near wildlife; keep the volume low
+Share_1,SightingShared,RivalGuide,ConservancyGuides,English,"{Code} near {Place}. Quiet, resting, plenty of room.",1.0,"A rival shares a sighting; {Code} is the code word (only 'Mfalme' for lion is taught yet, doc 08)"
+Share_2,SightingShared,RivalGuide,ConservancyGuides,English,"Who's around {Place}? I've got {Code}, moving to the water.",0.8,
+Share_3,SightingShared,HeadGuide,Camp,English,"{Player}, Kamau says {Code} near {Place}.",0.6,Relay through camp as in doc 08 beat 2
+Ask_1,SightingAskedFor,RivalGuide,ConservancyGuides,English,"Anyone seen {Code} this morning? My guests have come a long way.",1.0,A rival asks; answering earns goodwill (PlayerSharesSighting)
+SightingOver_1,SightingOver,RivalGuide,ConservancyGuides,English,"{Species} has gone into the bushes at {Place}. Nothing to see now.",1.0,Saves others a wasted drive
+CrossingBuild_1,CrossingBuilding,RivalGuide,ConservancyGuides,English,"Big herd building up at {Place}. Could go any minute.",1.0,Wildebeest gathering at a crossing (DT_MapPlaces crossings)
+CrossingBuild_2,CrossingBuilding,HeadGuide,Camp,English,"{Player}, the herds are bunching at {Place}. Park back from the edge and let them choose.",0.8,"Good practice: stay back so the animals cross, don't block their landing"
+CrossingOn_1,CrossingOn,RivalGuide,ConservancyGuides,English,"They're crossing! {Place}, they're in the water!",1.0,
+CrossingOn_2,CrossingOn,Ranger,ReserveShared,English,"All vehicles at {Place}, stay behind the line. Don't block the exit.",0.8,Rangers manage crossings (plan visitor code §5 at migration river crossings)
+Stuck_1,VehicleStuck,RivalGuide,ConservancyGuides,English,"I'm stuck in the mud near {Place}. Anyone close with a tow strap?",1.0,Helping earns goodwill (PlayerHelpedVehicle)
+Stuck_2,VehicleStuck,RivalGuide,ConservancyGuides,Swahili,"Gari limekwama karibu na {Place}. Msaada tafadhali.",0.6,"EN: 'Car stuck near {Place}. Help please.' Check with a native speaker"
+Breakdown_1,Breakdown,HeadGuide,Camp,English,"Stay in the car, {Player}. The mechanic is coming from camp. Tell me where you are.",1.0,After a breakdown the player waits or fixes it (vehicle faults)
+Hurt_1,GuestHurt,HeadGuide,Emergency,English,"Emergency channel. {Player}, keep them still, I'm calling the flying doctors. Give me your exact spot.",1.0,Guest injury or illness; the emergency channel
+Hurt_2,GuestHurt,Ranger,Emergency,English,"Ranger vehicle on the way to {Place}. Ten minutes.",0.8,
+CheckIn_1,CampCheckIn,HeadGuide,Camp,English,"Morning, {Player}. Radio check. Where are you heading?",1.0,Start of a drive
+CheckIn_2,CampCheckIn,CampManager,Camp,English,"{Player}, breakfast is set up at the usual tree. Tell me when you're twenty minutes out.",0.8,Bush breakfast timing
+CheckIn_3,CampCheckIn,HeadGuide,Camp,Swahili,"Sawa sawa, {Player}. Asante.",0.5,"EN: 'All good, {Player}. Thanks.'"
+Request_1,CampRequest,CampManager,Camp,English,"{Player}, the guests in tent nine want a sundowner by the river tonight. Can you do it?",1.0,Side jobs from the camp manager (doc 14)
+Request_2,CampRequest,CampManager,Camp,English,"New guests landing at {Place} airstrip at four. Pick them up on your way back.",0.8,Airstrip pickups (DT_MapPlaces airstrips)

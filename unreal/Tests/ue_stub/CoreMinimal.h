@@ -178,6 +178,15 @@ struct FString
 	bool StartsWith(const FString& P) const { return S.rfind(P.S, 0) == 0; }
 	bool Contains(const FString& P) const { return S.find(P.S) != std::string::npos; }
 	FString TrimStartAndEnd() const { return *this; }
+	// Real: FString Replace(const TCHAR* From, const TCHAR* To, ESearchCase::Type = IgnoreCase) const
+	FString Replace(const char* From, const char* To, ESearchCase = IgnoreCase) const
+	{
+		std::string Out = S;
+		const std::string F(From), T(To);
+		if (F.empty()) return FString(Out);
+		for (size_t I = Out.find(F); I != std::string::npos; I = Out.find(F, I + T.size())) Out.replace(I, F.size(), T);
+		return FString(Out);
+	}
 	FString ToLower() const { return *this; }
 	bool Split(const FString& Sep, FString* L, FString* R, ESearchCase = IgnoreCase, ESearchDir = FromStart) const
 	{

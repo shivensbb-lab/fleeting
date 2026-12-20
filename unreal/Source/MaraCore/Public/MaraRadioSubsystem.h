@@ -7,16 +7,9 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "MaraDataRows.h"
+#include "Engine/DataTable.h"
 #include "MaraRadioSubsystem.generated.h"
-
-UENUM(BlueprintType)
-enum class EMaraRadioChannel : uint8
-{
-	Camp,
-	ConservancyGuides,
-	ReserveShared,
-	Emergency
-};
 
 USTRUCT(BlueprintType)
 struct FMaraRadioMessage
@@ -45,8 +38,20 @@ class MARACORE_API UMaraRadioSubsystem : public UWorldSubsystem
 	GENERATED_BODY()
 
 public:
+	/** Loads DT_RadioLines and listens to the drive subsystem's park breaches, so a ranger calls each one in. */
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+
 	UFUNCTION(BlueprintCallable, Category = "MARA|Radio")
 	void Send(FMaraRadioMessage Message);
+
+	/** Picks a line for Trigger from DT_RadioLines (by weight, Roll in 0..1), fills its {Tokens} (keys without the
+	 *  braces, e.g. "Species"), sends it and returns true. False if no line exists for the trigger. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Radio")
+	bool SayLine(EMaraRadioTrigger Trigger, const TMap<FString, FString>& Tokens, float Roll);
+
+	/** Ranger call for a park-rule breach (bound to UMaraDriveSubsystem::OnParkBreach). */
+	UFUNCTION()
+	void HandleParkBreach(EMaraParkBreach Breach);
 
 	/** Player shares a sighting: goodwill up, unless the sighting is already crowded or it was a den/rule-sensitive one. */
 	UFUNCTION(BlueprintCallable, Category = "MARA|Radio")
@@ -82,6 +87,7 @@ public:
 private:
 	void AddGoodwill(float Delta) { NetworkGoodwill = FMath::Clamp(NetworkGoodwill + Delta, 0.f, 1.f); }
 
+	UPROPERTY(Transient) TObjectPtr<UDataTable> LinesTable;
 	UPROPERTY() TArray<FMaraRadioMessage> Log;
 	UPROPERTY() TSet<FName> KnownCodeWords;
 	UPROPERTY() float NetworkGoodwill = 0.4f;

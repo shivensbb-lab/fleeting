@@ -61,13 +61,17 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraSpeciesBehaviourRow"))
 	TSoftObjectPtr<UDataTable> SpeciesBehaviour;
 
+	/** DT_RadioLines (FMaraRadioLineRow): what rangers, guides and camp staff say on the radio. */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraRadioLineRow"))
+	TSoftObjectPtr<UDataTable> RadioLines;
+
 	/** World position of the top-left corner (north-west) of terrain tile x0_y0, i.e. the tiled Landscape's origin.
 	 *  The Landscape must be unrotated (X east, Y south). */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")
 	FVector LandscapeGridOrigin = FVector::ZeroVector;
 
-	/** Ridge Camp, on the north bank of the river in home cell (5,3), in Landscape-grid local cm (add
-	 *  LandscapeGridOrigin for world space). 35.1582 E, 1.4235 S. Where you wake and where the tent bed is. */
+	/** Ridge Camp, on the river in home cell (5,2), 1.6 km north of the reserve, in Landscape-grid local cm (add
+	 *  LandscapeGridOrigin for world space). 35.1509 E, 1.3170 S. Where you wake and where the tent bed is. */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")
 	FVector CampGridLocalCm = FVector(3907968.0, 1927164.0, 0.0);
 

@@ -125,6 +125,16 @@ saves 5 minutes and raises fault chances all day.
   - don't flood them,
   - give way at a sighting when it's another vehicle's turn,
   - help a stuck vehicle.
+- **Who talks, and when** (`DT_RadioLines.csv`, 39 lines, `radio_lines.py`): **rangers** on the reserve channel call
+  in every park-rule breach (after 19:00, off-road, too close to a big cat, joining a full sighting, overstaying),
+  speeding, crossings and fines; **other guides** share and ask for sightings (in code words), say when an animal has
+  gone, queue politely at busy sightings, call crossings and ask for help when stuck; **Mama Njeri**, the head guide,
+  gives the 18:30 "head out" warning, check-ins, breakdown and emergency calls; the **camp manager** sends side jobs,
+  airstrip pickups, bush-breakfast timing, and hears about every fine. Every breach the drive subsystem reports
+  (`ReportParkBreach`) makes a ranger say a line automatically (`UMaraRadioSubsystem::HandleParkBreach`) and costs a
+  little network goodwill. Other triggers are called from gameplay with `SayLine(Trigger, Tokens, Roll)`; tokens are
+  {Player}, {Species}, {Place}, {Minutes}, {Fine}, {Code}. A few lines are in Swahili with the English in the notes;
+  **have a native speaker check them** before recording, as with the Maa in doc 08.
 
 ## 4. Guests
 
