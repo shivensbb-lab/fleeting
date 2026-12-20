@@ -25,7 +25,7 @@ step "2. Test vectors are up to date with the models"
 mkdir -p "$BUILD/vectors_before"
 cp unreal/Tests/*.csv "$BUILD/vectors_before/"
 for gen in mara/sim/make_test_vectors.py mara/sim/make_world_vectors.py mara/sim/make_territory_vectors.py \
-           mara/sim/make_effects_vectors.py mara/sim/make_spawn_vectors.py mara/sim/make_herd_vectors.py; do
+           mara/sim/make_effects_vectors.py mara/sim/make_spawn_vectors.py mara/sim/make_herd_vectors.py mara/sim/make_camera_vectors.py; do
   [ -f "$gen" ] && run python3 "$gen" >/dev/null
 done
 vectors_unchanged() {
@@ -53,6 +53,7 @@ run build_and_run mara_territory_test unreal/Tests
 [ -f unreal/Tests/mara_effects_test.cpp ] && run build_and_run mara_effects_test unreal/Tests
 [ -f unreal/Tests/mara_spawn_test.cpp ] && run build_and_run mara_spawn_test unreal/Tests/mara_spawn_vectors.csv
 [ -f unreal/Tests/mara_herd_test.cpp ] && run build_and_run mara_herd_test unreal/Tests/mara_herd_vectors.csv
+[ -f unreal/Tests/mara_camera_test.cpp ] && run build_and_run mara_camera_test unreal/Tests/mara_camera_vectors.csv
 
 step "4. Unreal classes compile against the stub engine (syntax and types, no Unreal needed)"
 if [ -f unreal/Tests/ue_stub/check_unreal_sources.sh ]; then
