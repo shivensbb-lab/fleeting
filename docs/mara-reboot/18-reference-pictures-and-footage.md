@@ -61,7 +61,7 @@ Rules:
 | Spotted hyena | dog type | 0.8 m, 1.4 m | back sloping down from high shoulders, round ears, dark spots on a sandy coat, short tail with a dark tuft | one model | stock |
 | African wild dog | dog type | 0.7 m, 1.0 m | blotched black, tan and white coat (each dog different), big round ears, white tail tip | one model | stock |
 | Eastern black rhino | rhino | 1.6 m, 3.3 m | two horns, pointed hooked upper lip, head carried high, grey skin, no neck hump | one model | stock |
-| Common hippopotamus | hippo | 1.5 m, 4.0 m | barrel body on short legs, eyes, ears and nostrils on top of the head, pinkish skin round eyes and mouth | one model | stock |
+| Common hippopotamus | hippo | 1.5 m, 3.4 m | barrel body on short legs, eyes, ears and nostrils on top of the head, pinkish skin round eyes and mouth | one model | stock |
 | Masai giraffe | giraffe | 3.3 m, 4.7 m | Masai giraffe: jagged, leaf-shaped dark brown patches on cream, two ossicones, pale lower legs | one model | stock |
 | Cape buffalo | buffalo | 1.5 m, 3.0 m | heavy horns curving down then up, joined in a boss on bulls; drooping fringed ears; dark coat | one model | stock |
 | Western white-bearded wildebeest | horse type | 1.3 m, 2.2 m | white beard, slate-grey coat with darker bands on the neck and shoulders, black mane, cow-like horns on both sexes, long face | one model | stock |
@@ -204,15 +204,14 @@ Shiv's app for this is **Open Generative AI** (open source, MIT), with **Wan** a
 
 - **Local mode only.** The app's default is cloud models through Muapi.ai, which takes credits and an account. That breaks two rules: no paid APIs, and nothing signed up for or bought. Use the desktop app's local generation instead.
 - **Pictures:** the desktop app's local engine runs SDXL (and SD 1.5, Z-Image). Wan2GP (below) adds more image models.
-- **Clips:** **Wan 2.2 image-to-video**, through a Wan2GP server on his own PC that the app points at. Start from the species' reference picture so the animal matches its model.
-- **MiniMax: check it runs locally.** In the app, MiniMax looks like a cloud model reached through Muapi (that's what the project's README suggests). If his copy only reaches it through the cloud, skip it and use Wan. If it truly runs on his GPU, it's fine.
-- **VRAM:** Wan2GP is made for consumer GPUs; whether a given Wan 2.2 model fits his 16 GB card at the length needed is to be checked on the card.
+- **Clips:** **Wan 2.2 image-to-video** (runs locally on his PC, Shiv 2026-12-20), through the app's local route. Start from the species' reference picture so the animal matches its model.
+- **MiniMax** runs locally on his PC too (Shiv, 2026-12-20: "Both run locally"), so it's a second clip model next to Wan. Use whichever gives cleaner legs for the species; keep it in local mode.
 
 | Job | In Open Generative AI | Runs where | Licence (game not sold) |
 |---|---|---|---|
 | Picture | SDXL (local engine) | His PC | Fine |
 | Clip | Wan 2.2 image-to-video (Wan2GP) | His PC | Fine (Apache 2.0) |
-| Clip | MiniMax | Check: cloud via Muapi means credits | Fine if local; skip if cloud |
+| Clip | MiniMax | His PC | Fine (not sold) |
 
 **Checks (generated pictures and clips get these wrong often):**
 - **Picture prompt**: `full body photo of a single adult <species>, <must show>, standing, side-on three-quarter view, plain light grey background, soft even light, sharp focus, wildlife field guide plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.

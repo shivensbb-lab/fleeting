@@ -11,6 +11,8 @@ import json
 import os
 from collections import OrderedDict
 
+import species_ranges
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(ROOT, "mara", "data")
@@ -103,9 +105,9 @@ def render():
         " animation clips it needs. These sheets are what the animators, the herd code (`MaraHerd.h`) and the"
         " MoCapAnything clip list (doc 13 §15) work from.",
         "",
-        "- **Numbers are researched starting values** (adult, male where the sexes differ), rounded. Check them"
-        " against a field guide before final tuning; the game reads them from `DT_SpeciesBehaviour`, so a fix is"
-        " one cell.",
+        "- **Numbers** are adult (male where the sexes differ), rounded, and **checked against published adult"
+        " ranges** (2026-12-20, table below; `test_species_ranges.py` fails if one drifts outside). The game reads"
+        " them from `DT_SpeciesBehaviour`, so a fix is one cell.",
         "- **Distances** come from `DT_Fauna` (doc 07 §4): the alert distance for a vehicle, the closest the park"
         " rules let you go, and the alert distance on foot. Closer than the alert distance, the animal does its"
         " reaction below. The reaction is per species; the herd code (`MaraHerd.h`) adds the real-world build-up: a stare first, then the reaction if you keep coming.",
@@ -131,6 +133,23 @@ def render():
         out.append("| %s | %s | %s / %s | %s | %s | %s | %s |" % (
             f["CommonName"], b["Family"].replace("_", " "), kmh(b["WalkMps"]), kmh(top) if float(top) else "–",
             b["VehicleReaction"], b["FootReaction"], b["Diet"], b["HuntStyle"]))
+    out += [
+        "",
+        "## Checked against published ranges",
+        "",
+        "Game value, then the published adult range (both sexes). Top speed: the game's sprint (flight for perching"
+        " birds) and the fastest reported. Sources: " + "; ".join("**%s** = %s" % (k, v) for k, v in
+                                                                 species_ranges.LABELS.items()) + ".",
+        "",
+        "| Species | Height m | Length m | Mass kg | Top km/h | Sources |",
+        "|---|---|---|---|---|---|",
+    ]
+    for b in behaviour:
+        h, ln, kg, top, src = species_ranges.RANGES[b["Name"]]
+        game_top = b["SprintMps"] if float(b["SprintMps"]) > 0 else b["FlyMps"]
+        out.append("| %s | %s (%g–%g) | %s (%g–%g) | %s (%g–%g) | %s (max %s) | %s |" % (
+            fauna[b["Name"]]["CommonName"], b["ShoulderHeight_m"], h[0], h[1], b["BodyLength_m"], ln[0], ln[1],
+            b["Mass_kg"], kg[0], kg[1], kmh(game_top), kmh(top[1]), ", ".join(src)))
     out += [
         "",
         "## Clip sets per skeleton family",

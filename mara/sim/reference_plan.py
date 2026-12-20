@@ -299,19 +299,17 @@ def render():
       "local generation instead.")
     w("- **Pictures:** the desktop app's local engine runs SDXL (and SD 1.5, Z-Image). Wan2GP (below) adds more "
       "image models.")
-    w("- **Clips:** **Wan 2.2 image-to-video**, through a Wan2GP server on his own PC that the app points at. "
+    w("- **Clips:** **Wan 2.2 image-to-video** (runs locally on his PC, Shiv 2026-12-20), through the app's local "
+      "route. "
       "Start from the species' reference picture so the animal matches its model.")
-    w("- **MiniMax: check it runs locally.** In the app, MiniMax looks like a cloud model reached through Muapi "
-      "(that's what the project's README suggests). If his copy only reaches it through the cloud, skip it and use "
-      "Wan. If it truly runs on his GPU, it's fine.")
-    w("- **VRAM:** Wan2GP is made for consumer GPUs; whether a given Wan 2.2 model fits his 16 GB card at the "
-      "length needed is to be checked on the card.")
+    w("- **MiniMax** runs locally on his PC too (Shiv, 2026-12-20: \"Both run locally\"), so it's a second clip "
+      "model next to Wan. Use whichever gives cleaner legs for the species; keep it in local mode.")
     w("")
     w("| Job | In Open Generative AI | Runs where | Licence (game not sold) |")
     w("|---|---|---|---|")
     w("| Picture | SDXL (local engine) | His PC | Fine |")
     w("| Clip | Wan 2.2 image-to-video (Wan2GP) | His PC | Fine (Apache 2.0) |")
-    w("| Clip | MiniMax | Check: cloud via Muapi means credits | Fine if local; skip if cloud |")
+    w("| Clip | MiniMax | His PC | Fine (not sold) |")
     w("")
     w("**Checks (generated pictures and clips get these wrong often):**")
     w("- **Picture prompt**: `full body photo of a single adult <species>, <must show>, standing, side-on "
