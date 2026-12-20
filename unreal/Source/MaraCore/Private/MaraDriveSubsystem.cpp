@@ -2,6 +2,7 @@
 
 #include "Engine/DataTable.h"
 #include "MaraDataRows.h"
+#include "MaraParkRules.h"
 #include "MaraScoring.h"
 #include "MaraSettings.h"
 
@@ -188,4 +189,34 @@ TArray<FMaraGuestState> UMaraDriveSubsystem::EndDrive(float DrivingNoise)
 	bDriveActive = false;
 	OnDriveEnded.Broadcast(Guests);
 	return Guests;
+}
+
+bool UMaraDriveSubsystem::MayEnterReserve(int32 DayMinute)
+{
+	return MaraParkRules::MayEnterReserve(DayMinute);
+}
+
+bool UMaraDriveSubsystem::IsAfterCurfew(int32 DayMinute, bool bInReserve)
+{
+	return MaraParkRules::IsAfterCurfew(DayMinute, bInReserve);
+}
+
+bool UMaraDriveSubsystem::IsOffRoadAllowed(bool bInReserve, EMaraReserveZone Zone, float DistToMaraRiverM,
+                                           bool bApproachingBigCat)
+{
+	return MaraParkRules::OffRoadAllowed(bInReserve, static_cast<int>(Zone), DistToMaraRiverM, bApproachingBigCat);
+}
+
+EMaraParkBreach UMaraDriveSubsystem::CheckSighting(int32 OthersAtSighting, int32 OthersWaiting, float MinutesHere,
+                                                   float DistanceToAnimalM, bool bBigCat, bool bInMaraTriangle)
+{
+	return static_cast<EMaraParkBreach>(MaraParkRules::SightingBreach(OthersAtSighting, OthersWaiting, MinutesHere,
+	                                                                  DistanceToAnimalM, bBigCat, bInMaraTriangle));
+}
+
+void UMaraDriveSubsystem::ReportParkBreach(EMaraParkBreach Breach)
+{
+	if (Breach == EMaraParkBreach::None) return;
+	if (bDriveActive) ++Breaches;
+	OnParkBreach.Broadcast(Breach);
 }

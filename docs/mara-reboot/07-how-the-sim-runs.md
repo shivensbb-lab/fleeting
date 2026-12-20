@@ -220,19 +220,25 @@ Reserve and conservancy rules are covered in GDD 07 §7.1 and the slice in doc 0
 
 | Rule | Real reserve | In the game | Status |
 |---|---|---|---|
-| Speed | 50 km/h on graded roads, 30 km/h on all other roads (reserve management plan visitor rules, as quoted by park guides [1][2]; one site says 40 km/h everywhere [3]) | Road 50, Track **30** (was 40), conservancy off-road 25 (a game value), 5 km/h tolerance, 10 s grace (`vehicle_sim.py`) | Changed to match |
+| Speed | 50 km/h on graded roads, 30 km/h on all other roads (management plan visitor code [7]; guides quote the same [1][2]; one site says 40 km/h everywhere [3]) | Road 50, Track **30** (was 40), conservancy off-road 25 (a game value), 5 km/h tolerance, 10 s grace (`vehicle_sim.py`) | Matches |
 | Fine | Rangers can fine **KES 10,000 on the spot** [3]; the Mara Triangle's fines are on a 2019 chart image [5]. Guides quote up to KES 50,000 for off-road driving in the main reserve [6] | 10,000 KES per breach off the next salary (Shiv's rule) | Matches the on-the-spot fine. A bigger off-road fine is Shiv's call |
 | Unpaid fines | Banned from the Mara Triangle for up to six months [5] | Warning, fine, then suspension from the reserve | Matches |
-| Off-road | Banned in most of the reserve; in the low-use zone only to view lion, leopard or cheetah seen from the road, then straight back [1][2] | No off-road in the reserve; yes in the conservancy | Close. The low-use-zone cat exception is not in yet |
-| Hours | Ticket 06:00–18:00; no entry after 18:30; back in camp (or out) by 19:00; no night drives in the reserve [4] | Afternoon drive ends 18:30; night drives only in the conservancy | Matches. Add a 19:00 "out of the reserve" breach |
-| Busy sightings | More than five vehicles waiting: 10 minutes' viewing, others wait 100 m back (Mara Triangle) [5] | Conservancy caps at 5 per sighting; reserve has no cap | Add the 10-minute / 100 m rule in the reserve |
+| Off-road | By zone [7]: High Use and Mara River Zone (1.5 km either side of the river) never; Low Use only to view lion, leopard or cheetah first seen from the road, then straight back | `park_rules.off_road_allowed` / `MaraParkRules.h`; every reserve area in `DT_Areas` has a `ReserveZone`. Conservancies keep their own rules | **In** |
+| Hours | No entry after 18:30; out of the reserve, or back at your camp inside it, by 19:00; no night game drives [4][7] | `may_enter_reserve`, `after_curfew` (19:00–06:00 inside the reserve is a breach); night drives only in the conservancy | **In** |
+| Busy sightings | 25 m from animals where possible (25 m minimum for big cats in the Low Use Zone); at most 5 vehicles round lion, rhino, leopard or cheetah, others wait 100 m back; move on after 15 min once someone is waiting [7]. The Mara Triangle uses 10 min [5] | `sighting_breach`: too close to a big cat, joining a full sighting (the game caps every sighting at 5, a little stricter than the plan), overstaying 15 min (10 in the Triangle) | **In** |
 
-Still to do: read the management plan PDF itself to confirm the speeds, and the Mara Triangle chart for each fine.
+The drive subsystem exposes these to Blueprints (`MayEnterReserve`, `IsAfterCurfew`, `IsOffRoadAllowed`,
+`CheckSighting`) and `ReportParkBreach` counts a breach against the drive and fires `OnParkBreach`, which the radio
+uses for the ranger's call. The Python model and the C++ port are checked on 2,452 shared cases.
+
+Still to do: the Mara Triangle chart for each fine, and the plan's rules at migration crossings (§ 5 of its visitor
+code) once the crossings are on the map.
 
 Sources (read 2026-12-20): [1] https://serengetimasaimara.com/self-drive-masai-mara/ ·
 [2] https://masaimara.ke/masai-mara/ · [3] https://masaimara.ke/rules-and-regulations/ ·
 [4] https://maasaimara.ke/entry-fees-rules/ · [5] https://www.maratriangle.org/visit/park-rules ·
-[6] https://www.4x4kenya.com/masai-mara-park-fees-self-drive/
+[6] https://www.4x4kenya.com/masai-mara-park-fees-self-drive/ ·
+[7] Maasai Mara National Reserve Management Plan 2023–2032, § 4.4 (zones) and the visitor code (p. 59)
 
 ## 8. Money and reputation
 

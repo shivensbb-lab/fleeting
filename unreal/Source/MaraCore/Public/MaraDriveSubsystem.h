@@ -11,6 +11,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "MaraDataRows.h"
 #include "MaraDriveSubsystem.generated.h"
 
 class UDataTable;
@@ -77,6 +78,7 @@ struct FMaraGuestState
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMaraOnSighting, const FMaraSightingReport&, Report,
                                              const FMaraSightingResult&, Result);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnParkBreach, EMaraParkBreach, Breach);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMaraOnDriveEnded, const TArray<FMaraGuestState>&, Guests);
 
 UCLASS()
@@ -105,6 +107,34 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "MARA|Ecology")
 	float GetHabituation(FName Species) const;
+
+	// --- Reserve rules (MaraParkRules.h, tested against mara/sim/park_rules.py) ---
+
+	/** Gate check: tickets from 06:00, no entry after 18:30. DayMinute = minutes since midnight. */
+	UFUNCTION(BlueprintPure, Category = "MARA|Park rules")
+	static bool MayEnterReserve(int32 DayMinute);
+
+	/** True if the vehicle is still inside the reserve at 19:00 or later (or before 06:00). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Park rules")
+	static bool IsAfterCurfew(int32 DayMinute, bool bInReserve);
+
+	/** May the vehicle leave the track here? LowUse zone only, only to approach lion/leopard/cheetah, never within
+	 *  1.5 km of the Mara River. Always true outside the reserve (conservancy rules are the area's own). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Park rules")
+	static bool IsOffRoadAllowed(bool bInReserve, EMaraReserveZone Zone, float DistToMaraRiverM, bool bApproachingBigCat);
+
+	/** Worst rule broken at a busy sighting: 25 m from big cats, 5 vehicles max, others wait 100 m back,
+	 *  15 min (10 in the Mara Triangle) once someone is waiting. */
+	UFUNCTION(BlueprintPure, Category = "MARA|Park rules")
+	static EMaraParkBreach CheckSighting(int32 OthersAtSighting, int32 OthersWaiting, float MinutesHere,
+	                                     float DistanceToAnimalM, bool bBigCat, bool bInMaraTriangle);
+
+	/** Records a breach on this drive (it lowers the guests' stars like a too-close sighting) and tells listeners,
+	 *  e.g. the radio, so a ranger can call it in. Ignores EMaraParkBreach::None. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Park rules")
+	void ReportParkBreach(EMaraParkBreach Breach);
+
+	UPROPERTY(BlueprintAssignable) FMaraOnParkBreach OnParkBreach;
 
 	UPROPERTY(BlueprintAssignable) FMaraOnSighting OnSighting;
 	UPROPERTY(BlueprintAssignable) FMaraOnDriveEnded OnDriveEnded;

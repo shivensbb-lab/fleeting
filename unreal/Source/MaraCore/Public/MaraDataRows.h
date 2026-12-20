@@ -266,6 +266,27 @@ enum class EMaraAreaKind : uint8
 	Partner
 };
 
+/** Reserve management zone (Maasai Mara National Reserve Management Plan 2023-32). Order matches MaraParkRules::EZone. */
+UENUM(BlueprintType)
+enum class EMaraReserveZone : uint8
+{
+	None,
+	HighUse,
+	LowUse
+};
+
+/** A reserve rule the guide broke. Order matches MaraParkRules::EBreach. */
+UENUM(BlueprintType)
+enum class EMaraParkBreach : uint8
+{
+	None,
+	AfterCurfew,
+	OffRoad,
+	TooCloseToCat,
+	SightingFull,
+	Overstayed
+};
+
 /** DT_Areas.csv - open-world areas on the 9x9 terrain grid; each unlocks by grade, days worked and goodwill. */
 USTRUCT(BlueprintType)
 struct FMaraAreaRow : public FTableRowBase
@@ -281,6 +302,8 @@ struct FMaraAreaRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Unlock") float UnlockCommunityGoodwill = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") bool OffRoadAllowed = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") bool NightDrivesAllowed = false;
+	/** Reserve zone: off-road only in LowUse, only to approach a big cat (MaraParkRules.h). None outside the reserve. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Rules") EMaraReserveZone ReserveZone = EMaraReserveZone::None;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Area") FString Notes;
 };
 
