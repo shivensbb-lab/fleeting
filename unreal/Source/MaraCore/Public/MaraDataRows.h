@@ -13,6 +13,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataTable.h"
+#include "MaraWorldTypes.h"
 #include "MaraDataRows.generated.h"
 
 class AActor;
@@ -444,4 +445,24 @@ struct FMaraAnimClipSetRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation") FString BaseClips;
 	/** What video to feed the motion generator (doc 13 §15). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Animation") FString FootageForMoCap;
+};
+
+/** DT_RoomItems.csv - things you buy for your room with your salary (doc 14 §2). Ordered through the camp manager,
+ *  delivered on the supply plane. Small perks only: never money, never a vehicle, never travel. */
+USTRUCT(BlueprintType)
+struct FMaraRoomItemRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FText DisplayName;
+	/** Look, Study, Comfort or Kit. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FName Category;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") int32 PriceKES = 1000;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") int32 DeliveryDays = 4;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") EMaraRoomEffect EffectType = EMaraRoomEffect::None;
+	/** Added up per effect type over the items you own (e.g. 0.05 = +5%). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect") float EffectValue = 0.f;
+	/** Another item you must own first (empty = none). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FName Requires;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FString Notes;
 };

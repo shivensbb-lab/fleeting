@@ -111,6 +111,23 @@ int main(int argc, char** argv)
 		Check("scale", TimeScale(Act), O[28], Rows);
 		++Rows;
 	}
+	// Money and the midday nap (doc 14).
+	std::ifstream MIn(Path.substr(0, Path.size() - 4) + "_money.csv");
+	if (!MIn) { std::printf("cannot open money vectors\n"); return 2; }
+	std::getline(MIn, Line);
+	int MoneyRows = 0;
+	while (std::getline(MIn, Line))
+	{
+		const std::vector<double> V = ReadRow(Line);
+		if (V.size() != 9) { std::printf("bad money row %d\n", MoneyRows); return 2; }
+		const FSpending Sp = SpendingMoney((int)V[0], (int)V[1], (int)V[2]);
+		Check("home", Sp.SentHomeKES, V[5], MoneyRows);
+		Check("kept", Sp.KeptKES, V[6], MoneyRows);
+		Check("can_nap", CanNap(V[3], V[4] != 0), V[7], MoneyRows);
+		Check("nap_minutes", NapMinutesUntilTea(V[3]), V[8], MoneyRows);
+		++MoneyRows;
+	}
+	Rows += MoneyRows;
 	std::printf("%d vectors, %d mismatches\n", Rows, Fails);
-	return Fails == 0 && Rows > 0 ? 0 : 1;
+	return Fails == 0 && Rows > 0 && MoneyRows > 0 ? 0 : 1;
 }

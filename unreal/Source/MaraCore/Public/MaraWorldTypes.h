@@ -20,6 +20,17 @@ enum class EMaraAreaStatus : uint8
 	OffMap
 };
 
+/** What a room item does (DT_RoomItems.EffectType, doc 14 §2). */
+UENUM(BlueprintType)
+enum class EMaraRoomEffect : uint8
+{
+	None,
+	StudySpeed,
+	SleepRecovery,
+	SpottingRange,
+	PhotoQuality
+};
+
 USTRUCT(BlueprintType)
 struct FMaraWorldState
 {
@@ -42,6 +53,13 @@ struct FMaraWorldState
 	UPROPERTY(SaveGame, BlueprintReadOnly) int32 MoneyKES = 0;
 	UPROPERTY(SaveGame, BlueprintReadOnly) int32 FinesThisMonthKES = 0;
 	UPROPERTY(SaveGame, BlueprintReadOnly) int32 CarriedFinesKES = 0;
+	/** Share of each payslip (after living costs) sent home to your family: your choice, 0..100. */
+	UPROPERTY(SaveGame, BlueprintReadOnly) int32 FamilySharePct = 25;
+	UPROPERTY(SaveGame, BlueprintReadOnly) int32 SentHomeTotalKES = 0;
+
+	// Your room (doc 14 §2): items you own, and items on order with the day they arrive on the supply plane.
+	UPROPERTY(SaveGame, BlueprintReadOnly) TArray<FName> RoomItems;
+	UPROPERTY(SaveGame, BlueprintReadOnly) TMap<FName, int32> RoomItemsOnOrder;
 
 	// Performance (feeds raises and exams; guests never pay you directly).
 	UPROPERTY(SaveGame, BlueprintReadOnly) float StarsSumInGrade = 0.f;

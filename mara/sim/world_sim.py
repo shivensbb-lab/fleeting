@@ -66,6 +66,22 @@ def nap(fatigue, minutes):
     return max(0.0, fatigue - minutes / 60.0 * RECOVERY_PER_HOUR * 0.8)
 
 
+# Doc 14 §3 (Shiv, 2026-12-20): midday stays fully playable, or nap in your room and wake for tea. Not a save.
+NAP_EARLIEST_MINUTE = 11 * 60
+NAP_LATEST_MINUTE = 15 * 60
+NAP_WAKE_MINUTE = 15 * 60 + 15
+
+
+def can_nap(minute, in_bed_place):
+    """The midday nap: only in your own bed, 11:00-15:00."""
+    return bool(in_bed_place) and NAP_EARLIEST_MINUTE <= minute <= NAP_LATEST_MINUTE
+
+
+def nap_minutes_until_tea(minute):
+    """How long the midday nap lasts: you wake at 15:15 for tea (a radio call or incident can wake you earlier)."""
+    return max(0.0, NAP_WAKE_MINUTE - minute)
+
+
 def spotting_mult(fatigue):
     """How far and how well you spot: tired guides miss things."""
     return 1.0 - 0.45 * fatigue * fatigue
@@ -108,6 +124,20 @@ def payslip(salary_kes, fines_kes, carried_fines_kes=0):
     """Fines come off your pay. Returns (net_pay, fines_carried_to_next_month)."""
     owed = fines_kes + carried_fines_kes
     return max(0, salary_kes - owed), max(0, owed - salary_kes)
+
+
+# What's left of a payslip (doc 14 §2): the lodge gives you board and lodging, so living costs are small; part of
+# the pay goes home to your family (a life-sim thread; the share is your choice). The rest you save or spend.
+LIVING_COSTS_KES = 3000            # airtime, toiletries, laundry soap, the odd soda
+DEFAULT_FAMILY_SHARE_PCT = 25
+
+
+def spending_money(net_pay_kes, family_share_pct=DEFAULT_FAMILY_SHARE_PCT, living_kes=LIVING_COSTS_KES):
+    """Returns (sent_home_kes, kept_kes). Sent home is rounded down to whole hundreds."""
+    after = max(0, int(net_pay_kes) - int(living_kes))
+    share = max(0, min(100, int(family_share_pct)))
+    home = after * share // 100 // 100 * 100
+    return home, after - home
 
 
 def raise_earned(avg_stars, serious_breaches):

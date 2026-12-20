@@ -93,6 +93,21 @@ namespace MaraWorld
 		return std::max(0.0, Fatigue - Minutes / 60.0 * RecoveryPerHour * 0.8);
 	}
 
+	// Doc 14 §3: the midday nap in your own bed, 11:00-15:00; you wake at 15:15 for tea. Never ends the day or saves.
+	constexpr double NapEarliestMinute = 11 * 60;
+	constexpr double NapLatestMinute = 15 * 60;
+	constexpr double NapWakeMinute = 15 * 60 + 15;
+
+	inline bool CanNap(double Minute, bool bInBedPlace)
+	{
+		return bInBedPlace && Minute >= NapEarliestMinute && Minute <= NapLatestMinute;
+	}
+
+	inline double NapMinutesUntilTea(double Minute)
+	{
+		return std::max(0.0, NapWakeMinute - Minute);
+	}
+
 	inline double SpottingMult(double Fatigue)
 	{
 		return 1.0 - 0.45 * Fatigue * Fatigue;
@@ -156,6 +171,25 @@ namespace MaraWorld
 	{
 		const int Owed = FinesKES + CarriedFinesKES;
 		return {std::max(0, SalaryKES - Owed), std::max(0, Owed - SalaryKES)};
+	}
+
+	// Doc 14 §2: what's left of a payslip after living costs (the lodge gives board and lodging) and the share sent
+	// home to your family. The rest is yours to save or spend on your room.
+	constexpr int LivingCostsKES = 3000;
+	constexpr int DefaultFamilySharePct = 25;
+
+	struct FSpending
+	{
+		int SentHomeKES = 0;
+		int KeptKES = 0;
+	};
+
+	inline FSpending SpendingMoney(int NetPayKES, int FamilySharePct = DefaultFamilySharePct, int LivingKES = LivingCostsKES)
+	{
+		const int After = std::max(0, NetPayKES - LivingKES);
+		const int Share = std::max(0, std::min(100, FamilySharePct));
+		const int Home = After * Share / 100 / 100 * 100;
+		return {Home, After - Home};
 	}
 
 	inline bool RaiseEarned(double AvgStars, int SeriousBreaches)

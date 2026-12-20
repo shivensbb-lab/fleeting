@@ -1,0 +1,15 @@
+Name,DisplayName,Category,PriceKES,DeliveryDays,EffectType,EffectValue,Requires,Notes
+PhotoPrints,Prints of your own photos,Look,1500,3,None,0,,Framed prints of your best journal shots for the wall
+PottedPlants,Potted plants,Look,800,3,None,0,,Succulents and a small aloe on the verandah
+Rug,Woven rug,Look,3000,4,None,0,,"Locally woven, from the community craft co-op"
+SolarLamp,Solar reading lamp,Look,2500,4,None,0,,Lets you read after the generator goes off
+CampChair,Canvas camp chair,Look,6000,5,None,0,,For the verandah
+MammalFieldGuide,East African mammal field guide,Study,3500,4,StudySpeed,0.05,,Faster study for guide exams
+BirdFieldGuide,East African bird field guide,Study,4500,4,StudySpeed,0.05,,Birds are half the exam
+ExamStudyPack,Guide exam study pack,Study,6000,5,StudySpeed,0.10,,Course notes and past papers
+WindUpRadio,Wind-up radio,Comfort,4000,4,None,0,,"News, football scores and music in your room"
+MusicSpeaker,Music player and speaker,Comfort,9000,5,None,0,,Your own music at the end of the day
+BetterMattress,Thicker mattress,Comfort,12000,6,SleepRecovery,0.05,,Sleep recovers a little more tiredness
+Binoculars,Your own 10x42 binoculars,Kit,35000,7,SpottingRange,0.05,,Brighter and wider than the lodge's spare pair; no real brand
+Camera,Camera with a zoom lens,Kit,120000,10,PhotoQuality,0.10,,Sharper journal photos; no real brand
+LongLens,Long telephoto lens,Kit,90000,10,PhotoQuality,0.10,Camera,Needs the camera; birds and shy animals fill the frame

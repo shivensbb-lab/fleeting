@@ -74,16 +74,32 @@ landward side, joined by raised boardwalks and sand paths lit with low lanterns.
 | **Staff village** | Housing for the ~40 staff, mostly from the local Maasai community | Community goodwill visits, done respectfully (doc 07 §2) |
 
 **Your room, bought with your salary** (Shiv: "u can spend ur salary"). Ordered through the camp manager and brought
-in on the supply plane a few days later, so there's no shop to walk to. A first list, prices to be balanced against
-doc 07's salary table:
+in on the supply plane a few days later, so there's no shop to walk to. Prices are in `DT_RoomItems.csv` and balanced
+against the pay in `DT_Career.csv` (tests in `test_room_items.py`):
 
-| Item | What it does |
-|---|---|
-| Field guides and exam books | Faster study for the next guide grade |
-| A better camera and lens (no real brand) | Sharper photos for the journal and the wall; guests like seeing them |
-| A radio or music player | Music in your room; news and football scores |
-| Binoculars upgrade | A wider, brighter view on drives (your own, not the lodge's) |
-| Rug, lamp, chair, photo frames, plants | Look only: makes the room yours |
+- **Where the pay goes:** fines come off first, then living costs (3,000 KES a month: the lodge gives you food and a
+  bed), then the share you send home to your family (25% by default, your choice). The rest is yours.
+- **What that leaves:** a spotter keeps about 16,500 KES a month, a junior guide about 27,800.
+- **The balance:** a spotter can buy a few small things in the first month; nothing costs more than about 8 months of
+  a spotter's savings; the camera is the big goal (about 7 months as a spotter, 4 as a junior guide); the whole list
+  takes about a year as a junior guide. One 10,000 KES fine wipes out most of a spotter's month.
+
+| Item | Price (KES) | Arrives in | What it does |
+|---|---|---|---|
+| Prints of your own photos | 1,500 | 3 days | Look only |
+| Potted plants | 800 | 3 days | Look only |
+| Woven rug | 3,000 | 4 days | Look only |
+| Solar reading lamp | 2,500 | 4 days | Look only |
+| Canvas camp chair | 6,000 | 5 days | Look only |
+| East African mammal field guide | 3,500 | 4 days | Study 5% faster |
+| East African bird field guide | 4,500 | 4 days | Study 5% faster |
+| Guide exam study pack | 6,000 | 5 days | Study 10% faster |
+| Wind-up radio | 4,000 | 4 days | Comfort and look |
+| Music player and speaker | 9,000 | 5 days | Comfort and look |
+| Thicker mattress | 12,000 | 6 days | Sleep recovers 5% more |
+| Your own 10x42 binoculars | 35,000 | 7 days | Spot 5% further |
+| Camera with a zoom lens | 120,000 | 10 days | Photos 10% sharper |
+| Long telephoto lens | 90,000 | 10 days | Photos 10% sharper (needs the camera) |
 
 The room only changes how it looks and these small perks. It never buys a second vehicle or skips any travel.
 
@@ -152,7 +168,7 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 |---|---|
 | **Level** | A Level Instance `LI_RidgeCamp` on the home tile, streamed by World Partition like the rest of the map. Tents and open-sided buildings, so **no loading screens and no interiors to stream**, just canvas walls |
 | **Walking** | **First person.** The same on-foot character that changes tyres and does walking safaris, with a full body you can see (legs, hands, shadow; in ray-traced reflections too). Get in and out of the vehicle at the arrival boma and the workshop |
-| **Nap** | An interaction on your bed, 11:00–15:00 only: fade out, run the simulation forward to 15:15 (guests, staff, animals keep their schedules), fade in. Interrupted by radio calls or incidents. Not a save |
+| **Nap** | An interaction on your bed, 11:00–15:00 only (`TakeMiddayNap()`): fade out, run the simulation forward to 15:15 (guests, staff, animals keep their schedules), fade in. Interrupted by radio calls or incidents. Not a save |
 | **People** | Staff and guests as characters with **StateTree** schedules using **Smart Objects** (a bar stool, a pool lounger, the workshop pit). Up to ~70 people, LODed; off-screen people stay as schedule data only |
 | **Wildlife in camp** | The same animal actors and territories (doc 12 §6). Camp "visitor" spawns at night (elephant, hippo, bushbuck) and by day (vervets, baboons, hornbills) |
 | **Light at night** | Lanterns and path lights, with only a few shadow-casting lights. **Hardware ray tracing** gives the canvas and thatch their soft night look. Check the cost on Shiv's PC (the `game-visuals` rule: same view, time and seed before and after) |

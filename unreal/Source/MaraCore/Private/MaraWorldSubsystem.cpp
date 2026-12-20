@@ -57,6 +57,7 @@ void UMaraWorldSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	CareerTable = S->Career.LoadSynchronous();
 	AreaTable = S->Areas.LoadSynchronous();
 	SeasonTable = S->Seasonality.LoadSynchronous();
+	RoomItemTable = S->RoomItems.LoadSynchronous();
 	if (!CareerTable || !AreaTable)
 	{
 		UE_LOG(LogMaraWorld, Warning, TEXT("MARA Career/Areas DataTables not set: Project Settings -> Game -> MARA"));
@@ -181,6 +182,85 @@ void UMaraWorldSubsystem::Nap(float GameMinutes)
 	}
 }
 
+bool UMaraWorldSubsystem::CanTakeMiddayNap(bool bInOwnBed) const
+{
+	return MaraWorld::CanNap(State.Minute, bInOwnBed);
+}
+
+bool UMaraWorldSubsystem::TakeMiddayNap(bool bInOwnBed)
+{
+	if (!CanTakeMiddayNap(bInOwnBed))
+	{
+		return false;
+	}
+	// The world keeps going while you sleep: the caller fades out, the clock jumps, schedules catch up.
+	Nap((float)MaraWorld::NapMinutesUntilTea(State.Minute));
+	return true;
+}
+
+void UMaraWorldSubsystem::SetFamilySharePct(int32 Pct)
+{
+	State.FamilySharePct = FMath::Clamp(Pct, 0, 100);
+}
+
+bool UMaraWorldSubsystem::OrderRoomItem(FName Item)
+{
+	const FMaraRoomItemRow* Row = RoomItemTable ? RoomItemTable->FindRow<FMaraRoomItemRow>(Item, TEXT("MaraRoom")) : nullptr;
+	if (!Row || State.RoomItems.Contains(Item) || State.RoomItemsOnOrder.Contains(Item))
+	{
+		return false;
+	}
+	if (!Row->Requires.IsNone() && !State.RoomItems.Contains(Row->Requires))
+	{
+		return false;
+	}
+	if (State.MoneyKES < Row->PriceKES)
+	{
+		return false;  // salary is the only money: no credit
+	}
+	State.MoneyKES -= Row->PriceKES;
+	State.RoomItemsOnOrder.Add(Item, State.DayIndex + FMath::Max(1, Row->DeliveryDays));
+	return true;
+}
+
+float UMaraWorldSubsystem::GetRoomEffect(EMaraRoomEffect Effect) const
+{
+	float Sum = 0.f;
+	if (!RoomItemTable || Effect == EMaraRoomEffect::None)
+	{
+		return Sum;
+	}
+	for (const FName& Item : State.RoomItems)
+	{
+		if (const FMaraRoomItemRow* Row = RoomItemTable->FindRow<FMaraRoomItemRow>(Item, TEXT("MaraRoom")))
+		{
+			if (Row->EffectType == Effect)
+			{
+				Sum += Row->EffectValue;
+			}
+		}
+	}
+	return Sum;
+}
+
+void UMaraWorldSubsystem::DeliverRoomItems()
+{
+	TArray<FName> Arrived;
+	for (const TPair<FName, int32>& Pair : State.RoomItemsOnOrder)
+	{
+		if (Pair.Value <= State.DayIndex)
+		{
+			Arrived.Add(Pair.Key);
+		}
+	}
+	for (const FName& Item : Arrived)
+	{
+		State.RoomItemsOnOrder.Remove(Item);
+		State.RoomItems.AddUnique(Item);
+		OnRoomItemDelivered.Broadcast(Item);
+	}
+}
+
 void UMaraWorldSubsystem::EndDay(bool bCollapsed)
 {
 	// 1. Payday: salary is the only money; fines come off it.
@@ -189,7 +269,10 @@ void UMaraWorldSubsystem::EndDay(bool bCollapsed)
 		const int32 Salary = GetCurrentMonthlySalary();
 		const MaraWorld::FPayslip Slip = MaraWorld::Payslip(Salary, State.FinesThisMonthKES, State.CarriedFinesKES);
 		const int32 Deducted = Salary - Slip.NetPayKES;
-		State.MoneyKES += Slip.NetPayKES;
+		// Living costs and the family's share come off first (doc 14 §2); the rest is yours.
+		const MaraWorld::FSpending Split = MaraWorld::SpendingMoney(Slip.NetPayKES, State.FamilySharePct);
+		State.SentHomeTotalKES += Split.SentHomeKES;
+		State.MoneyKES += Split.KeptKES;
 		State.CarriedFinesKES = Slip.FinesCarriedKES;
 		State.FinesThisMonthKES = 0;
 		OnPayday.Broadcast(Slip.NetPayKES, Deducted);
@@ -201,6 +284,7 @@ void UMaraWorldSubsystem::EndDay(bool bCollapsed)
 	State.Fatigue = (float)Slept.FatigueAfter;
 	State.DayIndex += 1;
 	State.DaysInGrade += 1;
+	DeliverRoomItems();
 	bLateNotified = false;
 
 	// 3. Yearly raise at each anniversary in the grade.

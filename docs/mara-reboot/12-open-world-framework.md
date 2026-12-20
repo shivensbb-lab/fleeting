@@ -88,7 +88,9 @@ scales your spotting range and how quickly animals are noticed. Short nights car
   they're bigger than the pay, the rest carries over. One fine is a quarter of a junior guide's 40,000 KES month.
 - **Guests never pay you.** Their stars and reviews feed raises and exams. (`TipUSD` in the scoring code is now only a
   "generous review" signal.)
-- **Spending** (later): living costs, money sent to your family (a life thread), personal kit. **Never a vehicle.**
+- **Spending:** each payslip pays living costs (3,000 KES), then your family's share (25% by default, your
+  choice), and the rest is yours: save it or buy things for your room (doc 14 §2, `DT_RoomItems`,
+  `OrderRoomItem()`). **Never a vehicle.**
 - Salaries are game values chosen to feel right, not a pay survey.
 
 ## 5. Areas (unlock over time)

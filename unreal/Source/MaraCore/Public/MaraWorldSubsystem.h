@@ -70,6 +70,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
 	void Nap(float GameMinutes);
 
+	/** Doc 14 §3: lie down on your own bed between 11:00 and 15:00 and wake at 15:15 for tea. Doesn't end the day or
+	 *  save. Returns false outside the window or away from your bed. A radio call or incident can call WakeFromNap. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Time")
+	bool TakeMiddayNap(bool bInOwnBed);
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Time")
+	bool CanTakeMiddayNap(bool bInOwnBed) const;
+
 	UFUNCTION(BlueprintPure, Category = "MARA|Time")
 	float GetClockHour() const;
 
@@ -112,6 +120,23 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "MARA|Career")
 	int32 GetCurrentMonthlySalary() const;
+
+	/** Share of each payslip (after living costs) that goes home to your family, 0..100 (a life-sim choice). */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Career")
+	void SetFamilySharePct(int32 Pct);
+
+	// ---- your room (doc 14 §2) ----
+	/** Order an item through the camp manager: pays now, arrives on the supply plane after DeliveryDays.
+	 *  False if unknown, already owned or on order, its required item isn't owned, or you can't afford it. */
+	UFUNCTION(BlueprintCallable, Category = "MARA|Room")
+	bool OrderRoomItem(FName Item);
+
+	UFUNCTION(BlueprintPure, Category = "MARA|Room")
+	bool OwnsRoomItem(FName Item) const { return State.RoomItems.Contains(Item); }
+
+	/** Sum of EffectValue over the items you own for one effect (e.g. StudySpeed 0.10 = study 10% faster). */
+	UFUNCTION(BlueprintPure, Category = "MARA|Room")
+	float GetRoomEffect(EMaraRoomEffect Effect) const;
 
 	/** 0 = Spotter ... 4 = Head guide (DT_Career.Rank of your grade). */
 	UFUNCTION(BlueprintPure, Category = "MARA|Career")
@@ -160,6 +185,8 @@ public:
 	/** You stayed up until 02:00 or ran out of energy: you fall asleep where you are and miss the morning. */
 	UPROPERTY(BlueprintAssignable) FMaraOnSimpleEvent OnCollapsed;
 	UPROPERTY(BlueprintAssignable) FMaraOnPromoted OnPromoted;
+	/** The supply plane brought something you ordered. */
+	UPROPERTY(BlueprintAssignable) FMaraOnAreaEvent OnRoomItemDelivered;
 
 private:
 	bool Tick(float DeltaSeconds);
@@ -170,10 +197,12 @@ private:
 	FName NextGrade(int32& OutRank) const;
 	void PullHabituation();
 	void PushHabituation() const;
+	void DeliverRoomItems();
 
 	UPROPERTY(Transient) TObjectPtr<UDataTable> CareerTable;
 	UPROPERTY(Transient) TObjectPtr<UDataTable> AreaTable;
 	UPROPERTY(Transient) TObjectPtr<UDataTable> SeasonTable;
+	UPROPERTY(Transient) TObjectPtr<UDataTable> RoomItemTable;
 
 	UPROPERTY() FMaraWorldState State;
 

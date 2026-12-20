@@ -53,6 +53,14 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraSpeciesVisualRow"))
 	TSoftObjectPtr<UDataTable> SpeciesVisuals;
 
+	/** DT_RoomItems (FMaraRoomItemRow): things you can buy for your room with your salary (doc 14). */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraRoomItemRow"))
+	TSoftObjectPtr<UDataTable> RoomItems;
+
+	/** DT_SpeciesBehaviour (FMaraSpeciesBehaviourRow): speeds and reactions per species (doc 15), for the herds. */
+	UPROPERTY(Config, EditAnywhere, Category = "Data", meta = (RowType = "/Script/MaraCore.MaraSpeciesBehaviourRow"))
+	TSoftObjectPtr<UDataTable> SpeciesBehaviour;
+
 	/** World position of the top-left corner (north-west) of terrain tile x0_y0, i.e. the tiled Landscape's origin.
 	 *  The Landscape must be unrotated (X east, Y south). */
 	UPROPERTY(Config, EditAnywhere, Category = "Open World")

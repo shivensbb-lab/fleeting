@@ -58,6 +58,20 @@ def main():
                  scale=w.time_scale(a))
         o["raise"] = o.pop("raise_")
         rows.append((v, o))
+    # Money and the midday nap (doc 14): a second, smaller file so the main vector layout stays as it is.
+    money = []
+    for _ in range(300):
+        net = rng.choice([0, 1500, 3000, 3001, 25000, 40000, 63000, 140000]) + rng.randint(0, 5) * 100
+        share, living = rng.choice([0, 10, 25, 33, 50, 100, 120, -5]), rng.choice([0, 3000, 5000])
+        minute = rng.uniform(600, 960)
+        in_bed = int(rng.random() < 0.7)
+        home, kept = w.spending_money(net, share, living)
+        money.append([net, share, living, minute, in_bed, home, kept, int(w.can_nap(minute, in_bed)),
+                      w.nap_minutes_until_tea(minute)])
+    with open(OUT.replace(".csv", "_money.csv"), "w") as f:
+        f.write("net,share,living,minute,in_bed,home,kept,can_nap,nap_minutes\n")
+        for r in money:
+            f.write(",".join(repr(float(x)) for x in r) + "\n")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         f.write(",".join(IN_KEYS + OUT_KEYS) + "\n")
