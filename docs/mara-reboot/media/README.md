@@ -21,3 +21,11 @@
   horse-type family skeleton (48 bones, in red) fitted inside the see-through game mesh: side view (top left), front
   view (top right), and below with one hind leg bent 35° and the neck lowered. The skinned mesh follows the bones.
   How it works: `mara/tools/blender/README.md`.
+
+- `concept_aerial.jpg`, `concept_deck.jpg`, `concept_night.jpg` (1600×900): **concept blockouts of Ridge Camp on
+  the river** (real Blender 5.3.1, Cycles on the CPU, in the sandbox). The camp from the air at golden hour, the
+  view from the deck at sunset, and the lantern-lit boardwalk at night, on Crossing Day with the real sun position.
+  They show layout and mood only. The riverbank is procedural and the animals are grey boxes, and Unreal's lighting,
+  ray tracing and DLSS are not judged here. What they show and how to remake them: doc 17.
+- `animal_scale_sheet.svg` / `.jpg`: **all 36 species to scale** next to a 1.8 m person and the guide vehicle,
+  drawn from `DT_SpeciesBehaviour.csv` by `mara/sim/scale_sheet.py` (doc 17 §4).

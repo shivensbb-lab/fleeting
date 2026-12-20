@@ -27,6 +27,8 @@ Ground rules, unchanged:
 The lodge is laid out along the riverbank, roughly 600 m end to end. Guests live on the river side, staff on the
 landward side, joined by raised boardwalks and sand paths lit with low lanterns.
 
+Concept blockouts of this layout (from the air, the deck and the boardwalk at night): doc 17.
+
 ```
                          (plains, track to the airstrip and the conservancy)
    STAFF VILLAGE ── solar farm ── borehole & water tower

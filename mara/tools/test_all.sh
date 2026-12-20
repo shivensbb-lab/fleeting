@@ -16,8 +16,8 @@ run bash -c "cd mara/sim && python3 -m pytest -q ."
 if [ -f mara/tools/terrain/test_build_mara_terrain.py ]; then
   run bash -c "cd mara/tools/terrain && python3 -m pytest -q test_build_mara_terrain.py test_bake_river_maps.py"
 fi
-# Unreal editor Python scripts can't run here (no engine), but they must at least parse
-run python3 -c "import ast, glob; [ast.parse(open(f).read(), f) for f in glob.glob('unreal/Scripts/*.py')]"
+# Unreal editor and Blender scripts can't all run here, but they must at least parse
+run python3 -c "import ast, glob; [ast.parse(open(f).read(), f) for f in glob.glob('unreal/Scripts/*.py') + glob.glob('mara/tools/blender/*.py')]"
 
 step "2. Test vectors are up to date with the models"
 # Snapshot the vector files on disk, regenerate them from the models, and compare: any difference means a model or

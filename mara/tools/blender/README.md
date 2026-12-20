@@ -107,3 +107,15 @@ as a Skeletal Mesh. For the others, pick that Skeleton asset so they share clips
   `make_test_animal.py`, runs the prep, rigs the result with `rig_animal.py` and checks both reports.
 - `mara/tools/test_all.sh` step 6 runs all three. On Shiv's PC set
   `MARA_BLENDER="C:/Program Files/Blender Foundation/Blender 4.x/blender.exe"` (his version) to include the Blender run.
+
+## Concept blockouts (`concept_ridge_camp.py`)
+
+Not part of the animal pipeline. It renders Ridge Camp on the river from simple shapes, for layout and mood:
+the camp from the air, the deck at sunset and the boardwalk at night, on Crossing Day with the real sun position.
+
+```
+blender -b --factory-startup -P mara/tools/blender/concept_ridge_camp.py -- OUT_DIR [--samples 48] [--res 1600x900] [--shots aerial,deck,night]
+```
+
+It takes about 6 minutes for all three on 4 CPU cores. What the renders are and aren't: `docs/mara-reboot/17-concept-art.md`.
+
