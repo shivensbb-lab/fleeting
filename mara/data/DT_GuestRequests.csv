@@ -1,0 +1,18 @@
+Name,Line,AskedBy,AskedAt,Kind,TargetSpecies,MinRank,ConservancyOnly,TrustKept,TrustRefused,TrustBroken,Notes
+SeeLeopard,Do you think we'll see a leopard?,FirstTimer|Photographer|Honeymooners|Family|RepeatVIP,Dinner|Briefing,Sighting,Leopard,1,false,0.3,-0.05,-0.3,Plan around known territories and early starts; be honest about the odds
+SeeBigFive,We'd love to tick off the Big Five.,FirstTimer|Family,Dinner,Sighting,Lion|Leopard|Elephant|Buffalo|BlackRhino,1,false,0.35,-0.05,-0.35,"Rhino is the hard one: a thicket day, and maybe not this stay"
+PhotographCrossing,Can we photograph a river crossing?,Photographer|RepeatVIP|FirstTimer,Dinner|Briefing,Sighting,Wildebeest|PlainsZebra|NileCrocodile,2,false,0.4,-0.05,-0.4,A full reserve day with a packed lunch; the herd may not cross at all
+StayWithCheetah,Can we stay with the cheetah until she hunts?,Photographer,Drive,Sighting,Cheetah,1,false,0.35,-0.1,-0.3,Patience against the other guests' boredom in the same vehicle
+BushBreakfast,Could we have breakfast out in the bush?,Honeymooners|Family|FirstTimer,Dinner,Experience,,1,false,0.25,-0.05,-0.25,"A safe, beautiful spot: sightlines, no buffalo in the thicket, the right light"
+SundownerHill,"A sundowner on a hill, with a view?",Honeymooners|RepeatVIP|FirstTimer,Briefing|Drive,Experience,,1,false,0.25,-0.05,-0.25,Back to camp on time: no driving in the reserve after dark
+NoBumpyRoads,"Please, no more bumpy roads today.",Nervous|Family,Drive|Dinner,Comfort,,1,false,0.2,-0.1,-0.25,Route choice: comfort over coverage
+KidsTrack,Can the kids track something?,Family,Dinner|Midday,Experience,,1,false,0.3,-0.05,-0.25,"A short walk to a safe track or dung trail, close to the vehicle, with the askari"
+NightDrive,Can we go out at night?,RepeatVIP|Birder|Photographer,Dinner,Experience,SpottedHyena|Serval|BatEaredFox|HoneyBadger|Caracal,2,true,0.35,-0.05,-0.3,Conservancy only; red-filter spotlight; never in the reserve
+VisitVillage,Could we visit a Maasai village?,FirstTimer|Family|Honeymooners,Dinner,Experience,,1,false,0.25,-0.05,-0.25,"Only through the community programme, done respectfully (doc 07 §2)"
+LifeList,There are three birds I've never seen. Any chance?,Birder,Dinner|Briefing,Sighting,MartialEagle|Secretarybird|GroundHornbill|GreyCrownedCrane|KoriBustard,1,false,0.35,-0.05,-0.3,"Slow drives, wetland edges and long stops; the others in the car may get bored"
+NoKills,I don't want to see anything killed.,Nervous|Family,Briefing,Comfort,,1,false,0.2,-0.05,-0.3,Reading a hunt early and driving on; a promise you can't fully control
+WildDogs,We've come back for the wild dogs.,RepeatVIP,Dinner,Sighting,AfricanWildDog,2,false,0.4,-0.05,-0.4,Radio network goodwill matters: dogs move fast and far
+SmallCats,Serval or caracal: that's what I'm after this time.,RepeatVIP|Photographer,Dinner,Sighting,Serval|Caracal,2,false,0.4,-0.05,-0.35,Dawn and dusk drives on the marsh and escarpment edges
+SeeTheMara,Can we just sit by the river and watch the hippos?,Honeymooners|Nervous|Family,Midday|Drive,Experience,Hippo|NileCrocodile,1,false,0.2,-0.05,-0.2,The viewing deck at camp or a safe bank spot; an easy one to keep
+EarlyStart,Can we leave before sunrise tomorrow?,Photographer|Birder|RepeatVIP,Dinner,Experience,,1,false,0.2,-0.05,-0.25,Means an earlier briefing and vehicle check for you
+RestDay,I'd like to skip the afternoon drive and rest.,Nervous|Honeymooners|Family,Midday,Comfort,,0,false,0.1,-0.05,-0.15,Fewer guests in the car; tell the camp manager

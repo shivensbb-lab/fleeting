@@ -130,6 +130,7 @@ saves 5 minutes and raises fault chances all day.
 
 Guest types and their weights are in `mara/data/DT_GuestArchetypes.csv`. A stay is usually **3 nights (6–7 drives)**.
 Each guest has a profile: wishlist, patience, fear, comfort, knowledge and photos (GDD 07 §7.7).
+Who they are, what they ask for and the night incidents at the lodge: **doc 16** (guest stories).
 
 ### Requests
 

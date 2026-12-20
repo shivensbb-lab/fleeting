@@ -1,0 +1,13 @@
+Name,DisplayName,Place,Species,StartHourMin,StartHourMax,BaseChancePerNight,Distance_m,RightResponse,WrongResponse,Fear,Thrill,Notes
+HippoOnPath,A hippo grazing on the path,Path,Hippo,19,23,0.3,25,StopAndWait,WalkPast,0.7,0.5,"Never get between a hippo and the river. Stop, keep the group behind the askari, wait or take the long way round"
+ElephantAtTent,An elephant feeding beside the honeymoon tent,HoneymoonTent,Elephant,20,23,0.15,20,WaitAtMainArea,WalkPast,0.5,0.8,Wait at the main area until it moves on; guests watch from a distance. The most talked-about night of the stay
+BuffaloOnLawn,A lone buffalo bull on the camp lawn,Path,Buffalo,19,23,0.12,30,Detour,WalkPast,0.7,0.4,Dagga boys are short-tempered. Detour round the back of the main area with the askari's torch on it
+LionsCalling,Lions roaring close to camp,Anywhere,Lion,20,23,0.4,800,StopAndListen,Hurry,0.3,0.9,"No danger at that distance. Stop, listen, explain how far a roar carries (about 8 km)"
+HyenaPassing,A hyena trotting past the boardwalk,Boardwalk,SpottedHyena,20,23,0.25,15,KeepTogether,Scatter,0.4,0.5,"Keep the group together and the torch on it; it's curious, not hunting you"
+LeopardEyes,Leopard eyes in the torchlight by the lugga,Boardwalk,Leopard,20,23,0.03,40,BackToMainArea,WalkPast,0.6,1.0,Rare and unforgettable. Keep everyone close and walk back slowly to the main area; don't turn and run
+CrocBelowDeck,A crocodile on the bank below the viewing deck,ViewingDeck,NileCrocodile,19,23,0.15,10,KeepOffSteps,WalkPast,0.4,0.6,Keep guests off the river steps; the deck itself is safe
+HoneyBadgerKitchen,A honey badger raiding the kitchen bins,Kitchen,HoneyBadger,20,23,0.1,10,LetAskariHandle,WalkPast,0.2,0.6,Fearless and bad-tempered: guests watch from the main area while the askari moves it on
+BaboonsOnRoof,Baboons on the dining-deck roof at breakfast,MainArea,OliveBaboon,6,9,0.2,8,GuardFood,Feed,0.2,0.4,"Cover the food, never feed them; a big male may bluff"
+VervetsInBar,Vervet monkeys raiding the bar,MainArea,VervetMonkey,11,15,0.3,5,ShooAway,Feed,0.05,0.3,A midday side job (doc 14 §3). Feeding them is a park-rule breach
+WildDogsThroughCamp,Wild dogs running through camp at dawn,Anywhere,AfricanWildDog,5,7,0.01,50,StopAndWait,Chase,0.3,1.0,Very rare. The radio lights up; a story for every guest who saw it
+GiraffeAtDawn,Giraffe browsing by the tents at first light,Tent,Giraffe,5,7,0.1,30,StopAndWait,Approach,0.05,0.6,Gentle. Let guests watch from their verandahs

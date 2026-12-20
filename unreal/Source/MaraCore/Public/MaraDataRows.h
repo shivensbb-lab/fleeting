@@ -466,3 +466,48 @@ struct FMaraRoomItemRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FName Requires;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FString Notes;
 };
+
+/** DT_GuestRequests.csv - what guests ask for (doc 16). Accepting is a promise: TrustBroken < TrustRefused <= 0. */
+USTRUCT(BlueprintType)
+struct FMaraGuestRequestRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FText Line;
+	/** DT_GuestArchetypes rows, pipe-separated. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FString AskedBy;
+	/** Dinner|Briefing|Drive|Midday. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FString AskedAt;
+	/** Sighting, Experience or Comfort. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FName Kind;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FString TargetSpecies;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") int32 MinRank = 1;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") bool ConservancyOnly = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trust") float TrustKept = 0.3f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trust") float TrustRefused = -0.05f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trust") float TrustBroken = -0.3f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Request") FString Notes;
+};
+
+/** DT_LodgeIncidents.csv - wildlife at Ridge Camp, mostly on the askari walk (doc 14 §3, doc 16). */
+USTRUCT(BlueprintType)
+struct FMaraLodgeIncidentRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") FText DisplayName;
+	/** A DT_LodgeSpaces area (Path, Boardwalk, HoneymoonTent, Tent, MainArea, Kitchen, ViewingDeck) or Anywhere. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") FName Place;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") FName Species;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") int32 StartHourMin = 20;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") int32 StartHourMax = 23;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") float BaseChancePerNight = 0.1f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") float Distance_m = 20.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Response") FName RightResponse;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Response") FName WrongResponse;
+	/** 0..1, scaled by each guest's BaseFear: frightened guests mark the stay down. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guests") float Fear = 0.3f;
+	/** 0..1: the story they'll tell at home, if it was handled well. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Guests") float Thrill = 0.5f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Incident") FString Notes;
+};
