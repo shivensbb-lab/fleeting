@@ -109,3 +109,4 @@
 - 2026-12-18 01:41 run: no post (Data API quota out until 08:00 UTC; U-035 is next). Scouted cand37 (145 fresh). Checked pokelawls "yeet" (x11/p1): skipped. It's another scooter wipeout (we already have 2 queued), the facecam is tiny and chat shows a "kinda racist" line. Queue stays at 3 (U-035, U-036, U-037).
 
 - 2026-12-18 08:52 rule: lead titles with a first-person stunt ("held a wheelie for 12 sec"), not the streamer's name. U-034 "jerma tried to..." ran at 28/h vs U-033's 56/h. Credit the streamer in the description and on screen, not the title.
+- 2026-12-20 01:41 run: no post (daily upload limit 429 until 08:00 UTC; U-036 retry at 08:05). Scouted cand38 (76 fresh). Rejected crayator plane crash (mission pause menu, "Chapter 5" = mission), jerma "perfect npc timing" and "good maneuver" (no payoff). Took crayator bridge-to-train jump → U-038 (16.2 s, payoff teaser 2 s), queued between the two scooter clips. Queue = 3 (U-036, U-038, U-037).

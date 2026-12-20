@@ -1,0 +1,12 @@
+{
+  "src": "src-x12.mp4",
+  "out": "U-038.mp4",
+  "credit": "@Crayator (Twitch)",
+  "facecam": [0, 240, 585, 303],
+  "game": [600, 0, 1960, 1440],
+  "teaser": {"start": 30.0, "end": 32.0, "text": "GTA 6 TRAIN SURFING"},
+  "keep": [[26.5, 39.5]],
+  "slowmo": {"start": 30.8, "end": 32.0, "speed": 0.5},
+  "punchlines": [{"start": 26.6, "end": 30.7, "text": "TIMED THE TRAIN JUMP PERFECTLY"}, {"start": 30.8, "end": 39.4, "text": "THE TRAIN HAD OTHER PLANS"}],
+  "volume": 1.0
+}
