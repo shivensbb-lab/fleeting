@@ -53,7 +53,8 @@ Camp upgrades come from **Lodge Reputation** (more tents, a fly-camp kit, a hide
 per Shiv's one-vehicle rule). The head guide (an NPC mentor) runs the camp's guiding side until you take that role.
 
 **Ridge Camp is a full lodge you walk around on foot** (Shiv, 2026-12-20). Its layout, daily use, guests, staff,
-build and stages are in **doc 14**.
+build and stages are in **doc 14**. On foot it's first person; you can nap through midday in your room, and
+spend your salary on things for that room (doc 14 §2, §3, §10).
 
 ## 3. Vehicles
 
