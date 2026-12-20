@@ -7,12 +7,16 @@
 #include "MaraDataRows.h"
 #include "MaraScoring.h"
 #include "MaraSettings.h"
+#include "MaraVehicle.h"
 #include "MaraWildlifeSubsystem.h"
+#include "MaraWorldSubsystem.h"
 
 namespace
 {
 	/** Roll faults every this many km, so chances stay small and frame-rate independent. */
 	constexpr float FaultRollKm = 0.5f;
+	const FName StuckMudRow(TEXT("StuckMud"));
+	const FName StuckSandRow(TEXT("StuckSand"));
 }
 
 UMaraVehicleStateComponent::UMaraVehicleStateComponent()
@@ -34,7 +38,35 @@ void UMaraVehicleStateComponent::BeginPlay()
 		IdleFuelLph = Row->IdleFuelLph;
 		EngineNoise = Row->EngineNoise;
 		Reliability = Row->BaseReliability;
+		TopSpeedKmh = Row->TopSpeedKmh;
+		WadingDepthMm = Row->WadingDepthMm;
 	}
+}
+
+float UMaraVehicleStateComponent::GetGripMultiplier() const
+{
+	return static_cast<float>(MaraVehicle::Grip(static_cast<int>(Surface), static_cast<int>(DriveMode), bDiffLock));
+}
+
+float UMaraVehicleStateComponent::GetDragMultiplier() const
+{
+	return static_cast<float>(MaraVehicle::Drag(static_cast<int>(Surface)));
+}
+
+float UMaraVehicleStateComponent::GetSensibleTopSpeedKmh() const
+{
+	return static_cast<float>(MaraVehicle::TopSpeedKmh(static_cast<int>(Surface), static_cast<int>(DriveMode), TopSpeedKmh));
+}
+
+float UMaraVehicleStateComponent::GetMaxSteer() const
+{
+	return static_cast<float>(MaraVehicle::MaxSteer(bDiffLock && DriveMode != EMaraDriveMode::TwoHigh));
+}
+
+EMaraFordResult UMaraVehicleStateComponent::CheckFord(float WaterDepthMm) const
+{
+	const float SpeedKmh = GetOwner() ? GetOwner()->GetVelocity().Size() * 0.036f : 0.f;
+	return static_cast<EMaraFordResult>(MaraVehicle::FordCheck(WaterDepthMm, WadingDepthMm, SpeedKmh));
 }
 
 void UMaraVehicleStateComponent::SetEngineOn(bool bOn)
@@ -82,6 +114,16 @@ void UMaraVehicleStateComponent::TickComponent(float DeltaTime, ELevelTick TickT
 	{
 		return;
 	}
+	const float SpeedKmh = GetOwner()->GetVelocity().Size() * 0.036f;            // cm/s -> km/h
+	if (MaraVehicle::SpeedingStep(SpeedingTimerS, SpeedKmh, SpeedLimitKmh, DeltaTime))
+	{
+		const UGameInstance* GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+		if (UMaraWorldSubsystem* WorldSys = GI ? GI->GetSubsystem<UMaraWorldSubsystem>() : nullptr)
+		{
+			WorldSys->FineParkRuleBreach();
+		}
+		OnSpeeding.Broadcast(SpeedLimitKmh);
+	}
 	const float Km = GetOwner()->GetVelocity().Size() * DeltaTime / 100000.f;  // cm -> km
 	KmToday += Km;
 	FuelL -= Km * FuelUseL100km / 100.f + IdleFuelLph * DeltaTime / 3600.f;
@@ -117,6 +159,9 @@ void UMaraVehicleStateComponent::RollFaults(float Km)
 		bRainSoaked = Fx.bBlackCottonClosed && Surface == EMaraSurface::BlackCottonDry;
 	}
 	const bool bWet = MudMult() > 0.f || bRainSoaked;
+	// Bogging down depends on how you drive: 2H and crawling dig you in, 4L with the diff lock gets you through
+	const float SpeedKmh = GetOwner() ? GetOwner()->GetVelocity().Size() * 0.036f : 0.f;
+	const double DrivingStuckMult = MaraVehicle::StuckMult(static_cast<int>(Surface), static_cast<int>(DriveMode), bDiffLock, SpeedKmh);
 	FaultTable->ForeachRow<FMaraVehicleFaultRow>(TEXT("Faults"), [&](const FName& Name, const FMaraVehicleFaultRow& F)
 	{
 		if (ActiveFaults.Contains(Name))
@@ -127,7 +172,8 @@ void UMaraVehicleStateComponent::RollFaults(float Km)
 		                                          bWet ? (double)F.MudMult : 1.0,
 		                                          bDailyCheckDone ? 1.0 : (double)F.SkippedCheckMult,
 		                                          Reliability);
-		if (FMath::FRand() < P * EventFaultMult)
+		const double HowYouDrive = (Name == StuckMudRow || Name == StuckSandRow) ? DrivingStuckMult : 1.0;
+		if (FMath::FRand() < P * EventFaultMult * HowYouDrive)
 		{
 			ActiveFaults.Add(Name);
 			OnFault.Broadcast(Name);
