@@ -387,7 +387,7 @@ Sources: [TRELLIS repo](https://github.com/microsoft/TRELLIS) · [TRELLIS.2-4B c
 [ComfyUI TRELLIS.2 tutorial](https://docs.comfy.org/tutorials/3d/trellis2) ·
 [ComfyUI-Trellis2 (visualbruno)](https://github.com/visualbruno/ComfyUI-Trellis2)
 
-**Reference pictures (views, pose, what each species must show) and which clips need generated video:** doc 18.
+**Reference pictures and footage (free stock only, views, pose, what each species must show, licences):** doc 18.
 
 ## 15. Which animation generator are we using? (plain answer)
 

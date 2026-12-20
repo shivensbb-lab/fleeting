@@ -18,9 +18,9 @@ def test_every_family_has_views():
 
 def test_clip_classes_are_real_and_disjoint():
     clips = {c for r in BEH for c in r["SpecialClips"].split("|")}
-    assert not rp.GENERATE & rp.ADDITIVE
-    assert (rp.GENERATE | rp.ADDITIVE | rp.HERO) <= clips, (rp.GENERATE | rp.ADDITIVE | rp.HERO) - clips
-    assert not rp.HERO & (rp.GENERATE | rp.ADDITIVE)
+    assert not rp.HARD & rp.ADDITIVE
+    assert (rp.HARD | rp.ADDITIVE | rp.HERO) <= clips, (rp.HARD | rp.ADDITIVE | rp.HERO) - clips
+    assert not rp.HERO & (rp.HARD | rp.ADDITIVE)
 
 
 def test_doc_is_up_to_date():

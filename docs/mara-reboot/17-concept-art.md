@@ -69,12 +69,7 @@ python3 mara/sim/scale_sheet.py
 Exposure is set automatically for the day shots and fixed for the night. `test_scale_sheet.py` checks that the SVG
 matches the table.
 
-## 7. Painted concepts (later, on Shiv's PC)
+## 7. Painted concepts: not planned
 
-Once there's a GPU, these blockouts can be the base for painted concepts. Use local ComfyUI with a depth or line
-ControlNet from these renders, so the layout stays as designed. Rules:
-- **Only models whose licence allows commercial use.** SDXL-based models are fine. Flux.1 [dev] is not: its licence
-  is non-commercial.
-- **No paid image APIs** (CLAUDE.md).
-- No real camp's look, logo or name, and no real people.
-- Paintings are mood references for Shiv's sign-off, not game assets. The game's look comes from Unreal.
+Shiv's call (2026-12-20): no image or video generation. These blockouts, then Unreal screenshots, are the concept
+art. Reference for the animals comes from free stock pictures and footage (doc 18).

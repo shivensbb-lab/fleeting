@@ -1,11 +1,12 @@
-"""Reference pictures and videos for the animal models and animations (doc 18), written from the data tables.
+"""Reference pictures and footage for the animal models and animations (doc 18), written from the data tables.
 
-    python3 mara/sim/reference_plan.py      # rewrite docs/mara-reboot/18-reference-pictures-and-videos.md
+    python3 mara/sim/reference_plan.py      # rewrite docs/mara-reboot/18-reference-pictures-and-footage.md
 
-Pictures feed the image-to-3D generator (TRELLIS first, Hunyuan3D 2.1 fallback: doc 13 §14) for the 34 species
-that aren't bought ready-made. Videos feed MoCapAnything (doc 13 §15) for each skeleton family's base clips and
-each species' signature clips (doc 15). Real footage comes first; generated video is only for moves that are hard
-to find as footage we may use. test_reference_plan.py checks every species and clip is covered and the doc is fresh.
+Shiv's call (2026-12-20): no image or video generation; free stock pictures and footage only, from sources whose
+licence allows commercial use in a game. Pictures feed the image-to-3D generator (TRELLIS first, Hunyuan3D 2.1
+fallback: doc 13 §14) for the 34 species that aren't bought ready-made. Footage feeds MoCapAnything (doc 13 §15) for
+each skeleton family's base clips and each species' signature clips (doc 15). test_reference_plan.py checks every
+species and clip is covered and the doc is fresh.
 """
 import csv
 import os
@@ -14,12 +15,12 @@ from collections import OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(ROOT, "mara", "data")
-DOC = os.path.join(ROOT, "docs", "mara-reboot", "18-reference-pictures-and-videos.md")
+DOC = os.path.join(ROOT, "docs", "mara-reboot", "18-reference-pictures-and-footage.md")
 
 PRE_MADE = ("Elephant", "NileCrocodile")  # doc 13 §8: the only two bought ready-made
 
 # What the picture must get right for each species (the prompt says it; the check looks for it). Field-guide
-# features; check against a field guide before generating.
+# features; check against a field guide before choosing pictures.
 MUST_SHOW = OrderedDict([
     ("Lion", "tawny coat, black tail tuft; male with a full mane darkening at the edges, female without"),
     ("Leopard", "rosettes (rings, not solid spots) on a golden coat, long tail, stocky build, heavy head"),
@@ -86,20 +87,20 @@ VARIANTS = {
     "GrantsGazelle": "male and female (thinner, shorter horns)",
 }
 
-# Views per body plan. The first is the one image-to-3D gets; the others go to multiview input where the generator
-# takes it, and to Blender for projecting colour and checking proportions.
+# Views per body plan. The first is the one image-to-3D gets; the others go to Blender for projecting colour and
+# checking proportions.
 VIEWS = {
-    "quadruped": "3/4 front-left (generator), plain side, front",
-    "ground_bird": "3/4 front-left (generator), plain side, front; wings folded",
-    "flier": "3/4 front-left perched, wings folded (generator); side; wings spread from below (rig and flight check)",
-    "primate": "3/4 front-left on all fours (generator), plain side, front; hands and feet flat on the ground",
+    "quadruped": "3/4 front-left (for 3D), plain side, front",
+    "ground_bird": "3/4 front-left (for 3D), plain side, front; wings folded",
+    "flier": "3/4 front-left perched, wings folded (for 3D); side; wings spread from below (rig and flight check)",
+    "primate": "3/4 front-left on all fours (for 3D), plain side, front; hands and feet flat on the ground",
 }
 
 # Signature clips: where the motion comes from.
-#   Film: real footage we may use (Shiv's own, CC0/CC-BY, or licensed); common enough to find with a clean view.
-#   Generate: rare or hard to find as usable footage; generate video from the species' reference picture.
+#   Film: common on free stock footage with a clean view.
+#   Hard: rare on free stock; search every source, else Animal Animator or a procedural stand-in (doc 13 §15).
 #   Additive: a small motion (ears, tail, jaw, a pose on a mound) made as an additive layer in the AnimBP, no MoCap.
-GENERATE = {
+HARD = {
     "Climb", "Descend", "HaulKill", "DragKill", "CubCarry", "TripKill", "DeathRoll", "LungeFromWater", "SpinFight",
     "Regurgitate", "DenEmerge", "DenPlay", "ReverseIntoBurrow", "Calve", "RattleCharge", "MobLion", "BirdLeap",
     "HighPounce", "Stoop", "Mantle", "HornSwipe", "DungKick", "DungSpray", "SprayUrine", "PushTree", "DartIn",
@@ -113,8 +114,8 @@ HERO = {"RiverLeap", "SwimCross"}  # Crossing Day: real footage first, licensed 
 
 
 def clip_source(clip):
-    if clip in GENERATE:
-        return "Generate"
+    if clip in HARD:
+        return "Hard"
     if clip in ADDITIVE:
         return "Additive"
     return "Film"
@@ -131,75 +132,91 @@ def body_plan(family):
     return "quadruped"
 
 
+SOURCES = [
+    # (source, what, licence, how to use it)
+    ("Shiv's own photos and video", "pictures, footage", "his own", "the best source: any safari trip or zoo visit "
+     "counts"),
+    ("Pexels", "pictures, footage", "Pexels License: free for commercial use, no credit needed, may be modified",
+     "can't resell the files as they are; fine as model and motion reference"),
+    ("Pixabay", "pictures, footage", "Pixabay Content License: free for commercial use, no credit needed, may be "
+     "modified", "same; skip anything marked AI-generated"),
+    ("Unsplash", "pictures", "Unsplash License: free for commercial use, no credit needed", "pictures only"),
+    ("Wikimedia Commons", "pictures, footage", "per file: use only CC0, public domain or CC BY",
+     "credit CC BY files; skip CC BY-SA (share-alike), NC and ND"),
+    ("iNaturalist", "pictures", "per photo: use only CC0 or CC BY (the site's default, CC BY-NC, is out)",
+     "good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence"),
+    ("Flickr", "pictures, some video", "per file: filter 'commercial use allowed', then check the file",
+     "credit CC BY files"),
+]
+
+
 def render():
     beh = read("DT_SpeciesBehaviour.csv")
     fauna = {r["Name"]: r for r in read("DT_Fauna.csv")}
     sets = read("DT_AnimClipSets.csv")
     gen = [r for r in beh if r["Name"] not in PRE_MADE]
     clips = [(r["Name"], c) for r in beh for c in r["SpecialClips"].split("|")]
-    by_src = {s: [(n, c) for n, c in clips if clip_source(c) == s] for s in ("Film", "Generate", "Additive")}
+    by_src = {s: [(n, c) for n, c in clips if clip_source(c) == s] for s in ("Film", "Hard", "Additive")}
 
     def cname(n):
         return fauna[n]["CommonName"]
 
     out = []
     w = out.append
-    w("# 18: Reference pictures and videos for the animals")
+    w("# 18: Reference pictures and footage for the animals")
     w("")
-    w("What to feed the generators so every animal model and clip starts from the right picture. **Pictures**: one "
-      "set per species for image-to-3D (TRELLIS first, Hunyuan3D 2.1 fallback; doc 13 §14). **Videos**: for "
-      "MoCapAnything (doc 13 §15), real footage first, generated only where footage we may use is hard to find.")
+    w("What to feed the 3D generator and the animator so every animal starts from the right picture and the right "
+      "motion. **Shiv's call (2026-12-20): no image or video generation. Free stock pictures and footage only,** "
+      "from sources whose licence allows commercial use in a game.")
+    w("")
+    w("- **Pictures** go to image-to-3D: TRELLIS first, Hunyuan3D 2.1 if TRELLIS won't run (doc 13 §14).")
+    w("- **Footage** goes to MoCapAnything (doc 13 §15).")
     w("")
     w("Written by `mara/sim/reference_plan.py` from `DT_SpeciesBehaviour`, `DT_AnimClipSets` and `DT_Fauna`; "
       "`test_reference_plan.py` checks that every species and clip is covered and that this doc is up to date.")
     w("")
     w(f"**In numbers:** {len(gen)} species need pictures ({len(VARIANTS)} of them twice, male and female); "
       f"{len(sets)} skeleton families need base-clip footage; {len(clips)} signature clips: "
-      f"{len(by_src['Film'])} from real footage, {len(by_src['Generate'])} from generated video, "
-      f"{len(by_src['Additive'])} as small additive layers.")
+      f"{len(by_src['Film'])} common on stock footage, {len(by_src['Hard'])} hard to find, "
+      f"{len(by_src['Additive'])} small additive layers that need no footage.")
     w("")
-    w("## 1. Tools (free, commercial use allowed, local on Shiv's PC)")
+    w("## 1. Where to look (free, commercial use allowed)")
     w("")
-    w("| Job | Tool | Licence | On the RTX 5070 Ti (16 GB) |")
+    w("| Source | For | Licence | Notes |")
     w("|---|---|---|---|")
-    w("| Pictures | **SDXL 1.0** in ComfyUI | CreativeML Open RAIL++-M: commercial use allowed, with its use "
-      "rules | Runs comfortably |")
-    w("| Pictures (alternative) | **FLUX.1 [schnell]** in ComfyUI | Apache 2.0 | Runs with fp8 weights (to check) |")
-    w("| Not allowed | FLUX.1 [dev] | Non-commercial licence | Don't use: MARA may be sold |")
-    w("| Keeping proportions | ControlNet (depth or canny) from a grey stand-in posed in Blender at the "
-      "species' size (doc 17 scale sheet) | Check each ControlNet model's licence | Runs |")
-    w("| Clean background | **BiRefNet** | MIT | Runs |")
-    w("| Generated video | **Wan 2.2** (or 2.1), image-to-video from the species' reference picture | Apache 2.0 "
-      "| The 5B model with ComfyUI's offloading should fit 16 GB; to verify on his card |")
+    for src, what, lic, note in SOURCES:
+        w(f"| {src} | {what} | {lic} | {note} |")
     w("")
     w("Rules:")
-    w("- **No paid image or video APIs** (CLAUDE.md). Everything runs in ComfyUI on Shiv's PC.")
-    w("- **Fine-tunes and LoRAs from model sites carry their own licences**: use one only if it allows commercial "
-      "use. When unsure, use the base model.")
-    w("- **No real photos as img2img input** unless they're Shiv's own or CC0/CC-BY (credited).")
-    w("- **Every picture is checked before it goes to 3D**: right number of legs, horns, ears and toes, and the "
-      "species' markings below. Generated animals often get these wrong.")
+    w("- **Check the licence on each file, not just the site.** Sites that mix licences (Commons, iNaturalist, "
+      "Flickr) need a per-file check.")
+    w("- **Not allowed:** anything non-commercial (NC), no-derivatives (ND), share-alike (SA), unclear, "
+      "\"editorial use only\", YouTube or other rips, and AI-generated stock.")
+    w("- **Keep a credit list**: file, author, licence and link for every file used, even where no credit is "
+      "required. It's the proof the file was allowed, and the CC BY ones go in the game's credits.")
+    w("- **Nothing is bought.** Paid stock footage is out unless Shiv decides otherwise.")
+    w("- The 3D generator and MoCapAnything only read a file to make our model or motion; nothing is trained on "
+      "it.")
     w("")
-    w("## 2. Reference pictures for image-to-3D")
+    w("## 2. Pictures for image-to-3D")
     w("")
-    w("**The same for every species:**")
-    w("- **One adult, whole body**, filling about 80% of a square 1024 px frame, nothing cropped.")
-    w("- **Standing square and neutral:** all four legs apart and visible (no leg hiding another), head level, "
-      "mouth closed, tail clear of the body.")
-    w("- **Plain light-grey background, soft even light, no hard shadows.** Light baked into the colours has to be "
-      "taken out later (the prep's de-lighting step), so start with as little as possible.")
-    w("- **Long lens** (little perspective) so proportions read true; check them against the scale sheet.")
-    w("- **Daylight colours, no motion blur, no props, no other animals.**")
+    w("**What makes a good picture** (real photos are rarely perfect, so pick the closest):")
+    w("- **One adult, whole body**, nothing cut off, no other animal overlapping it.")
+    w("- **Standing, near side-on to three-quarter**, all four legs visible and apart, head level, mouth closed.")
+    w("- **Soft light**, overcast or open shade: hard sun bakes shadows into the colours that the prep then has to "
+      "take out.")
+    w("- **Sharp, high resolution** (at least 1500 px along the animal), no motion blur, no heavy grass hiding the "
+      "feet.")
+    w("- **Cut it out** with BiRefNet (MIT, local) onto plain grey before the 3D generator.")
+    w("- **Check the markings below** and the proportions against the scale sheet (doc 17 §4).")
     w("")
-    w("**Views by body plan** (the first goes to the generator; the rest to multiview input where it's supported, and "
-      "to Blender for colour projection and checks):")
+    w("**Views by body plan** (the first goes to the 3D generator; the rest help Blender with colour and checks):")
     w("")
     for k, v in VIEWS.items():
         w(f"- **{k.replace('_', ' ')}:** {v}.")
     w("")
-    w("**Prompt pattern** (SDXL): `full body photo of a single adult <species>, <must show>, standing, side-on "
-      "three-quarter view, plain light grey studio background, soft even light, sharp focus, wildlife field guide "
-      "plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.")
+    w("**Search tip:** search by the exact name below plus \"side\" or \"standing\" (e.g. \"Masai giraffe "
+      "standing side\"), and on iNaturalist pick the species page and filter photos to CC0 / CC BY.")
     w("")
     w("| Species | Skeleton | Size (shoulder, length) | Must show | Male and female? |")
     w("|---|---|---|---|---|")
@@ -211,44 +228,40 @@ def render():
     w("Elephant and Nile crocodile are bought ready-made (doc 13 §8), so they need no pictures; their clips are "
       "below.")
     w("")
-    w("## 3. Videos for MoCapAnything")
+    w("## 3. Footage for MoCapAnything")
     w("")
-    w("**Order of preference:** Shiv's own video, then CC0/CC-BY clips (Wikimedia Commons, credited), then licensed "
-      "footage, then generated video. No YouTube rips (doc 13 §15). Generated video is a last resort: its legs and "
-      "footfalls can be wrong, so every generated clip is checked frame by frame before MoCap (legs don't merge or "
-      "swap, feet don't slide, the gait's footfall order matches the behaviour sheet) and the motion is checked by "
-      "eye on the rig after.")
+    w("**What makes a clip usable:** side view or three-quarter, the whole animal in frame, a steady camera (tripod "
+      "or a slow pan), at least 3 seconds of the move, 24 fps or more. Stock wildlife clips are often short and "
+      "zoomed in, so collect several per move. Check the result on the rig by eye.")
     w("")
-    w("**What makes a clip usable:** side view or 3/4, the whole animal in frame, a steady camera, at least 3 "
-      "seconds of the move, 24 fps or more.")
-    w("")
-    w("### Base clips per skeleton family (real footage)")
+    w("### Base clips per skeleton family")
     w("")
     w("| Family | Clips | Footage to find |")
     w("|---|---|---|")
     for s in sets:
         w(f"| {s['Name'].replace('_', ' ')} | {len(s['BaseClips'].split('|'))} | {s['FootageForMoCap']} |")
     w("")
-    w("These are everyday moves (walk, trot, graze, lie down) that are easy to film, so none is planned as generated.")
+    w("Everyday moves (walk, trot, graze, lie down), well covered by stock footage.")
     w("")
-    w(f"### Signature clips: generate ({len(by_src['Generate'])})")
-    w("")
-    w("Rare or hard to find as footage we may use with a clean view. Generate from the species' reference picture "
-      "(image-to-video) so the animal matches its model; describe the move from the behaviour sheet (doc 15).")
-    w("")
-    for n, c in by_src["Generate"]:
-        w(f"- **{cname(n)}:** {c}")
-    w("")
-    w(f"### Signature clips: real footage ({len(by_src['Film'])})")
-    w("")
-    w("Common enough on film. Generate only if no usable footage turns up.")
+    w(f"### Signature clips: common on stock footage ({len(by_src['Film'])})")
     w("")
     for n in [r["Name"] for r in beh]:
         cs = [c for m, c in by_src["Film"] if m == n]
         if cs:
             w(f"- **{cname(n)}:** " + ", ".join(c + (" (hero: Crossing Day)" if c in HERO else "") for c in cs))
     w("")
-    w(f"### Signature clips: additive layers, no MoCap ({len(by_src['Additive'])})")
+    w(f"### Signature clips: hard to find ({len(by_src['Hard'])})")
+    w("")
+    w("Rare moves, or rarely filmed with a clean view under a free licence. Search every source in §1. If nothing "
+      "usable turns up, the clip falls back to **Animal Animator** or a procedural stand-in (doc 13 §15), or waits "
+      "for footage Shiv shoots himself.")
+    w("")
+    for n in [r["Name"] for r in beh]:
+        cs = [c for m, c in by_src["Hard"] if m == n]
+        if cs:
+            w(f"- **{cname(n)}:** " + ", ".join(cs))
+    w("")
+    w(f"### Signature clips: additive layers, no footage ({len(by_src['Additive'])})")
     w("")
     w("Small motions (ears, tail, jaw, a pose on a mound or in a tree) made as an additive layer in the AnimBP on top "
       "of a base clip.")
@@ -264,8 +277,8 @@ def render():
       "(doc 13 §10). If the model is good, do the rest in batches by skeleton family.")
     w("2. **Footage for the base clips**, one family at a time, starting with horse type (zebra, wildebeest, the "
       "crossing).")
-    w("3. **Generated video** only for the clips in §3 that still have no footage, hero moments last.")
-    w("4. **Keep a credit list** of every CC-BY clip used (title, author, link), for the game's credits.")
+    w("3. **Signature clips**, the common ones first; the hard ones last, with their fallbacks.")
+    w("4. **Fill in the credit list** as files are used.")
     w("")
     return "\n".join(out) + "\n"
 

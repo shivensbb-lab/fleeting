@@ -1,45 +1,51 @@
-# 18: Reference pictures and videos for the animals
+# 18: Reference pictures and footage for the animals
 
-What to feed the generators so every animal model and clip starts from the right picture. **Pictures**: one set per species for image-to-3D (TRELLIS first, Hunyuan3D 2.1 fallback; doc 13 §14). **Videos**: for MoCapAnything (doc 13 §15), real footage first, generated only where footage we may use is hard to find.
+What to feed the 3D generator and the animator so every animal starts from the right picture and the right motion. **Shiv's call (2026-12-20): no image or video generation. Free stock pictures and footage only,** from sources whose licence allows commercial use in a game.
+
+- **Pictures** go to image-to-3D: TRELLIS first, Hunyuan3D 2.1 if TRELLIS won't run (doc 13 §14).
+- **Footage** goes to MoCapAnything (doc 13 §15).
 
 Written by `mara/sim/reference_plan.py` from `DT_SpeciesBehaviour`, `DT_AnimClipSets` and `DT_Fauna`; `test_reference_plan.py` checks that every species and clip is covered and that this doc is up to date.
 
-**In numbers:** 34 species need pictures (8 of them twice, male and female); 15 skeleton families need base-clip footage; 112 signature clips: 56 from real footage, 26 from generated video, 30 as small additive layers.
+**In numbers:** 34 species need pictures (8 of them twice, male and female); 15 skeleton families need base-clip footage; 112 signature clips: 56 common on stock footage, 26 hard to find, 30 small additive layers that need no footage.
 
-## 1. Tools (free, commercial use allowed, local on Shiv's PC)
+## 1. Where to look (free, commercial use allowed)
 
-| Job | Tool | Licence | On the RTX 5070 Ti (16 GB) |
+| Source | For | Licence | Notes |
 |---|---|---|---|
-| Pictures | **SDXL 1.0** in ComfyUI | CreativeML Open RAIL++-M: commercial use allowed, with its use rules | Runs comfortably |
-| Pictures (alternative) | **FLUX.1 [schnell]** in ComfyUI | Apache 2.0 | Runs with fp8 weights (to check) |
-| Not allowed | FLUX.1 [dev] | Non-commercial licence | Don't use: MARA may be sold |
-| Keeping proportions | ControlNet (depth or canny) from a grey stand-in posed in Blender at the species' size (doc 17 scale sheet) | Check each ControlNet model's licence | Runs |
-| Clean background | **BiRefNet** | MIT | Runs |
-| Generated video | **Wan 2.2** (or 2.1), image-to-video from the species' reference picture | Apache 2.0 | The 5B model with ComfyUI's offloading should fit 16 GB; to verify on his card |
+| Shiv's own photos and video | pictures, footage | his own | the best source: any safari trip or zoo visit counts |
+| Pexels | pictures, footage | Pexels License: free for commercial use, no credit needed, may be modified | can't resell the files as they are; fine as model and motion reference |
+| Pixabay | pictures, footage | Pixabay Content License: free for commercial use, no credit needed, may be modified | same; skip anything marked AI-generated |
+| Unsplash | pictures | Unsplash License: free for commercial use, no credit needed | pictures only |
+| Wikimedia Commons | pictures, footage | per file: use only CC0, public domain or CC BY | credit CC BY files; skip CC BY-SA (share-alike), NC and ND |
+| iNaturalist | pictures | per photo: use only CC0 or CC BY (the site's default, CC BY-NC, is out) | good for exact subspecies (Masai giraffe, Coke's hartebeest); filter by licence |
+| Flickr | pictures, some video | per file: filter 'commercial use allowed', then check the file | credit CC BY files |
 
 Rules:
-- **No paid image or video APIs** (CLAUDE.md). Everything runs in ComfyUI on Shiv's PC.
-- **Fine-tunes and LoRAs from model sites carry their own licences**: use one only if it allows commercial use. When unsure, use the base model.
-- **No real photos as img2img input** unless they're Shiv's own or CC0/CC-BY (credited).
-- **Every picture is checked before it goes to 3D**: right number of legs, horns, ears and toes, and the species' markings below. Generated animals often get these wrong.
+- **Check the licence on each file, not just the site.** Sites that mix licences (Commons, iNaturalist, Flickr) need a per-file check.
+- **Not allowed:** anything non-commercial (NC), no-derivatives (ND), share-alike (SA), unclear, "editorial use only", YouTube or other rips, and AI-generated stock.
+- **Keep a credit list**: file, author, licence and link for every file used, even where no credit is required. It's the proof the file was allowed, and the CC BY ones go in the game's credits.
+- **Nothing is bought.** Paid stock footage is out unless Shiv decides otherwise.
+- The 3D generator and MoCapAnything only read a file to make our model or motion; nothing is trained on it.
 
-## 2. Reference pictures for image-to-3D
+## 2. Pictures for image-to-3D
 
-**The same for every species:**
-- **One adult, whole body**, filling about 80% of a square 1024 px frame, nothing cropped.
-- **Standing square and neutral:** all four legs apart and visible (no leg hiding another), head level, mouth closed, tail clear of the body.
-- **Plain light-grey background, soft even light, no hard shadows.** Light baked into the colours has to be taken out later (the prep's de-lighting step), so start with as little as possible.
-- **Long lens** (little perspective) so proportions read true; check them against the scale sheet.
-- **Daylight colours, no motion blur, no props, no other animals.**
+**What makes a good picture** (real photos are rarely perfect, so pick the closest):
+- **One adult, whole body**, nothing cut off, no other animal overlapping it.
+- **Standing, near side-on to three-quarter**, all four legs visible and apart, head level, mouth closed.
+- **Soft light**, overcast or open shade: hard sun bakes shadows into the colours that the prep then has to take out.
+- **Sharp, high resolution** (at least 1500 px along the animal), no motion blur, no heavy grass hiding the feet.
+- **Cut it out** with BiRefNet (MIT, local) onto plain grey before the 3D generator.
+- **Check the markings below** and the proportions against the scale sheet (doc 17 §4).
 
-**Views by body plan** (the first goes to the generator; the rest to multiview input where it's supported, and to Blender for colour projection and checks):
+**Views by body plan** (the first goes to the 3D generator; the rest help Blender with colour and checks):
 
-- **quadruped:** 3/4 front-left (generator), plain side, front.
-- **ground bird:** 3/4 front-left (generator), plain side, front; wings folded.
-- **flier:** 3/4 front-left perched, wings folded (generator); side; wings spread from below (rig and flight check).
-- **primate:** 3/4 front-left on all fours (generator), plain side, front; hands and feet flat on the ground.
+- **quadruped:** 3/4 front-left (for 3D), plain side, front.
+- **ground bird:** 3/4 front-left (for 3D), plain side, front; wings folded.
+- **flier:** 3/4 front-left perched, wings folded (for 3D); side; wings spread from below (rig and flight check).
+- **primate:** 3/4 front-left on all fours (for 3D), plain side, front; hands and feet flat on the ground.
 
-**Prompt pattern** (SDXL): `full body photo of a single adult <species>, <must show>, standing, side-on three-quarter view, plain light grey studio background, soft even light, sharp focus, wildlife field guide plate`. Negative: `cropped, extra legs, extra horns, merged legs, blurry, text, watermark, people, vehicle`.
+**Search tip:** search by the exact name below plus "side" or "standing" (e.g. "Masai giraffe standing side"), and on iNaturalist pick the species page and filter photos to CC0 / CC BY.
 
 | Species | Skeleton | Size (shoulder, length) | Must show | Male and female? |
 |---|---|---|---|---|
@@ -80,13 +86,11 @@ Rules:
 
 Elephant and Nile crocodile are bought ready-made (doc 13 §8), so they need no pictures; their clips are below.
 
-## 3. Videos for MoCapAnything
+## 3. Footage for MoCapAnything
 
-**Order of preference:** Shiv's own video, then CC0/CC-BY clips (Wikimedia Commons, credited), then licensed footage, then generated video. No YouTube rips (doc 13 §15). Generated video is a last resort: its legs and footfalls can be wrong, so every generated clip is checked frame by frame before MoCap (legs don't merge or swap, feet don't slide, the gait's footfall order matches the behaviour sheet) and the motion is checked by eye on the rig after.
+**What makes a clip usable:** side view or three-quarter, the whole animal in frame, a steady camera (tripod or a slow pan), at least 3 seconds of the move, 24 fps or more. Stock wildlife clips are often short and zoomed in, so collect several per move. Check the result on the rig by eye.
 
-**What makes a clip usable:** side view or 3/4, the whole animal in frame, a steady camera, at least 3 seconds of the move, 24 fps or more.
-
-### Base clips per skeleton family (real footage)
+### Base clips per skeleton family
 
 | Family | Clips | Footage to find |
 |---|---|---|
@@ -106,42 +110,9 @@ Elephant and Nile crocodile are bought ready-made (doc 13 §8), so they need no 
 | honey badger | 7 | Honey badger trotting and digging |
 | crocodile | 9 | Crocodile high-walk and slide-in footage |
 
-These are everyday moves (walk, trot, graze, lie down) that are easy to film, so none is planned as generated.
+Everyday moves (walk, trot, graze, lie down), well covered by stock footage.
 
-### Signature clips: generate (26)
-
-Rare or hard to find as footage we may use with a clean view. Generate from the species' reference picture (image-to-video) so the animal matches its model; describe the move from the behaviour sheet (doc 15).
-
-- **Lion:** CubCarry
-- **Lion:** DragKill
-- **Leopard:** Climb
-- **Leopard:** HaulKill
-- **Leopard:** Descend
-- **Cheetah:** TripKill
-- **Spotted hyena:** DenEmerge
-- **Nile crocodile:** DeathRoll
-- **Nile crocodile:** LungeFromWater
-- **African wild dog:** Regurgitate
-- **African wild dog:** DenPlay
-- **African bush elephant:** PushTree
-- **Eastern black rhino:** HornSwipe
-- **Eastern black rhino:** SprayUrine
-- **Eastern black rhino:** DungKick
-- **Common hippopotamus:** DungSpray
-- **Common hippopotamus:** SpinFight
-- **Cape buffalo:** MobLion
-- **Western white-bearded wildebeest:** Calve
-- **Common warthog:** ReverseIntoBurrow
-- **Black-backed jackal:** DartIn
-- **Serval:** HighPounce
-- **Caracal:** BirdLeap
-- **Honey badger:** RattleCharge
-- **Martial eagle:** Stoop
-- **Martial eagle:** Mantle
-
-### Signature clips: real footage (56)
-
-Common enough on film. Generate only if no usable footage turns up.
+### Signature clips: common on stock footage (56)
 
 - **Lion:** Roar, Mount
 - **Cheetah:** Sprint
@@ -173,7 +144,29 @@ Common enough on film. Generate only if no usable footage turns up.
 - **Southern ground hornbill:** BoomCall, Probe
 - **Lilac-breasted roller:** RollDisplay
 
-### Signature clips: additive layers, no MoCap (30)
+### Signature clips: hard to find (26)
+
+Rare moves, or rarely filmed with a clean view under a free licence. Search every source in §1. If nothing usable turns up, the clip falls back to **Animal Animator** or a procedural stand-in (doc 13 §15), or waits for footage Shiv shoots himself.
+
+- **Lion:** CubCarry, DragKill
+- **Leopard:** Climb, HaulKill, Descend
+- **Cheetah:** TripKill
+- **Spotted hyena:** DenEmerge
+- **Nile crocodile:** DeathRoll, LungeFromWater
+- **African wild dog:** Regurgitate, DenPlay
+- **African bush elephant:** PushTree
+- **Eastern black rhino:** HornSwipe, SprayUrine, DungKick
+- **Common hippopotamus:** DungSpray, SpinFight
+- **Cape buffalo:** MobLion
+- **Western white-bearded wildebeest:** Calve
+- **Common warthog:** ReverseIntoBurrow
+- **Black-backed jackal:** DartIn
+- **Serval:** HighPounce
+- **Caracal:** BirdLeap
+- **Honey badger:** RattleCharge
+- **Martial eagle:** Stoop, Mantle
+
+### Signature clips: additive layers, no footage (30)
 
 Small motions (ears, tail, jaw, a pose on a mound or in a tree) made as an additive layer in the AnimBP on top of a base clip.
 
@@ -203,6 +196,6 @@ Small motions (ears, tail, jaw, a pose on a mound or in a tree) made as an addit
 
 1. **Pictures for one test animal** (zebra: striped, easy to check) → TRELLIS → the Blender prep and rig (doc 13 §10). If the model is good, do the rest in batches by skeleton family.
 2. **Footage for the base clips**, one family at a time, starting with horse type (zebra, wildebeest, the crossing).
-3. **Generated video** only for the clips in §3 that still have no footage, hero moments last.
-4. **Keep a credit list** of every CC-BY clip used (title, author, link), for the game's credits.
+3. **Signature clips**, the common ones first; the hard ones last, with their fallbacks.
+4. **Fill in the credit list** as files are used.
 
