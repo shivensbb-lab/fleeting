@@ -43,3 +43,6 @@ next-env.d.ts
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Reference-tutorial frames (creators' frames, comparison only; doc 19)
+mara/reference/tutorials/

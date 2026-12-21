@@ -65,6 +65,13 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
     its add-on) and Epic's Unreal MCP plugin (doc 01). Comfy-Org's comfy-mcp is optional.
   - Licences, sign-ups and purchases stay yours to accept.
   ✔ check: ask Claude to prep and rig one generated animal end to end; both reports say `"passed": true`.
+- [ ] **Copy the two reference tutorials** (doc 19). Claude reads both full transcripts, proposes 2–3 Blender
+  savanna and 2–3 UE5 vehicle tutorials, and you pick one of each. It then builds the Blender scene in the tutorial's
+  order (terrain and banks → sky at the real sun angle → our scatter script → tracks → rocks and termite mounds),
+  with a small Cycles test next to the tutorial's frame after every step. Assets: Poly Haven and ambientCG (CC0),
+  and free Megascans on Fab only after **you** accept Fab's licence. Finished stills: OptiX plus **Persistent Data**
+  on (Render Properties → Performance → Final Render).
+  ✔ check: the first step's preview sits next to its reference frame and you agree it matches.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 
@@ -103,6 +110,10 @@ packages, then `bash mara/tools/test_all.sh`. ✔ check: it ends with `ALL CHECK
 
 - [ ] Launcher → New project → **Games → Blank → C++**, name `MaraGame`, **outside** the `fleeting` folder (it gets
   its own repo; see `unreal/ProjectTemplate/README.md`). Starter content off, ray tracing on.
+- [ ] Also make a **Vehicle Template** project in C++ (Games → Vehicle → C++), named `VehicleRef`, only so Claude
+  can read its skeleton bone names and wheel setup for the Kifaru LX rig (doc 19 §4). Nothing from it ships.
+- [ ] Editor settings (doc 19 §6): *Editor Preferences → General → Performance*: turn **off** "Use Less CPU when in
+  Background". *Project Settings → Plugins → Python*: tick **Enable Remote Execution**, so Claude can drive the editor.
 - [ ] Copy in `unreal/ProjectTemplate/` (`.gitignore`, `.gitattributes`, `Config/DefaultEngine.ini`).
 - [ ] `git init` in `MaraGame`, `git lfs install`, first commit.
   ✔ check: the editor opens; *Project Settings → Rendering* shows **Hardware Ray Tracing** on and **Lumen**.
@@ -144,6 +155,8 @@ Follow `unreal/Source/MaraCore/README.md`, steps 1–5 (copy the folder, add the
 - [ ] Console: `stat fps`, `stat unit`, then turn on DLSS Quality + Ray Reconstruction + Frame Gen (doc 06 §4b).
   ✔ check: write down **base fps (Frame Gen off)** and **output fps**. The target is a base ≥ 60 at 1440p.
 - [ ] Screenshot it (the empty map is fine).
+- [ ] Later, once the scene is in (doc 19 §8–10): run the **autopilot test drive** on every route and read its crash
+  log, then **package the EXE** and check its fps too, not only Play-In-Editor.
 
 ## 8. Report back (5 min)
 
