@@ -127,3 +127,5 @@
 
 - 01:52 UTC: the user said "Tell it to resume" (via the other session). Pause flag removed. The next run posts once a clip passes the duplicate check.
 - 02:52 UTC hourly: MULTI_EXECUTE runs without an approval prompt (workbench does not), but the YouTube Data API quota is exhausted (403 quotaExceeded, shared with the other pipeline) until the 08:00 UTC reset. Skip stats until then.
+
+- 09:45 UTC Dec 21 stats: stall continues (U-038/U-036 at 0 views, channel +34/day). Until a fresh upload clears 50 views in 6 h: max one post a day, fresh moments only.
