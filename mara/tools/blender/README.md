@@ -103,9 +103,11 @@ as a Skeletal Mesh. For the others, pick that Skeleton asset so they share clips
   clean maps alone, divides out AO, respects strength; ORM, DirectX normal and dilation.
 - `test_rig_families.py` (plain Python): every species in `DT_SpeciesVisuals` is in exactly one rig family, the
   metarigs are real Rigify ones, and one-off families hold one species.
+- `test_realism_checks.py` (plain numpy): the realism-loop helpers in `realism_checks.py` (doc 19 §3b): clipped
+  pixels, moving regions on quarter-res frames (render noise ignored), the two-critic pass rule, weakest part first.
 - `check_prep.sh` (real Blender): builds a stand-in zebra (overlapping parts, painted light) with
   `make_test_animal.py`, runs the prep, rigs the result with `rig_animal.py` and checks both reports.
-- `mara/tools/test_all.sh` step 6 runs all three. On Shiv's PC set
+- `mara/tools/test_all.sh` step 6 runs all of them. On Shiv's PC set
   `MARA_BLENDER="C:/Program Files/Blender Foundation/Blender 4.x/blender.exe"` (his version) to include the Blender run.
 
 ## Concept blockouts (`concept_ridge_camp.py`)

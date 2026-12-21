@@ -72,6 +72,9 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   Meshes for Quad Remesher, our own scatter for Geo-Scatter, and the free Bool Tool. Assets: Poly Haven and ambientCG
   (CC0), and free Megascans on Fab only after **you** accept Fab's licence. Finished stills: OptiX plus **Persistent
   Data** on (Render Properties → Performance → Final Render).
+  Every step and shot then goes through the **realism loop** (doc 19 §3b): a written quality bar, two fresh critic
+  sub-agents scoring out of 10 (target 8.5, no "looks CG" vote), research and rebuild when a fix fails, zero clipped
+  pixels in close-ups and 12+ moving things per moving shot.
   ✔ check: the terrain step's preview sits next to its reference frame and you agree it matches.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:

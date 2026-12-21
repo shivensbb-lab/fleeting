@@ -1,7 +1,7 @@
-# 19. The tutorial-copy method: ultra-realistic MARA from three reference tutorials
+# 19. The tutorial-copy method: ultra-realistic MARA from reference tutorials
 
-Shiv sent three videos (2026-12-21) as the model for how MARA reaches photoreal. The third is the final one and is
-the **main step list**; the first two support it:
+Shiv sent these videos (2026-12-21) as the model for how MARA reaches photoreal. The third is the **main step
+list**; the first two support it, and the fourth sets how every step is judged (§3b, the realism loop):
 
 - **youtu.be/OCg2_6XpITg (main)**: the full Blender landscape workflow the first video copied: terrain, ground
   material, an asset library, layered scatter, masks, lighting, tracks, props, a vehicle and the camera. §3 follows it
@@ -18,7 +18,7 @@ uses a paid add-on, a free tool takes its place (table in §3). Nothing is bough
 licences are his to accept.
 
 > **What Claude could and couldn't see.** The cloud session can't watch YouTube, so this plan is built from Shiv's
-> summary of the three videos. On the PC day, Claude reads the full transcripts and pulls reference frames (from the
+> summary of the videos. On the PC day, Claude reads the full transcripts and pulls reference frames (from the
 > videos Shiv opens and pauses, or YouTube's own transcript panel), then checks this doc against them and fixes any
 > step that differs. Frames from those videos are for side-by-side comparison only; none go into the game.
 
@@ -31,12 +31,13 @@ The method works because the reference is long and exact: every step has a frame
 | **A. Blender (main)** | youtu.be/OCg2_6XpITg | The step list in §3, frame by frame. |
 | **A′. Blender, copied** | youtu.be/Udahf4a0UwQ | How Claude copies A: the per-step Cycles check, the fix loop. |
 | **B. Unreal** | youtu.be/yRNXk6fORFM | The move to UE5 C++: §6–§10. |
+| **C. Realism loop** | youtu.be/Gh84DAzNap0 | How each step and shot is judged and fixed: §3b. |
 
 Shiv calls A final, so there's no tutorial hunt. If a savanna-specific detail is missing from A (red oat grass in
 wind, acacia canopies), Claude may suggest one short extra reference for that detail only, and Shiv decides.
 
 Claude plans from the **full transcript plus one reference frame per step**, saved locally in
-`mara/reference/tutorials/<A|A2|B>/` (git-ignored: they're the creator's frames, not ours).
+`mara/reference/tutorials/<A|A2|B|C>/` (git-ignored: they're the creator's frames, not ours).
 
 ## 2. Where the assets come from
 
@@ -122,6 +123,53 @@ Claude on the PC through Blender's command line. Real scale: 1 Blender unit = 1 
 denoised) from the same camera as the tutorial's matching frame, puts the two side by side, and writes what's off
 (colour, density, scale, light). It fixes that before the next step. These loops run in **sub-agents** so the main
 session keeps the plan and the history. A step isn't done until its preview holds up next to the reference.
+
+## 3b. The realism loop (video 4)
+
+Shiv's fourth video (**youtu.be/Gh84DAzNap0**) compares two ways of pushing a render: 100 rounds of "make it more
+realistic", which stalls and flips settings back and forth, against **one** round that first sets a quality bar, uses
+critics and researches when stuck, which comes out far better. We copy the *method*. The video's results used a
+third-party skill pack reached through an MCP server; MARA doesn't add it or depend on it. The loop runs with Claude's
+own sub-agents, the free tools in this doc and the helper `mara/tools/blender/realism_checks.py` (tested in
+`test_all.sh`).
+
+The loop wraps every step of §3 and every finished shot:
+
+1. **Quality bar first.** Before building a scene, Claude writes down what *real* looks like for each part (grass,
+   acacia, soil, river water, dust, sky, fur, eyes), from real Mara photos (doc 18), and scores each part out of 10
+   against them. The **weakest part is fixed first** (`weakest_first`). The written bar is kept with the scene script
+   so the next round starts from it, not from memory.
+2. **Two fresh critics.** Two new sub-agents, who haven't seen the build, score every shot out of 10 beside its
+   reference photos, and each says whether a stranger would call it CG. The target for a finished still is
+   **8.5/10** (Shiv can raise it). A shot passes only when both critics reach the target and neither says CG
+   (`shot_passes`).
+3. **Stuck after one fix → research, then rebuild.** If a problem survives one fix, stop tweaking. Claude looks up how
+   professional Blender artists build that thing, then rebuilds it that way. Examples:
+   - **River water** is a solid surface with ripples at three sizes (big swells, mid ripples, fine chop), so the sun
+     glitters on it. The Mara's brown, silty water also gets volume absorption for its colour.
+   - **Rocks and kopje boulders** are built from flat-faced blocks that are chipped and eroded, not from deformed
+     balls.
+4. **Real atmosphere.** Mist and dust are **volumetric** (a volume that scatters light, with volume shadows on), never
+   glowing "light-ray" cards. Each volume is shaped by **2–3 noise layers** that move with the wind: dawn mist lying
+   over the Mara river, and dust behind herds and behind the Kifaru LX. Unreal gets the same with volumetric fog and
+   local fog volumes, lit by Lumen.
+5. **Watch the lights.** A light that's too bright turns haze into a flat colour wash. Volumes are checked at the
+   shot's real exposure, and a washed-out sky is a light problem, not a fog problem.
+6. **Speed, one setting at a time.** When a frame is slow, change **one** render setting per test and time it, so the
+   cause is found rather than guessed. In the video, capping shadow memory took one frame from 361 s to 14.6 s, and
+   turning off see-through (transparent) shadows where they weren't needed took another from 325 s to 4.2 s. For
+   MARA's Cycles stills the usual suspects are transparent bounces on grass cards, volume step size, light-tree and
+   caustics settings, and texture memory. Each change is logged with its before and after time.
+7. **Stuck after a few rounds → start the shot again.** A shot that won't reach the target after about three rounds is
+   rebuilt from scratch with a new camera, not patched further.
+8. **Nothing stands still.** In every moving shot, compare the first and last frame. The aim is **12+ separately
+   moving things**: grass in the wind, dust, herds, birds, clouds and their shadows, heat shimmer, the car, water.
+   Motion is checked on **quarter-res** frames so render noise doesn't count (`moving_regions`).
+9. **No blown-out whites.** **Zero clipped pixels** in close-ups (`clipped_fraction` must be 0): fur, eyes, white
+   tents and the sky near the sun keep their detail.
+10. **Sound effects can be made in code.** Wind, insects, footsteps and engine layers can be synthesised by script (free,
+    no samples needed) to sit under the shots until recorded or CC0 sounds replace them. The audio-design skill
+    reviews them.
 
 ## 4. The vehicle rig, in code
 
