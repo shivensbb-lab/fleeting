@@ -124,3 +124,5 @@
   - Crayator "OH NAUR" (mission: Tommie's apartment, cutscene). Crayator "Failed" (container explosion, wasted; busy chat overlay).
   - Jerma "car theft" (house robbery with guns, no payoff). NickEh30 "Crazy Cops" (civilian used to kill him; violence around civilians).
 - Queue: 0 postable; U-037 still on hold.
+
+- 01:52 UTC: the user said "Tell it to resume" (via the other session). Pause flag removed. The next run posts once a clip passes the duplicate check.

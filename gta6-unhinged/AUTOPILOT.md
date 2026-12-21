@@ -1,5 +1,3 @@
-> **POSTING PAUSED (2026-12-20 15:55 UTC):** channel-wide view stall (new uploads 0 views, channel total frozen). Do not upload until the user confirms YouTube Studio shows no claim, warning or restriction, then delete this line. Scouting, cutting and stats checks continue.
-
 # GTA 6 Unhinged: autopilot
 
 The user approved full autonomy (2026-12-06): no per-clip approvals. Runs 4 times a day (01:41, 13:41, 17:41, 21:41 UTC), one post per run.
