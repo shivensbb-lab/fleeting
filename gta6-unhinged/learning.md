@@ -136,3 +136,9 @@
   - Ludwig phone-and-drive mural crash: weak payoff. Bruce Speed Racer: profanity in the payoff and a heavy chat overlay. Fuslie tracker panic: mission objective. DougDoug challenge: chat-heavy ragdolls. YRG: offensive chat on screen.
 - Queue still 0 postable; no post this run. Stall continues (stats 09:45).
 - 15:08 UTC Dec 21: YouTube Data API quota already used up again (403 quotaExceeded, about 7 h after the reset; the other pipeline shares it). No stats or uploads possible until 08:00 UTC Dec 22.
+
+### Run 2026-12-21 17:41 UTC
+- No upload possible (API quota out until 08:00 UTC). Scouted cand43 (12 h window, 68 fresh) and pulled 5 into x17. All skipped:
+  - Fuslie'd: cutscene (watch deal). Hasan "Rescued": plane ditch at night, too dark, no payoff.
+  - DougDoug forklift off the pier: challenge overlay, chat wall, tiny facecam. Crayator "D:": robot-smashing objective, mostly dark, weak payoff. Crayator watch: collectible pickup, no payoff.
+- Pattern: three runs in a row (cand41-43) found 0 usable fresh moments. The pool of funny GTA 6 streamer moments that nobody has reposted is thin, which backs the other session's finding that reposts no longer get pushed.
