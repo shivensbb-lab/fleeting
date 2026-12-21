@@ -129,3 +129,9 @@
 - 02:52 UTC hourly: MULTI_EXECUTE runs without an approval prompt (workbench does not), but the YouTube Data API quota is exhausted (403 quotaExceeded, shared with the other pipeline) until the 08:00 UTC reset. Skip stats until then.
 
 - 09:45 UTC Dec 21 stats: stall continues (U-038/U-036 at 0 views, channel +34/day). Until a fresh upload clears 50 views in 6 h: max one post a day, fresh moments only.
+
+### Run 2026-12-21 13:41 UTC
+- New container: had to reinstall yt-dlp (pip). The lemo venv and soundfile are gone, so clip.py can't render here until `pip install soundfile scipy numpy`. Scouted cand42 (98 fresh) and pulled 6 into x16. All skipped:
+  - Jerma "scooter glitch" sky launch: already up (Jermoments "The Scooter LAUNCH Glitch", plus many scooter-launch glitch videos). Also the same scooter theme as U-036, which got 0 views.
+  - Ludwig phone-and-drive mural crash: weak payoff. Bruce Speed Racer: profanity in the payoff and a heavy chat overlay. Fuslie tracker panic: mission objective. DougDoug challenge: chat-heavy ragdolls. YRG: offensive chat on screen.
+- Queue still 0 postable; no post this run. Stall continues (stats 09:45).
