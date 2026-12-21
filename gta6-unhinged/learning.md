@@ -142,3 +142,8 @@
   - Fuslie'd: cutscene (watch deal). Hasan "Rescued": plane ditch at night, too dark, no payoff.
   - DougDoug forklift off the pier: challenge overlay, chat wall, tiny facecam. Crayator "D:": robot-smashing objective, mostly dark, weak payoff. Crayator watch: collectible pickup, no payoff.
 - Pattern: three runs in a row (cand41-43) found 0 usable fresh moments. The pool of funny GTA 6 streamer moments that nobody has reposted is thin, which backs the other session's finding that reposts no longer get pushed.
+
+### Autopilot 21:41 UTC Dec 21
+- No post: YouTube API quota exhausted until 08:00 UTC (shared pipeline). No scoring possible.
+- Scouted cand44 (12 h window, 39 fresh). Cut U-039 (DougDoug forklift falls off pier gap, 17 s, 4 original joke captions, payoff teaser in first 2 s). Dup search found no other channel posting it. Queued.
+- Rejected: Bruce car chase (tiny facecam, censored profanity captions), OhnePixel rooftop fall (person falling death, too close to violence), Fuslie set (policy), Crayator watch collecting (no payoff).

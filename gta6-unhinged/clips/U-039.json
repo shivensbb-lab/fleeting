@@ -1,0 +1,56 @@
+{
+  "src": "src-x18.mp4",
+  "out": "U-039.mp4",
+  "credit": "@DougDoug (Twitch)",
+  "facecam": [
+    20,
+    610,
+    340,
+    290
+  ],
+  "game": [
+    354,
+    0,
+    1566,
+    900
+  ],
+  "teaser": {
+    "start": 19.8,
+    "end": 21.8,
+    "text": "FORKLIFT PARKOUR"
+  },
+  "keep": [
+    [
+      15.0,
+      28.5
+    ]
+  ],
+  "slowmo": {
+    "start": 20.0,
+    "end": 21.5,
+    "speed": 0.5
+  },
+  "punchlines": [
+    {
+      "start": 15.1,
+      "end": 17.8,
+      "text": "NOBODY:  ME IN A FORKLIFT:"
+    },
+    {
+      "start": 17.8,
+      "end": 20.0,
+      "text": "THE GAP IS LIKE 2 FEET. EASY."
+    },
+    {
+      "start": 20.0,
+      "end": 24.0,
+      "text": "OSHA HAS ENTERED THE CHAT"
+    },
+    {
+      "start": 24.0,
+      "end": 28.4,
+      "text": "FORKLIFT CERTIFICATION: REVOKED"
+    }
+  ],
+  "volume": 1.0
+}
