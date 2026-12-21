@@ -116,3 +116,11 @@
 - 2026-12-20 13:43 run: posted U-038 as g767h_DnpZc with comment (non-Jerma test of the stall). Scouted cand39 (24 h): rejected crayator night drug drop (mission), caseoh explosive (dark mission, tiny facecam), nadia 'LOLOLOL' (heist shootout), nadia '10/10 driving' (weak crash, FanDuel ad overlay), 2 failed downloads. Queue = 0 postable (U-037 on hold). Next run: widen to 48 h and more streamers, dup-check each.
 - 2026-12-20 15:55: U-038 (non-Jerma) also 0 views at 2.2 h; channel total frozen 7 h. Posting paused (flag at top of AUTOPILOT.md) until the user checks Studio.
 - 2026-12-20 17:41 run: posting paused (stall). Scouted cand40 (48 h): rejected crayator 'Failed' (mission shootout, wasted), crayator 'lego batman' (shootout), jynxzi (driving, no payoff), emiru 'Jumpscare' (sexual cutscene, deleted). Fresh pool is thin: mostly missions/shootouts. Queue = 0 postable (U-037 on hold).
+
+### Run 2026-12-21 01:41 UTC
+- Posting still paused (AUTOPILOT.md flag, waiting on the user's Studio check). Scoring skipped: Composio workbench calls keep stopping at approval prompts (also the 22:52, 23:52 and 00:52 hourly checks).
+- Scouted cand41 (24 h, 58 fresh GTA 6 clips) and pulled 6 into x15. All skipped:
+  - NickEh30 carjacker drives him around (ExuberantTender / PerfectProductive): the "Collateral" carjacker random encounter, already up on Ben-Gun, Hardcore Gamer and others. Second half also turns into a warehouse shootout.
+  - Crayator "OH NAUR" (mission: Tommie's apartment, cutscene). Crayator "Failed" (container explosion, wasted; busy chat overlay).
+  - Jerma "car theft" (house robbery with guns, no payoff). NickEh30 "Crazy Cops" (civilian used to kill him; violence around civilians).
+- Queue: 0 postable; U-037 still on hold.
