@@ -46,3 +46,6 @@ __pycache__/
 
 # Reference-tutorial frames (creators' frames, comparison only; doc 19)
 mara/reference/tutorials/
+
+# Third-party packs Shiv downloads himself (licensed for use, not re-publishing; doc 20 §9)
+mara/third_party/

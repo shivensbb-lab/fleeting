@@ -82,7 +82,9 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   `mara_look_stats.py` against a real Mara photo plus doc 19's two critics (8.5 bar, doc 20 §5 caps).
   In Unreal, after step 5, run `unreal/Scripts/ue_mara_session_init.py` once per editor launch and read its report
   (never run yet: any `SKIPPED` line goes back to Claude). For animals: TRELLIS → UniRig (3 rigs) →
-  `mara_rig_check.py` (take 90+) → MoCapAnything V2 (doc 20 §6).
+  `mara_rig_check.py` (take 90+) → MoCapAnything V2 (doc 20 §6). The move clips for mocap: real footage first, and
+  where none exists, the matching prompt from `20-mocap-clip-prompts.md` in Open Generative on this PC (local Wan or
+  MiniMax). Moving shots need 12+ moving things (doc 19 §3b; doc 20 §9 lists them).
   ✔ check: the hardest still and its numbers are in `studio/ROUNDS.md`.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:

@@ -25,7 +25,9 @@ The working plan for MARA, the Maasai Mara safari-guide game. The earlier design
 | 18 | [Reference pictures and footage for the animals](./18-reference-pictures-and-footage.md) |
 | 19 | [The tutorial-copy method: ultra-realistic MARA from reference tutorials](./19-tutorial-copy-method.md) |
 | 20 | [Toggle Studio methods applied to the Mara (Dec 21, 2026)](./20-toggle-studio-realism.md) |
+| 20b | [Mocap clip prompts, one per animal move](./20-mocap-clip-prompts.md) (generated from `DT_AnimClipSets.csv`) |
 
 **Realism, in short:** doc 19 is the step list (the Blender tutorial, adapted to the Mara) and the realism loop
-(two critics, an 8.5/10 bar). Doc 20 adds the studio files, measured look checks and the critic caps around that bar.
+(two critics, an 8.5/10 bar). Doc 20 adds the studio files, measured look checks and the critic caps around that bar, plus motion, UI and
+store-copy rules (§9) and the mocap clip prompts (20b).
 Doc 06 keeps hardware ray tracing and DLSS on throughout.
