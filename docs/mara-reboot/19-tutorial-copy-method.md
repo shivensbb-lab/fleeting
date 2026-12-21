@@ -1,36 +1,42 @@
-# 19. The tutorial-copy method: ultra-realistic MARA from two reference tutorials
+# 19. The tutorial-copy method: ultra-realistic MARA from three reference tutorials
 
-Shiv sent two videos (2026-12-21) as the model for how MARA reaches photoreal:
+Shiv sent three videos (2026-12-21) as the model for how MARA reaches photoreal. The third is the final one and is
+the **main step list**; the first two support it:
 
-- **youtu.be/Udahf4a0UwQ**: Claude copies a long Blender forest tutorial step by step and gets a photoreal Cycles
-  render.
-- **youtu.be/yRNXk6fORFM**: the same forest and a car are moved into a UE5 C++ game that runs at 60 fps.
+- **youtu.be/OCg2_6XpITg (main)**: the full Blender landscape workflow the first video copied: terrain, ground
+  material, an asset library, layered scatter, masks, lighting, tracks, props, a vehicle and the camera. §3 follows it
+  step by step, adapted to the Mara.
+- **youtu.be/Udahf4a0UwQ (support)**: Claude copies that Blender tutorial 1:1 and gets a photoreal Cycles render. It
+  gives us the *method*: one step at a time, each checked against the tutorial's frame.
+- **youtu.be/yRNXk6fORFM (support)**: the same forest and car moved into a UE5 C++ game at 60 fps. It gives us the
+  Unreal half (§6–§10).
 
 This doc turns their steps into MARA's steps. It sits on top of the rules already in place: hardware ray tracing and
 DLSS (doc 06), Cycles for every Blender render and ultra-realistic models (doc 17 §8), the `game-visuals` skill at the
-core of anything visual, and the sandbox-first test rule (`CLAUDE.md`). Everything here is free. Nothing is bought,
-no account is made for Shiv, and licences are his to accept.
+core of anything visual, and the sandbox-first test rule (`CLAUDE.md`). Everything here is free: where the tutorial
+uses a paid add-on, a free tool takes its place (table in §3). Nothing is bought, no account is made for Shiv, and
+licences are his to accept.
 
 > **What Claude could and couldn't see.** The cloud session can't watch YouTube, so this plan is built from Shiv's
-> summary of the two videos. On the PC day, Claude reads both full transcripts and pulls reference frames (from the
+> summary of the three videos. On the PC day, Claude reads the full transcripts and pulls reference frames (from the
 > videos Shiv opens and pauses, or YouTube's own transcript panel), then checks this doc against them and fixes any
 > step that differs. Frames from those videos are for side-by-side comparison only; none go into the game.
 
-## 1. Pick the two tutorials to copy 1:1
+## 1. The references we copy 1:1
 
-The method works because the reference is long and exact: every step has a frame to match. We copy two:
+The method works because the reference is long and exact: every step has a frame to match.
 
-| | What we need | How we pick |
+| | Reference | Used for |
 |---|---|---|
-| **A. Blender** | A long (1 h+) photoreal **savanna, grassland or dry-bush** landscape tutorial in Cycles: terrain, grass and tree scatter, rocks, HDRI or sky, camera. | Free to watch, uses free assets (or ones we can swap for CC0), Blender 4.2+, shows its node trees on screen. |
-| **B. Unreal** | A UE5 **open-world vehicle** tutorial: landscape, Chaos Vehicle, foliage, a drivable car at 60 fps. | Uses the **Vehicle Template** and C++ (or can be followed in C++), UE 5.4+, shows its settings on screen. |
+| **A. Blender (main)** | youtu.be/OCg2_6XpITg | The step list in §3, frame by frame. |
+| **A′. Blender, copied** | youtu.be/Udahf4a0UwQ | How Claude copies A: the per-step Cycles check, the fix loop. |
+| **B. Unreal** | youtu.be/yRNXk6fORFM | The move to UE5 C++: §6–§10. |
 
-**Shiv's part:** Claude proposes 2–3 candidates for each on the PC day (it can search there and read transcripts),
-with a one-line reason each. Shiv picks one A and one B. Until then, the forest video above is A and the UE5 port
-video is B.
+Shiv calls A final, so there's no tutorial hunt. If a savanna-specific detail is missing from A (red oat grass in
+wind, acacia canopies), Claude may suggest one short extra reference for that detail only, and Shiv decides.
 
-Claude then plans from the **full transcript plus one reference frame per step**, saved locally in
-`mara/reference/tutorials/<A|B>/` (git-ignored: they're the creator's frames, not ours).
+Claude plans from the **full transcript plus one reference frame per step**, saved locally in
+`mara/reference/tutorials/<A|A2|B>/` (git-ignored: they're the creator's frames, not ours).
 
 ## 2. Where the assets come from
 
@@ -50,26 +56,67 @@ Claude then plans from the **full transcript plus one reference frame per step**
 - **Claude does the rest in code:** terrain, river banks, scatter, tracks, lighting, camera, vehicle rig, Unreal
   setup.
 
-## 3. Blender: build the scene in the tutorial's order
+## 3. Blender: the main step list (tutorial A, adapted to the Mara)
 
 Each step is a Python script under `mara/tools/blender/scene/` (one file per step, re-runnable, seeded), run by
-Claude on the PC through Blender's command line.
+Claude on the PC through Blender's command line. Real scale: 1 Blender unit = 1 m.
 
-1. **Terrain and river banks.** Import the mara_full DEM tile around the hero cell (the same heights as Unreal,
-   `mara/terrain/`), add the Mara's cut banks, sand bars and the crossing ramps with displacement from CC0 ground
-   scans. Real scale: 1 Blender unit = 1 m.
-2. **HDRI and sky at the real sun angle.** The sun direction comes from `world_sim.sun_position(day, hour)` (the same
-   function the game uses), so a "7:10 am, 15 August" still has the sun where the game will have it. Nishita sky or a
-   matching CC0 HDRI from Poly Haven for the sky dome, plus a sun lamp for sharp shadows.
-3. **Our own scatter script** in place of a paid scatter add-on. It places grass, bushes, trees, rocks and termite
-   mounds from density maps (slope, distance to river, distance to tracks, a noise mask), writes every instance's
-   transform to a JSON file, and is seeded so it gives the same result every run. The same density rules later drive
-   Unreal's PCG graph, so both engines agree.
-4. **Dirt tracks cut in.** The routes from `DT_MapRoutes.csv` (doc 12 §5.1) plus the guide tracks become flattened,
-   compacted strips with tyre ruts, a grass ridge in the middle and darker damp patches; the scatter script keeps
-   plants off them.
-5. **Rocks and termite mounds.** Kopje boulders and the tall, ochre mounds of the Mara, from CC0 rock scans and a
-   scripted mound mesh with displacement.
+**Free swaps for the tutorial's paid add-ons**
+
+| Tutorial uses | MARA uses (free) |
+|---|---|
+| Quad Remesher | Blender's built-in **Remesh** modifier, or **Instant Meshes** (free, open source) |
+| Geo-Scatter | **Our own scatter**: Geometry Nodes, driven by a Python script that also writes the instance list |
+| Bool Tool | **Bool Tool** is free (Blender's own extension), or a plain Boolean modifier |
+
+1. **Terrain.** As in A: a subdivided disc, remeshed, then a **Displace** modifier with a *Clouds* texture for gentle
+   rolls, applied. *Mara:* the disc is cut from the mara_full DEM around the shot (the same heights as Unreal,
+   `mara/terrain/`), so the big shape is real; Clouds only adds the small, soft rolls of the plains on top, at low
+   strength. Cut banks, sand bars and crossing ramps on the Mara river are sculpted in by script where the shot needs
+   them.
+2. **Ground material.** Node Wrangler (built in) loads a CC0 ground scan's colour, normal and displacement maps
+   (Poly Haven or ambientCG: dry red-brown soil, black cotton soil for the plains). Material displacement set to
+   **Displacement and Bump**; a **Hue/Saturation** node warms it (saturation ~1.2); **roughness 1** for dry soil.
+3. **Asset library.** All free assets (§2) go into a MARA library in Blender's **Asset Browser**, one catalogue each
+   for trees, shrubs, grasses, rocks and debris, so the scatter and Claude's scripts pull from one place.
+4. **Scatter, in layers.** Each layer is low density, aligned to the ground normal blended toward vertical (~0.85),
+   random yaw, little tilt, scale variation, and a noise pattern so plants clump like real ones. Layers, in A's order,
+   with Mara species:
+   1. Big trees: **balanites** and **acacia** (umbrella thorn), sparse, mostly along drainage lines.
+   2. Young trees in the gaps.
+   3. Large shrubs: **croton** thickets and **whistling thorn**.
+   4. Small shrubs, **placed by hand** (Claude places them by script at chosen spots, Shiv can move them).
+   5. Ground plants: **red oat grass** as the main cover, with forbs.
+   6. Debris lying flat: fallen branches, rocks, **dung** and the odd **bone**.
+   Viewport shows placeholders (bounds or point clouds) for speed; renders use the full meshes. The scatter writes
+   every instance's transform to a JSON file and is seeded so it gives the same result every run. The same rules
+   later drive Unreal's PCG graph (§7), so both engines agree.
+5. **Masks.** A **curve area** clears the camp and other open patches; a **weight-painted vertex group** (painted by
+   script from the track and camp positions) fades the density toward tracks and the camp, so the plants thin out
+   naturally instead of stopping at a hard edge.
+6. **Light.** As in A:
+   - An HDRI (CC0, Poly Haven, picked for an East African dry-season sky) **shifted down** so its ground half hides
+     below the horizon. Gamma and Hue/Saturation nodes, strength ~2.25.
+   - A **Light Path → Is Camera Ray** mix in the world shader, so the sky seen by the camera and the light it throws
+     on the scene are tuned separately.
+   - A **sun lamp matched to the HDRI**, with a warm tint. *Mara:* the sun's direction comes from
+     `world_sim.sun_position(day, hour)` (the same function the game uses), and the HDRI is turned to match it, so a
+     "7:10 am, 15 August" still has the sun where the game will have it.
+   - **Filmic with the High Contrast look**, exposure raised. (Blender 4+ defaults to AgX; Filmic is still there. We
+     follow A and compare both once.)
+7. **Tracks.** A curve outlines each track. *Mara:* the curves come from `DT_MapRoutes.csv` (doc 12 §5.1) plus the
+   guide tracks. The curve becomes a mesh, is extruded, then **Boolean intersected** with a copy of the terrain so
+   the track hugs the ground. Two textures (dry soil and gravel, CC0) are mixed by a **vertex-painted colour
+   attribute**: the wheel ruts are worn and bare, the middle keeps a ridge of grass.
+8. **Props.** Simple props (signposts, the camp's boardwalk, a ranger post's railings, firewood) from planes with
+   **Bevel** and **Array** modifiers, **Smart UV Project**, CC0 wood and metal materials. Ridge Camp's tents and
+   buildings follow doc 14.
+9. **Vehicle.** The Kifaru LX (fictional, doc 07), body and wheels as separate parts. As in A, it faces **−Y** in
+   Blender (the FBX export sets the axes so it faces forward in Unreal). It **follows the track curve**, with ground
+   sensors keeping each wheel on the surface; steering and wheel spin are **baked**; **motion blur** on for renders.
+   We use **our own rig** (§4), with bones matching the UE5 Vehicle Template, not the tutorial's add-on rig.
+10. **Camera.** Parented to the vehicle for drive shots (the guest's view from the raised seats, and the chase view);
+    a **fisheye** lens for action shots, normal lenses (35–85 mm) for stills next to the doc 18 references.
 
 **After every step: a small Cycles test.** Claude renders a low-sample preview (about 640×360, 32–64 samples,
 denoised) from the same camera as the tutorial's matching frame, puts the two side by side, and writes what's off
@@ -151,6 +198,6 @@ for the front wheels.
 - **Same rules:** no real camp or car brands, no famous animal names, no paid image APIs, no YouTube rips in the game,
   no Muapi cloud route, and no `game-loop`, `prototype-fast` or `game-jam` skills. MARA's design stays Shiv's: the
   tutorials set the **method and the quality bar**, not the content.
-- **New:** the step-by-step copy of a reference tutorial with a Cycles check per step, the scatter script shared by
-  Blender and PCG, the vehicle rig with template bone names, and the driving checks in §8.
+- **New:** tutorial A as the main Blender step list, copied step by step with a Cycles check per step, free swaps for
+  its paid add-ons, the layered scatter shared by Blender and PCG, the vehicle rig with template bone names, and the driving checks in §8.
 - **PC steps** are in doc 10 §1 (*Copy the two reference tutorials*) and §3 (*Vehicle Template and editor settings*).

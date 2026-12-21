@@ -65,13 +65,14 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
     its add-on) and Epic's Unreal MCP plugin (doc 01). Comfy-Org's comfy-mcp is optional.
   - Licences, sign-ups and purchases stay yours to accept.
   ✔ check: ask Claude to prep and rig one generated animal end to end; both reports say `"passed": true`.
-- [ ] **Copy the two reference tutorials** (doc 19). Claude reads both full transcripts, proposes 2–3 Blender
-  savanna and 2–3 UE5 vehicle tutorials, and you pick one of each. It then builds the Blender scene in the tutorial's
-  order (terrain and banks → sky at the real sun angle → our scatter script → tracks → rocks and termite mounds),
-  with a small Cycles test next to the tutorial's frame after every step. Assets: Poly Haven and ambientCG (CC0),
-  and free Megascans on Fab only after **you** accept Fab's licence. Finished stills: OptiX plus **Persistent Data**
-  on (Render Properties → Performance → Final Render).
-  ✔ check: the first step's preview sits next to its reference frame and you agree it matches.
+- [ ] **Copy the reference tutorials** (doc 19). The main one is youtu.be/OCg2_6XpITg (the full Blender workflow);
+  the other two support it. Claude reads the transcripts and builds the Blender scene in its order (terrain → ground
+  material → asset library → layered scatter → masks → light → tracks → props → vehicle → camera), with a small
+  Cycles test next to the tutorial's frame after every step. Free swaps for its paid add-ons: Remesh or Instant
+  Meshes for Quad Remesher, our own scatter for Geo-Scatter, and the free Bool Tool. Assets: Poly Haven and ambientCG
+  (CC0), and free Megascans on Fab only after **you** accept Fab's licence. Finished stills: OptiX plus **Persistent
+  Data** on (Render Properties → Performance → Final Render).
+  ✔ check: the terrain step's preview sits next to its reference frame and you agree it matches.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 
