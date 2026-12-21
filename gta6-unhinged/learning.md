@@ -135,3 +135,4 @@
   - Jerma "scooter glitch" sky launch: already up (Jermoments "The Scooter LAUNCH Glitch", plus many scooter-launch glitch videos). Also the same scooter theme as U-036, which got 0 views.
   - Ludwig phone-and-drive mural crash: weak payoff. Bruce Speed Racer: profanity in the payoff and a heavy chat overlay. Fuslie tracker panic: mission objective. DougDoug challenge: chat-heavy ragdolls. YRG: offensive chat on screen.
 - Queue still 0 postable; no post this run. Stall continues (stats 09:45).
+- 15:08 UTC Dec 21: YouTube Data API quota already used up again (403 quotaExceeded, about 7 h after the reset; the other pipeline shares it). No stats or uploads possible until 08:00 UTC Dec 22.
