@@ -17,7 +17,7 @@ if [ -f mara/tools/terrain/test_build_mara_terrain.py ]; then
   run bash -c "cd mara/tools/terrain && python3 -m pytest -q test_build_mara_terrain.py test_bake_river_maps.py"
 fi
 # Unreal editor and Blender scripts can't all run here, but they must at least parse
-run python3 -c "import ast, glob; [ast.parse(open(f).read(), f) for f in glob.glob('unreal/Scripts/*.py') + glob.glob('mara/tools/blender/*.py')]"
+run python3 -c "import ast, glob; [ast.parse(open(f).read(), f) for f in glob.glob('unreal/Scripts/*.py') + glob.glob('mara/tools/blender/*.py') + glob.glob('mara/tools/blender/toggle_studio/*.py')]"
 
 step "2. Test vectors are up to date with the models"
 # Snapshot the vector files on disk, regenerate them from the models, and compare: any difference means a model or
@@ -89,9 +89,11 @@ fi
 step "6. One-click Blender prep and rig for animal models (mara/tools/blender)"
 if [ -f mara/tools/blender/texture_ops.py ]; then
   run bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py test_rig_families.py test_realism_checks.py"
+  run bash -c "cd mara/tools/blender/toggle_studio && python3 -m pytest -q test_mara_look_stats.py"
   BLENDER_EXE="${MARA_BLENDER:-$(command -v blender || true)}"
   if [ -n "$BLENDER_EXE" ] && [ -x "$BLENDER_EXE" ]; then
     run bash mara/tools/blender/check_prep.sh "$BLENDER_EXE" "$BUILD/blender_prep"
+    run bash mara/tools/blender/toggle_studio/check_toggle_studio.sh "$BLENDER_EXE" "$BUILD/blender_prep"
   else
     echo "   Blender run skipped: Blender not found (set MARA_BLENDER to blender's path to include it)"
   fi

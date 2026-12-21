@@ -76,6 +76,14 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
   sub-agents scoring out of 10 (target 8.5, no "looks CG" vote), research and rebuild when a fix fails, zero clipped
   pixels in close-ups and 12+ moving things per moving shot.
   ✔ check: the terrain step's preview sits next to its reference frame and you agree it matches.
+- [ ] **Doc 20 studio setup** (Toggle Studio methods, rewritten for the Mara; nothing extra to install). Make the
+  `studio/` folder (BRIEF, BARS, SHOTS, ROUNDS, QUALITY, RESEARCH, DIRECTOR_NOTES), then prove the hardest still
+  first: an elephant at 8–15 m in red oat grass at midday, with the Kifaru LX bonnet in frame. Score it with
+  `mara_look_stats.py` against a real Mara photo plus doc 19's two critics (8.5 bar, doc 20 §5 caps).
+  In Unreal, after step 5, run `unreal/Scripts/ue_mara_session_init.py` once per editor launch and read its report
+  (never run yet: any `SKIPPED` line goes back to Claude). For animals: TRELLIS → UniRig (3 rigs) →
+  `mara_rig_check.py` (take 90+) → MoCapAnything V2 (doc 20 §6).
+  ✔ check: the hardest still and its numbers are in `studio/ROUNDS.md`.
 - [ ] **The game-dev skills** (awesome-gamedev-agent-skills, free, Apache-2.0). In a terminal, with Claude Code
   installed (2.1.292 or later for the one-line form), run:
 
