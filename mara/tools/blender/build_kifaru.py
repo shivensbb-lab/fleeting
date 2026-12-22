@@ -28,9 +28,9 @@ HUB_X, WHEEL_R, WHEEL_W = 0.80, 0.42, 0.27
 HALF_W = 0.93                      # body side
 SILL = 0.60
 FLOORS = {"front": 0.74, "row1": 0.88, "row2": 1.03, "row3": 1.18}
-SEAT_Y = {"front": -0.12, "row1": 0.72, "row2": 1.47, "row3": 2.22}     # where a sitter's hips are
+SEAT_Y = {"front": -0.05, "row1": 0.72, "row2": 1.47, "row3": 2.22}     # where a sitter's hips are
 SEATS = {"front": (-0.42, 0.42), "row1": (-0.44, 0.44), "row2": (-0.44, 0.44), "row3": (-0.58, 0.0, 0.58)}
-SEAT_H = 0.40                      # cushion top above its floor
+SEAT_H = {"front": 0.36, "row1": 0.40, "row2": 0.40, "row3": 0.40}      # cushion top above its floor
 ROOF = 2.62
 REAR = 2.68
 CLEARANCE = 0.23                   # DT_Vehicles GroundClearanceMm
@@ -280,7 +280,7 @@ def tube(name, points, radius, material, sides=12, closed=False, corner=0.0):
     sp.use_cyclic_u = closed
     tmp = bpy.data.objects.new(name, cu)
     bpy.context.collection.objects.link(tmp)
-    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    me = bpy.data.meshes.new_from_object(tmp)
     bpy.data.objects.remove(tmp)
     o = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(o)
@@ -309,18 +309,19 @@ def lathe(name, profile, centre, material, sides=64, bevel=0.0):
 def cushion(name, centre, size, material, puff=0.03, rot=(0, 0, 0), sag=0.0, channels=0):
     """Upholstery: a rounded box that bulges, with stitched channels across it."""
     x, y, z = size
-    nx, ny = 24, 24
+    nx, ny = 20, 76 if channels else 20                                       # points crowd towards the rim, so it rounds over
     v, f = [], []
     for side in (1, -1):
         for i in range(nx + 1):
             for j in range(ny + 1):
-                u, w = 2 * i / nx - 1, 2 * j / ny - 1
+                u, w = math.sin(math.pi * (i / nx - 0.5)), math.sin(math.pi * (j / ny - 0.5))
                 edge = (1 - abs(u) ** 6) * (1 - abs(w) ** 6)
-                h = z / 2 * (0.62 + 0.38 * edge ** 0.4) + puff * edge * (1 - 0.45 * (u * u + w * w))
+                h = z / 2 * (0.25 + 0.75 * edge ** 0.4) + puff * edge * (1 - 0.45 * (u * u + w * w))
                 if channels and side == 1:
                     h -= 0.011 * math.exp(-((abs(((w * channels + 1) % 2) - 1)) / 0.10) ** 2) * edge
                     h -= sag * edge * math.exp(-(u * u + (w - 0.1) ** 2) * 3)
-                v.append((u * x / 2, w * y / 2, side * h))
+                corner = min(0.016, x / 5) * abs(u * w) ** 9
+                v.append((u * x / 2 - math.copysign(corner, u), w * y / 2 - math.copysign(corner, w), side * h))
     row, half = ny + 1, (nx + 1) * (ny + 1)
     for i in range(nx):
         for j in range(ny):
@@ -480,7 +481,7 @@ def text(body, at, size, material, flip=0, depth=0.0015):
     cu.body, cu.size, cu.align_x, cu.extrude = body, size, "CENTER", depth
     tmp = bpy.data.objects.new("text", cu)
     bpy.context.collection.objects.link(tmp)
-    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    me = bpy.data.meshes.new_from_object(tmp)
     bpy.data.objects.remove(tmp)
     o = bpy.data.objects.new("text_" + body.replace(" ", "_"), me)
     bpy.context.collection.objects.link(o)
@@ -697,7 +698,7 @@ def frame_and_roof():
             box("buckle", c + Vector((s * 0.052, 0, -0.005)), (0.008, 0.036, 0.03), "steel", 0.003)
 
 
-def screen_and_cab():
+def screen():
     part("Windscreen")
     lo, hi = Vector((0, -0.875, 1.235)), Vector((0, -0.655, 1.90))
     up = (hi - lo).normalized()
@@ -718,49 +719,6 @@ def screen_and_cab():
         tube("mirror_arm", [(s * 0.86, -0.84, 1.26), (s * 1.06, -0.90, 1.34), (s * 1.06, -0.90, 1.52)], 0.010, "dark", 10, corner=0.04)
         box("mirror", (s * 1.06, -0.89, 1.50), (0.15, 0.045, 0.25), "plastic", 0.016, segments=3)
         box("mirror_glass", (s * 1.06, -0.866, 1.50), (0.128, 0.003, 0.225), "chrome", 0.001)
-    part("Cab")
-    slab("dash", [(-0.80, 0.98), (-0.80, 1.215), (-0.62, 1.20), (-0.565, 1.15), (-0.59, 0.99)], -0.86, 0.86, "plastic", 0.018)
-    tube("dash_grab", [(0.18, -0.60, 1.19), (0.18, -0.545, 1.215), (0.72, -0.545, 1.215), (0.72, -0.60, 1.19)], 0.012, "dark", 10, corner=0.03)
-    tilt = (math.radians(-20), 0, 0)
-    box("cluster", (-0.42, -0.60, 1.205), (0.38, 0.07, 0.13), "plastic", 0.02, tilt, 3)
-    for x, r in ((-0.51, 0.044), (-0.40, 0.044), (-0.315, 0.026)):
-        c = Vector((x, -0.560, 1.213))
-        d = Vector((0, 0.94, 0.34))
-        rod("gauge_rim", c, c + d * 0.008, r + 0.004, "steel", 28)
-        rod("gauge", c, c + d * 0.0095, r, "ink", 28)
-        rod("needle", c + d * 0.011, c + d * 0.011 + Vector((-r * 0.6, -0.1 * r, r * 0.35)), 0.0015, "red", 6)
-    box("radio", (0.02, -0.565, 1.085), (0.19, 0.05, 0.065), "ink", 0.006)
-    box("radio_face", (0.05, -0.538, 1.09), (0.07, 0.004, 0.028), "lens", 0.001)
-    for x in (-0.055, -0.03):
-        rod("knob", (x, -0.542, 1.085), (x, -0.525, 1.085), 0.009, "steel", 14, 0.002)
-    box("handset", (0.155, -0.548, 1.08), (0.05, 0.03, 0.085), "ink", 0.01)
-    coil = [(0.155 - 0.10 * t + 0.008 * math.cos(70 * t), -0.545 + 0.008 * math.sin(70 * t), 1.035 - 0.12 * math.sin(math.pi * t) + 0.02 * t) for t in np.linspace(0, 1, 130)]
-    tube("cord", coil, 0.0022, "ink", 6)
-    for x in (0.32, 0.45):
-        rod("vent", (x, -0.575, 1.10), (x, -0.555, 1.10), 0.036, "ink", 24, 0.004)
-    box("usb", (0.60, -0.575, 1.10), (0.09, 0.02, 0.04), "ink", 0.004)
-    for x, y, h, tl in ((-0.10, -0.42, 0.42, 0.06), (0.0, -0.36, 0.33, 0.03)):  # main lever and the low-range lever
-        tube("lever", [(x, y, FLOORS["front"]), (x, y + 0.01, FLOORS["front"] + h * 0.5), (x, y + tl, FLOORS["front"] + h)], 0.008, "steel", 10, corner=0.05)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.024, segments=20, ring_count=12, location=(x, y + tl, FLOORS["front"] + h + 0.01))
-        finish(bpy.context.active_object, "wood")
-        lathe_boot = [[Vector((x + math.cos(t) * r, y + math.sin(t) * r, FLOORS["front"] + zz)) for t in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
-                      for r, zz in ((0.055, 0), (0.05, 0.02), (0.036, 0.035), (0.034, 0.05), (0.02, 0.07), (0.012, 0.09))]
-        loft("boot", lathe_boot, "plastic")
-    for x in (-0.56, -0.44, -0.31):
-        box("pedal", (x, -0.70, FLOORS["front"] + 0.14), (0.055, 0.015, 0.075), "plastic", 0.005, (math.radians(-30), 0, 0))
-        rod("pedal_arm", (x, -0.71, FLOORS["front"] + 0.15), (x, -0.80, FLOORS["front"] + 0.28), 0.007, "steel", 8)
-    part("SteeringWheel")
-    hub, tiltm = Vector((-0.42, -0.42, 1.24)), Matrix.Rotation(math.radians(-62), 4, "X")   # leans towards the driver
-    first = len(PARTS.get("SteeringWheel", []))
-    tube("rim", [(math.cos(t) * 0.195, math.sin(t) * 0.195, 0) for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)], 0.0135, "plastic", 12, closed=True)
-    for a in (90 + 120, 90 - 120, 90 + 180):
-        t = math.radians(a)
-        rod("spoke", (0, 0, -0.012), (math.cos(t) * 0.19, math.sin(t) * 0.19, 0), 0.011, "plastic", 10)
-    rod("boss", (0, 0, -0.03), (0, 0, 0.012), 0.045, "plastic", 28, 0.008)
-    for o in PARTS["SteeringWheel"][first:]:
-        o.matrix_world = Matrix.Translation(hub) @ Matrix.Rotation(math.pi, 4, "Z") @ tiltm.inverted() @ o.matrix_world
-    part("Cab")
-    rod("column", hub + Vector((0, -0.02, -0.01)), (-0.42, -0.66, 1.10), 0.026, "plastic", 16)
 
 
 def doors():
@@ -775,28 +733,8 @@ def doors():
             rod("hinge", (s * (HALF_W + 0.004), y0 - 0.004, z - 0.035), (s * (HALF_W + 0.004), y0 - 0.004, z + 0.035), 0.012, "dark", 12, 0.002)
 
 
-def seats():
+def beanbags():
     part("Seats")
-    n = 0
-    for row, xs in SEATS.items():
-        y, fz = SEAT_Y[row], FLOORS[row]
-        w = 0.50 if len(xs) == 2 else 0.47
-        for x in xs:
-            n += 1
-            top = fz + SEAT_H
-            cushion(f"seat_{row}_{n}", (x, y - 0.03, top - 0.055), (w, 0.48, 0.10), "seat", 0.022, (math.radians(4), 0, 0), 0.014, 4)
-            back = cushion(f"back_{row}_{n}", (x, y + 0.235, top + 0.24), (w, 0.56, 0.085), "seat", 0.018, (math.radians(79), 0, 0), 0.010, 4)
-            cushion(f"head_{row}_{n}", (x, y + 0.305, top + 0.625), (w * 0.55, 0.16, 0.075), "seat", 0.012, (math.radians(79), 0, 0))
-            for d in (-0.07, 0.07):
-                rod("head_post", (x + d, y + 0.285, top + 0.49), (x + d, y + 0.30, top + 0.60), 0.006, "steel", 8)
-            for d in (-w / 2 + 0.05, w / 2 - 0.05):
-                tube("seat_leg", [(x + d, y - 0.22, fz), (x + d, y - 0.22, top - 0.115), (x + d, y + 0.20, top - 0.115), (x + d, y + 0.20, fz)], 0.013, "dark", 10, corner=0.03)
-            tube("belt", [(x + w / 2 - 0.03, y + 0.17, top - 0.02), (x + w / 2 - 0.06, y + 0.05, top + 0.012), (x, y - 0.02, top + 0.010)], 0.008, "ink", 8, corner=0.05)
-            box("belt_buckle", (x, y - 0.03, top + 0.012), (0.045, 0.06, 0.014), "steel", 0.004)
-        if len(xs) == 2 and row != "front":                                   # cool box or charging console between the pair
-            box("console_" + row, (0, y + 0.02, fz + 0.19), (0.30, 0.44, 0.36), "white" if row == "row1" else "plastic", 0.022, segments=3)
-            box("lid_" + row, (0, y + 0.02, fz + 0.385), (0.31, 0.45, 0.045), "plastic", 0.014, segments=3)
-            box("usb_" + row, (0, y - 0.205, fz + 0.27), (0.12, 0.01, 0.04), "ink", 0.003)
     # beanbags on the waistline for long lenses
     for x, y, z, tint in ((0.90, 1.32, 1.475, 1), (-0.90, 0.86, 1.465, 2)):
         v, f = [], []
@@ -835,7 +773,7 @@ def bonnet_tools():
 PIVOTS = {
     "Wheel_FL": (HUB_X, AXLE_F, WHEEL_R), "Wheel_FR": (-HUB_X, AXLE_F, WHEEL_R),
     "Wheel_RL": (HUB_X, AXLE_R, WHEEL_R), "Wheel_RR": (-HUB_X, AXLE_R, WHEEL_R),
-    "SteeringWheel": (-0.42, -0.42, 1.24), "Door_L": (HALF_W, -0.904, 0.95), "Door_R": (-HALF_W, -0.904, 0.95),
+    "SteeringWheel": (-0.42, -0.47, 1.375), "Door_L": (HALF_W, -0.904, 0.95), "Door_R": (-HALF_W, -0.904, 0.95),
     "RoofHatch": (0, 1.79, ROOF + 0.02), "Windscreen": (0, -0.875, 1.235),
 }
 
@@ -843,7 +781,10 @@ PIVOTS = {
 def build():
     PARTS.clear()
     materials()
-    chassis(), front_end(), tub(), frame_and_roof(), screen_and_cab(), doors(), seats(), bonnet_tools()
+    chassis(), front_end(), tub(), frame_and_roof(), screen(), doors(), beanbags(), bonnet_tools()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import kifaru_interior
+    kifaru_interior.build(sys.modules[__name__])
     for s, _ in SIDES:
         for y in (AXLE_F, AXLE_R):
             wheel_at(Vector((s * HUB_X, y, WHEEL_R)), s)
@@ -897,6 +838,9 @@ def tree(o, matrix=None):
     return BVHTree.FromPolygons([mw @ v.co for v in o.data.vertices], [p.vertices[:] for p in o.data.polygons])
 
 
+TILT = Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Rotation(math.radians(62), 4, "X")      # the steering column's own frame
+
+
 def check(parts):
     """Gates: the numbers the game relies on, and whether the moving parts can really move."""
     pts = {n: world_points(o) for n, o in parts.items()}
@@ -915,8 +859,13 @@ def check(parts):
                 for b in ("Body", "Bumper"):
                     if t.overlap(solid[b]):
                         rubbing.append(f"{n} {steer} deg, lift {lift} m: {b}")
+    cabin = {n: tree(parts[n]) for n in ("Cab", "Seats")}
+    steering = [f"{a} deg: {b}" for a in range(0, 360, 30) for b, t in cabin.items()
+                if tree(parts["SteeringWheel"], parts["SteeringWheel"].matrix_world @ TILT @ Matrix.Rotation(math.radians(a), 4, "Z") @ TILT.inverted()).overlap(t)]
+    doors_hit = [f"{n} open {a} deg: {b}" for n, s in (("Door_L", 1), ("Door_R", -1)) for a in (0, 20, 45, 70) for b, t in cabin.items()
+                 if tree(parts[n], parts[n].matrix_world @ Matrix.Rotation(math.radians(-a * s), 4, "Z")).overlap(t)]
     seat_names = sum(len(x) for x in SEATS.values())
-    head = {r: ROOF - 0.05 - (FLOORS[r] + SEAT_H) for r in SEATS}
+    head = {r: ROOF - 0.05 - (FLOORS[r] + SEAT_H[r]) for r in SEATS}
     views = [FLOORS[b] - FLOORS[a] for a, b in zip(("front", "row1", "row2"), ("row1", "row2", "row3"))]
     dims = np.ptp(everything, axis=0)
     tris = {n: sum(len(p.vertices) - 2 for p in o.data.polygons) for n, o in parts.items()}
@@ -929,19 +878,28 @@ def check(parts):
         "wheels_steer_and_bounce_freely": not rubbing,
         "sane_size": bool(5.0 < dims[1] < 5.8 and 1.8 < dims[0] < 2.3 and 2.4 < dims[2] < 2.8),
         "pivots_at_hubs": all(np.allclose((pts[w].min(0) + pts[w].max(0))[1:] / 2, PIVOTS[w][1:], atol=0.01) for w in wheels),
+        "room_for_the_driver_s_legs": bool(pts["SteeringWheel"][:, 2].min() - (FLOORS["front"] + SEAT_H["front"]) >= 0.07),
+        "steering_wheel_turns_freely": not steering,
+        "doors_open_past_the_cabin": not doors_hit,
         "symmetric_wheels": bool(abs(pts["Wheel_FL"][:, 0].max() + pts["Wheel_FR"][:, 0].min()) < 0.002),
     }
     return {"dims_m": [round(float(d), 3) for d in dims], "clearance_m": round(float(low), 3), "seats": seat_names,
-            "headroom_m": {k: round(v, 2) for k, v in head.items()}, "rubbing": rubbing, "tris": tris,
+            "headroom_m": {k: round(v, 2) for k, v in head.items()}, "rubbing": rubbing + steering + doors_hit, "tris": tris,
             "tris_total": sum(tris.values()), "gates": {k: bool(v) for k, v in gates.items()}, "passed": bool(all(gates.values()))}
 
 
 # ------------------------------------------------------------------------------------------------------------- pictures
 VIEWS = {  # camera, target, lens
     "hero": ((5.2, -6.6, 1.75), (0, -0.1, 1.22), 48), "side": ((9.5, 0.1, 1.6), (0, 0.1, 1.25), 52),
-    "rear": ((-4.9, 6.9, 2.1), (0, 0.2, 1.2), 48), "cab": ((0.02, 0.22, 1.80), (-0.16, -0.75, 1.13), 20),
+    "rear": ((-4.9, 6.9, 2.1), (0, 0.2, 1.2), 48), "cab": ((-0.02, 0.16, 1.80), (-0.10, -0.72, 1.14), 18),
     "wheel": ((2.5, -3.35, 0.85), (0.72, -1.75, 0.72), 50), "rows": ((2.9, -0.7, 2.35), (0, 1.25, 1.45), 34),
+    "driver": ((-0.42, 0.06, 1.86), (-0.38, -0.60, 1.30), 26), "guest": ((0.40, 1.52, 1.98), (-0.12, 0.25, 1.20), 20),
+    "dials": ((-0.44, -0.20, 1.78), (-0.41, -0.63, 1.335), 45), "radio": ((0.02, -0.12, 1.38), (-0.02, -0.61, 1.10), 34),
+    "seat": ((1.75, 0.02, 1.90), (0.40, 0.80, 1.42), 42), "console": ((0.20, 0.12, 1.42), (0.0, -0.32, 0.93), 28),
 }
+
+
+INSIDE = ("cab", "driver", "guest", "dials", "radio", "seat", "console")            # exposed for the shade under the roof
 
 
 def studio():
@@ -1017,6 +975,8 @@ def render(out_dir, views, samples, width, threads):
     for n in views:
         p, t, lens = VIEWS[n]
         cam.location, cam.data.lens = p, lens
+        cam.data.clip_start = 0.02
+        sc.view_settings.exposure = 1.0 if n in INSIDE else 0.0
         cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = os.path.join(out_dir, f"kifaru_{n}.png")
         bpy.ops.render.render(write_still=True)
