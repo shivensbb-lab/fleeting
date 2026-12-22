@@ -69,9 +69,9 @@ def drive_path(start, goal, rv):
         x, y = start[0] + (goal[0] - start[0]) * f, start[1] + (goal[1] - start[1]) * f
         if 0 < k < n:
             for _ in range(40):
-                if t.distance_to_river_km(x, y, rv) >= 0.3:
+                dist, px, py = nearest(rv, x, y)
+                if dist >= 0.3:
                     break
-                px, py = nearest_on(rv, x, y)
                 d = math.hypot(x - px, y - py) or 1e-6
                 x, y = x + (x - px) / d * 0.03, y + (y - py) / d * 0.03
         pts.append([x, y])
@@ -81,16 +81,43 @@ def drive_path(start, goal, rv):
     return pts
 
 
-def nearest_on(lines, x, y):
+CHUNK = 32        # river segments per bounding box
+_boxes = {}       # id(lines) -> (lines, [(x0, x1, y0, y1, points), ...]); holds lines so the id stays valid
+
+
+def _chunks(lines):
+    if id(lines) not in _boxes:
+        out = []
+        for pts in lines:
+            for k in range(0, len(pts) - 1, CHUNK):
+                c = pts[k:k + CHUNK + 1]
+                xs, ys = [p[0] for p in c], [p[1] for p in c]
+                out.append((min(xs), max(xs), min(ys), max(ys), c))
+        _boxes[id(lines)] = (lines, out)
+    return _boxes[id(lines)][1]
+
+
+def nearest(lines, x, y):
+    """(distance, px, py) of the closest point on the lines. Boxes are tried nearest first, and the search stops once a
+    box is further away than the best hit, so the answer is the same as checking every segment."""
     best = (float("inf"), x, y)
-    for pts in lines:
+    order = sorted((math.hypot(max(x0 - x, 0.0, x - x1), max(y0 - y, 0.0, y - y1)), i)
+                   for i, (x0, x1, y0, y1, _) in enumerate(_chunks(lines)))
+    for lower, i in order:
+        if lower > best[0] + 1e-9:
+            break
+        pts = _chunks(lines)[i][4]
         for (ax, ay), (bx, by) in zip(pts, pts[1:]):
             vx, vy = bx - ax, by - ay
             l2 = vx * vx + vy * vy
             u = 0.0 if l2 == 0 else max(0.0, min(1.0, ((x - ax) * vx + (y - ay) * vy) / l2))
             px, py = ax + u * vx, ay + u * vy
             best = min(best, (math.hypot(px - x, py - y), px, py))
-    return best[1], best[2]
+    return best
+
+
+def nearest_on(lines, x, y):
+    return nearest(lines, x, y)[1:]
 
 
 def along(path, f):
@@ -122,7 +149,7 @@ def main():
     ul = math.hypot(ux, uy)
     ux, uy = ux / ul, uy / ul
     goal = (ex + ux * 0.25, ey + uy * 0.25)                       # park on the camp side, 250 m+ from the water
-    while t.distance_to_river_km(goal[0], goal[1], main) < 0.22:
+    while nearest(main, goal[0], goal[1])[0] < 0.22:
         goal = (goal[0] + ux * 0.03, goal[1] + uy * 0.03)
     # Ridge Camp is on the Talek's north bank and the crossing is south of it: the route fords the Talek at the drift
     # below camp (the 'Drift' surface in DT_EventEffects), then keeps 300 m off the rivers to the crossing. On the way
