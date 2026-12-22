@@ -29,6 +29,6 @@
   ray tracing and DLSS are not judged here. What they show and how to remake them: doc 17.
 - `animal_scale_sheet.svg` / `.jpg`: **all 36 species to scale** next to a 1.8 m person and the guide vehicle,
   drawn from `DT_SpeciesBehaviour.csv` by `mara/sim/scale_sheet.py` (doc 17 §4).
-- `kifaru-lx-hero.jpg`, `-side`, `-rear`, `-cab`, `-rows` (1280×720): **the Kifaru LX, version 1**, built by code with
-  `mara/tools/blender/build_kifaru.py` and rendered in Cycles on the CPU. A real model, not a blockout, but not yet
-  textured for Unreal. The ground is a plain test surface. What's left: doc 13 §3.
+- `kifaru-lx-hero.jpg`, `-side`, `-rear`, `-cab`, `-rows`, `-driver` (1280×720): **the Kifaru LX, version 3**, built by
+  code with `mara/tools/blender/build_kifaru.py` and rendered in Cycles. A real model, not yet textured for Unreal. The
+  sky and ground are Poly Haven's *Rolling Hills* and *Red Laterite Soil Stones* (CC0), a backdrop only. What's left: doc 13 §3.
