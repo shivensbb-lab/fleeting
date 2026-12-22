@@ -152,3 +152,8 @@
 ### Autopilot 01:41 UTC Dec 22
 - No post: quota still exhausted until 08:00 UTC. U-039 stays queued for the first run after reset.
 - Scouted cand45 (6 h, 17 fresh). Nothing usable: BobbyPoff gator death (censored profanity captions, dark), Jerma (story dialogue), IShowSpeed scooter theft (civilian on ground, blood), IShowSpeed dog knockout + carry (animal cruelty, finale mission), Emiru (non-GTA / chat).
+
+### Autopilot 13:41-17:41 UTC Dec 22
+- 13:41: U-039 cleared the pre-post dup check (only older unrelated forklift videos: Im Ryder Nov 19, two compilations Nov 19 / Dec 6) and was staged on yt-upload-tmp (76e27a8), but the workbench upload never ran: approval prompts went unanswered until the worker restarted (13:41-15:52). Reported to the user.
+- 16:52: prompts clear again, but the Data API quota is already exhausted (shared pipeline). 17:41: no post. U-039 will be about 36 h old at the 08:00 reset, past the fresh-only rule; post it after the reset only if no fresher clip is ready.
+- cand46 (6 h): only 1 fresh GTA 6 clip (Jerma "friend executed", violence), skipped. GTA 6 streaming volume is dropping fast (1 fresh clip in 6 h vs 39 in 12 h yesterday).
