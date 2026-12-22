@@ -57,6 +57,7 @@ run vectors_unchanged
 
 step "2-5. Python models and data tables, C++ ports (g++, -Wall -Wextra -Wshadow -Werror), Unreal stub compile, demo in step"
 job bash -c "cd mara/sim && python3 -m pytest -q ."
+job python3 -m pytest -q unreal/Tests/test_make_project.py
 if [ -f mara/tools/terrain/test_build_mara_terrain.py ]; then
   job bash -c "cd mara/tools/terrain && python3 -m pytest -q test_build_mara_terrain.py test_bake_river_maps.py"
 fi

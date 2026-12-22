@@ -1,5 +1,8 @@
 # Unreal project starter files
 
+**`unreal/Make-MaraGame.bat` does all of this by itself** (`unreal/make_project.py`; doc 10 step 3). This page is for doing
+it by hand.
+
 Copy these into the root of the Unreal project once it exists (for example `MaraGame/`, in its own repo; this
 web-app repo is not the place for gigabytes of `.uasset`s):
 

@@ -11,9 +11,13 @@ Shiv's PC: RTX 5070 Ti, Ryzen 7 7800X3D, 1440p 240 Hz. Do these in order; times 
 ## 1. Install (≈ 1.5–2 h, mostly downloads)
 
 - [ ] **NVIDIA driver**: update via the NVIDIA App. ✔ check: driver date is current.
-- [ ] **Epic Games Launcher → Unreal Engine 5.x**. In *Options*, tick "Editor symbols for debugging" (helps with crashes).
-- [ ] **Visual Studio 2022 Community** with the *Game development with C++* workload (plus the Windows SDK it suggests).
-  ✔ check: VS opens; `Tools → Get Tools and Features` shows the workload.
+- [ ] **Epic Games Launcher → Unreal Engine 5.9**. In *Options*, tick "Editor symbols for debugging" (helps with crashes).
+- [ ] **Visual Studio Community** (free), which Unreal needs to compile the game code. For UE 5.9 Epic lists **VS 2026
+  (18.0+)** or VS 2022 (17.14+); checked 2026-12-22 on Epic's Visual Studio setup page. In the installer tick *Game
+  development with C++*, *Desktop development with C++* and *.NET desktop development*, with a Windows SDK 10.0.26100.
+  - **On VS 2026 18.10 or newer**, also tick, under *Individual components*, the **MSVC v14.50** C++ x64/x86 toolset:
+    Epic says 14.51 is not supported.
+  ✔ check: VS opens; `Tools → Get Tools and Features` shows the workloads.
 - [ ] **Git + Git LFS** (`git lfs install`). ✔ check: `git lfs version` prints a version.
 - [ ] **Python 3.11+** (for the repo's tests and terrain tools). ✔ check: `python --version`.
 - [ ] **Blender**: Shiv has the newest (assumed 5.3.x, the same as the sandbox tests; the scripts need 4.2+). ✔ check:
@@ -120,45 +124,43 @@ The full sandbox check (Python, test vectors, C++ parity, stub-engine compile) i
 `clang++`. The easiest way on Windows is WSL (Ubuntu): `sudo apt install g++ clang python3-pip`, install the same pip
 packages, then `bash mara/tools/test_all.sh`. ✔ check: it ends with `ALL CHECKS PASSED`.
 
-## 3. Make the Unreal project (30 min)
+## 3. Make the Unreal project (one double-click, mostly waiting)
 
-- [ ] Launcher → New project → **Games → Blank → C++**, name `MaraGame`, **outside** the `fleeting` folder (it gets
-  its own repo; see `unreal/ProjectTemplate/README.md`). Starter content off, ray tracing on.
+- [ ] In the `fleeting` folder, open `unreal` and double-click **`Make-MaraGame.bat`**. It makes `MaraGame` next to
+  `fleeting`, builds the Kifaru with Blender, compiles the C++, and opens Unreal. Your `fleeting` folder isn't changed.
+- [ ] When Unreal opens, the project sets itself up: all 21 data tables, the project settings, the Kifaru and a small
+  test map with the August sky. ✔ check: `MaraGame/Saved/MaraSetup.txt` starts with "all done". Press Play and look
+  around.
+- [ ] **If the build fails:** send Claude `MaraGame/mara_build.log`. This code has never been through Unreal's own build
+  tool, so a few small fixes are likely. After a fix, `git pull` and double-click the same file again.
+- [ ] *Project Settings → Rendering* shows **Hardware Ray Tracing** on and **Lumen**.
 - [ ] Also make a **Vehicle Template** project in C++ (Games → Vehicle → C++), named `VehicleRef`, only so Claude
   can read its skeleton bone names and wheel setup for the Kifaru LX rig (doc 19 §4). Nothing from it ships.
 - [ ] Editor settings (doc 19 §6): *Editor Preferences → General → Performance*: turn **off** "Use Less CPU when in
   Background". *Project Settings → Plugins → Python*: tick **Enable Remote Execution**, so Claude can drive the editor.
-- [ ] Copy in `unreal/ProjectTemplate/` (`.gitignore`, `.gitattributes`, `Config/DefaultEngine.ini`).
-- [ ] `git init` in `MaraGame`, `git lfs install`, first commit.
-  ✔ check: the editor opens; *Project Settings → Rendering* shows **Hardware Ray Tracing** on and **Lumen**.
+- [ ] In `MaraGame`: `git init`, `git lfs install`, first commit.
 
-## 4. Add MaraCore and compile (30–60 min)
+Running the `.bat` again after a `git pull` refreshes the game code and data. It never touches your maps, assets, `Config`
+or `MaraGame.uproject`.
 
-Follow `unreal/Source/MaraCore/README.md`, steps 1–5 (copy the folder, add the module to `.uproject` and the two
-`Target.cs` files, regenerate project files, build *Development Editor*).
+## 4. By hand, only if step 3's file won't run
 
-- [ ] ✔ check: the build succeeds and the editor opens.
-- [ ] **If it doesn't compile:** it has never been through Unreal's build tool, so small fixes are expected. Copy the
-  **first** error from the Output window into a local Claude Code session in the project folder; it can fix it in
-  place.
+Follow `unreal/Source/MaraCore/README.md`, steps 1–5, and copy in `unreal/ProjectTemplate/`.
 
 ## 5. Plugins (15 min)
 
-- [ ] *Edit → Plugins*: enable **Water, Chaos Vehicles, PCG, Mass Entity/Mass Gameplay, StateTree, Python Editor Script
-  Plugin**, then restart.
+- [ ] *Edit → Plugins*: step 3 turned these on; check **Water, Chaos Vehicles, PCG, Mass Gameplay, StateTree, Python Editor
+  Script Plugin**.
 - [ ] **DLSS**: follow doc 06 §3. Download it **yourself** from NVIDIA, read its licence, and copy it into
   `MaraGame/Plugins/`. ✔ check: *Project Settings → Plugins → NVIDIA DLSS* exists.
 
 ## 6. Data and terrain (45 min)
 
-- [ ] Import every `mara/data/*.csv` as a DataTable with its row struct (`DT_Fauna` → `FMaraFaunaRow`, etc.).
-  Set them in *Project Settings → Game → MARA*. ✔ check: no import warnings about unknown columns.
-  (That includes `DT_Career`, `DT_Areas`, `DT_Territories`, `DT_WorldEvents`, `DT_EventEffects` and `DT_SpeciesVisuals`; the open-world grid origin can wait until the tiled Landscape exists,
-  doc 12 §7.)
+- [x] The data tables: done by step 3. (The open-world grid origin waits for the tiled Landscape, doc 12 §7.)
 - [ ] **Landscape → Import from file**: `mara/terrain/mara_home_slice_height_r16.png` (2017², 16-bit) with the scale in
   `mara/terrain/mara_home_slice_unreal_import.json` (XY 386.845, Z 20.48). ✔ check: the Talek joins the Mara at the north-east;
   the east rise is visible.
-- [ ] Copy `unreal/Scripts/*.py` to `Content/Python/` and run `mara_import_rivers.py` (*Tools → Execute Python
+- [ ] Run `mara_import_rivers.py` from `Content/Python/` (*Tools → Execute Python
   Script*). It has never been run, so check the result: ✔ the river splines sit in the valley lines. If they're
   offset, tell Claude the offset; the fix is in the script's coordinate conversion.
 - [ ] Run `mara_sky_rig.py` for the August sky.

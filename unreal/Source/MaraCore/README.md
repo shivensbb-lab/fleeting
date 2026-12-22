@@ -23,6 +23,8 @@ The maths in it **is** tested.
 
 ## Adding it to the project
 
+Double-click `unreal/Make-MaraGame.bat`: it does steps 1–6. By hand:
+
 1. Create the UE project as **C++** (or add a C++ class once, so it gets a `Source/` folder).
 2. Copy `unreal/Source/MaraCore/` into `<Project>/Source/MaraCore/`.
 3. In `<Project>.uproject`, add a module entry: `{ "Name": "MaraCore", "Type": "Runtime", "LoadingPhase": "Default" }`.

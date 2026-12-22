@@ -121,6 +121,8 @@ def dusty(name, colour, rough, dust_top=1.05, dust=0.75, bump=0.0, bump_scale=30
     r = math_node("ADD", r, math_node("MULTIPLY", amount, 0.92 - rough))
     link(math_node("MINIMUM", r, 0.97), b.inputs["Roughness"])
     b.inputs["Metallic"].default_value = metal
+    b.inputs["Base Color"].default_value = (*colour, 1)                      # what the FBX carries: no shader nodes there
+    b.inputs["Roughness"].default_value = rough
     if coat:
         link(math_node("MULTIPLY", math_node("SUBTRACT", 1.0, amount), coat), b.inputs["Coat Weight"])
         b.inputs["Coat Roughness"].default_value = 0.13
