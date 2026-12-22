@@ -28,6 +28,8 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import rig_elephant  # noqa: E402
 
 
 def parse_args(argv):
@@ -233,10 +235,12 @@ def game_skeleton(metarig, strip):
     return game
 
 
-def skin(mesh, game, max_influences):
+def skin(mesh, game, max_influences, clean=None):
     select_only([mesh, game], game)
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     select_only([mesh], mesh)
+    if clean:
+        clean()
     bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=max_influences)
     bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
     weights = np.zeros(len(mesh.data.vertices))
@@ -315,6 +319,8 @@ def main(argv):
     mesh.name = f"SK_{a.name}"
     dims = np.ptp(mesh_points(mesh), axis=0)
     height = float(dims[2])
+    own = rig_elephant if cfg.get("fit") == "elephant" else None
+    skin_graph, found = own.analyse(mesh, mesh_bvh(mesh)) if own else (None, None)
     if a.metarig_blend:
         with bpy.data.libraries.load(os.path.abspath(a.metarig_blend)) as (src, dst):
             dst.objects = [n for n in src.objects if n.startswith("METARIG")]
@@ -325,11 +331,16 @@ def main(argv):
         metarig = add_metarig(cfg["metarig"])
         metarig.name = f"METARIG_{fam}"
         face_minus_y(metarig)
-        roots, moved = fit(metarig, mesh)
+        if own:
+            roots, fitted = own.fit(metarig, skin_graph, found, strip)
+            moved = dict.fromkeys(range(fitted))
+        else:
+            roots, moved = fit(metarig, mesh)
     game = game_skeleton(metarig, strip)
     inside_share, outside = bones_inside(mesh, game)
-    weights, counts = skin(mesh, game, a.max_influences)
+    weights, counts = skin(mesh, game, a.max_influences, (lambda: own.clean_weights(mesh, skin_graph, found)) if own else None)
     pose = pose_test(mesh, game, roots, height)
+    moves = own.movement_tests(mesh, game, skin_graph, found, height) if own else {}
     metarig.hide_set(True)
     blend = os.path.join(a.out, f"{a.name}_rig.blend")
     bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
@@ -353,11 +364,13 @@ def main(argv):
         "fbx_reimports": back["armatures"] == 1 and back["meshes"] == 1 and back["mesh_has_armature_mod"],
         "skeleton_matches": back["bone_names"] == names,
     }
+    gates.update({k: v["ok"] for k, v in moves.items()})
     report = {
+        "movement_tests": moves, "parts_not_found": own.missing(found) if own else [],
         "species": a.species, "name": a.name, "family": fam, "metarig": cfg["metarig"],
         "family_shared": cfg["shared"], "note": cfg.get("note"), "blender": bpy.app.version_string,
         "bones": n_bones, "mesh_dims_m": [round(float(d), 3) for d in dims],
-        "bones_inside_share": round(inside_share, 3), "bones_outside": outside, "leg_roots": roots, "leg_moves_m": moved, "pose_test": pose,
+        "bones_inside_share": round(inside_share, 3), "bones_outside": outside, "leg_roots": roots, "leg_moves_m": {str(k): v for k, v in moved.items()}, "pose_test": pose,
         "unweighted_vertices": int((weights <= 0.99).sum()), "max_influences": int(counts.max()),
         "skeleton_bone_names": names, "files": {"fbx": fbx, "blend": blend},
         "seconds": round(time.time() - t0, 1), "gates": gates, "passed": all(gates.values()),
@@ -366,7 +379,7 @@ def main(argv):
     }
     with open(os.path.join(a.out, "rig_report.json"), "w") as f:
         json.dump(report, f, indent=2)
-    print(json.dumps({k: report[k] for k in ("family", "bones", "mesh_dims_m", "bones_inside_share", "bones_outside", "pose_test", "unweighted_vertices",
+    print(json.dumps({k: report[k] for k in ("family", "bones", "mesh_dims_m", "bones_inside_share", "bones_outside", "pose_test", "movement_tests", "parts_not_found", "unweighted_vertices",
                                               "gates", "passed")}, indent=2))
     return 0 if report["passed"] else 1
 

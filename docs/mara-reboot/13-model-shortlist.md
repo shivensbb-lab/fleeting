@@ -30,9 +30,11 @@ without that yes.
 **The elephant** (Shiv, 2026-12-22): the ready-made one is out. We build it ourselves like every other species, with
 **its own rig and its own animations**, and nothing from the download is reused:
 - **Model:** TRELLIS from reference photos (doc 18 §2), then the doc 17 §8 detail pass and Shiv's turntable approval.
-- **Rig:** its own skeleton, shared with no other species. `rig_animal.py` gives the body and legs; Claude still has to
-  write the script for the **trunk chain** (many short bones, for curling and gripping), two **ear** chains and the
-  tail. Tusks are rigid on the skull. It must score 90+ in `mara_rig_check.py`.
+- **Rig (script built and tested 2026-12-22):** its own skeleton, shared with no other species. `rig_animal.py
+  --species Elephant` finds the trunk, ears, tusks and tail on the mesh and fits 62 bones: 12 in the trunk, 3 in each
+  ear, 5 in the tail. Tusks move only with the skull. It checks that the trunk curls, an ear flaps and the tail swings
+  without dragging the body. Tested on a rough stand-in elephant, not a real model yet. **The trunk and ears must stand
+  clear of the legs and body in the reference photo**, or the script refuses the mesh.
 - **Animations:** its own set of 19 clips (doc 15): 11 base clips plus EarFlap, TrunkSwing, DustBath, MudWallow, Trumpet,
   ShakeHead, PushTree and Suckle. Walks and body moves come from real footage through MoCapAnything V2. Ears, trunk and
   tail get their own layers on top, because motion capture from video may not follow a trunk well.

@@ -121,3 +121,9 @@ blender -b --factory-startup -P mara/tools/blender/concept_ridge_camp.py -- OUT_
 
 It takes about 6 minutes for all three on 4 CPU cores. What the renders are and aren't: `docs/mara-reboot/17-concept-art.md`.
 
+## The elephant's own rig
+
+`rig_animal.py --species Elephant` uses `rig_elephant.py` instead of the general fit, with `animal_parts.py` finding the
+trunk, tail, ears and tusks on the mesh. `check_elephant.sh BLENDER WORK_DIR` tests it on two stand-ins from
+`make_test_elephant.py` (trunk hanging, trunk tip curled) and checks that an animal with no trunk is refused. Joint
+heights are typical elephant proportions: check the knees, wrists and shoulders by eye on the real model.

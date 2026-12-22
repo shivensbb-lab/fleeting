@@ -112,13 +112,19 @@ collect
 
 step "6. One-click Blender prep and rig for animal models (mara/tools/blender)"
 if [ -f mara/tools/blender/texture_ops.py ]; then
-  job bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py test_rig_families.py test_realism_checks.py"
+  job bash -c "cd mara/tools/blender && python3 -m pytest -q test_texture_ops.py test_animal_parts.py test_rig_families.py test_realism_checks.py"
   job bash -c "cd mara/tools/blender/toggle_studio && python3 -m pytest -q test_mara_look_stats.py test_mara_mocap_prompts.py"
   collect
   BLENDER_EXE="${MARA_BLENDER:-$(command -v blender || true)}"
   if [ -n "$BLENDER_EXE" ] && [ -x "$BLENDER_EXE" ]; then
-    run bash mara/tools/blender/check_prep.sh "$BLENDER_EXE" "$BUILD/blender_prep"
-    run bash mara/tools/blender/toggle_studio/check_toggle_studio.sh "$BLENDER_EXE" "$BUILD/blender_prep"
+    # check_toggle_studio.sh scores the zebra that check_prep.sh rigs, so those two stay in order
+    prep_then_toggle() {
+      bash mara/tools/blender/check_prep.sh "$BLENDER_EXE" "$BUILD/blender_prep" &&
+        bash mara/tools/blender/toggle_studio/check_toggle_studio.sh "$BLENDER_EXE" "$BUILD/blender_prep"
+    }
+    job prep_then_toggle
+    job bash mara/tools/blender/check_elephant.sh "$BLENDER_EXE" "$BUILD/elephant"
+    collect
   else
     echo "   Blender run skipped: Blender not found (set MARA_BLENDER to blender's path to include it)"
   fi
