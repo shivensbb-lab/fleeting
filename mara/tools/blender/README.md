@@ -127,3 +127,9 @@ It takes about 6 minutes for all three on 4 CPU cores. What the renders are and 
 trunk, tail, ears and tusks on the mesh. `check_elephant.sh BLENDER WORK_DIR` tests it on two stand-ins from
 `make_test_elephant.py` (trunk hanging, trunk tip curled) and checks that an animal with no trunk is refused. Joint
 heights are typical elephant proportions: check the knees, wrists and shoulders by eye on the real model.
+
+## The Kifaru LX
+
+`build_kifaru.py -- --out DIR [--render]` builds MARA's safari 4x4 from code: `KifaruLX.blend`, `SM_KifaruLX.fbx` and a
+report with pass/fail gates. Dimensions and seat positions are constants at the top of the file. `check_kifaru.sh`
+runs it and re-imports the FBX to check the moving parts and their pivots.

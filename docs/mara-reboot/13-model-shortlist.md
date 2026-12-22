@@ -86,6 +86,19 @@ on Sketchfab is **NonCommercial**, so it's out.
 UE5 Vehicle Template (doc 19 §4). An invented design, with no real maker's grille, badges or body shape. The listings
 below are research only.
 
+**Version 1 is built (2026-12-22), waiting for Shiv's look:** `mara/tools/blender/build_kifaru.py` makes the whole
+vehicle in seconds, so any change is an edit and a re-run. Pictures: `media/kifaru-lx-*.jpg`.
+
+- 5.63 m long, 2.27 m wide over the mirrors, 2.65 m tall, 0.24 m ground clearance, 262k triangles.
+- Right-hand drive, guide and spotter in front, then 2 + 2 + 3 guests, each row 15 cm higher than the one before.
+- Separate parts that can move: four wheels, steering wheel, two doors, windscreen, roof hatch and the rolled side canvas.
+- `check_kifaru.sh` checks the size, clearance, headroom, and that the front wheels turn 28 degrees and rise 7 cm
+  without touching the bodywork.
+
+**Still to do:** close the open slot between the bonnet and the windscreen, the closed side canvas for rain, the rifle rack (ranger only), textures baked for Unreal (the paint and
+dust are Blender materials so far), the bones named like the Vehicle Template's (doc 19 §4, needs the PC), LODs, and a
+check that it doesn't look too close to any real maker's 4x4.
+
 | Pick | Type | What's in it | Plan / check |
 |---|---|---|---|
 | [4x4 Overland SUV Off-Road Adventure Vehicle](https://www.fab.com/listings/0fa99b41-bcc8-4d1a-9aad-4dd302fd429b) (Jermesa Studio) | **FREE** (Fab) | Unbranded boxy 4×4, 39k tris, **interior modelled** (seats, dash, wheel, pedals), detached named parts with pivots. .blend/.fbx/.glb | Not rigged for Unreal: set it up as a **Chaos Vehicle** ourselves (wheels are already separate). Convert in Blender: cut the roof, add tiered seats, canvas roof, pop-up hatch. Licence field showed "-": read Fab's licence when claiming it |

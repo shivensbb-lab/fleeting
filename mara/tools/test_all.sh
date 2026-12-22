@@ -124,6 +124,7 @@ if [ -f mara/tools/blender/texture_ops.py ]; then
     }
     job prep_then_toggle
     job bash mara/tools/blender/check_elephant.sh "$BLENDER_EXE" "$BUILD/elephant"
+    job bash mara/tools/blender/check_kifaru.sh "$BLENDER_EXE" "$BUILD/kifaru"
     collect
   else
     echo "   Blender run skipped: Blender not found (set MARA_BLENDER to blender's path to include it)"
