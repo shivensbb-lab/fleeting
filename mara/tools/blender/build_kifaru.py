@@ -153,6 +153,11 @@ def dusty(name, colour, rough, dust_top=1.05, dust=0.75, bump=0.0, bump_scale=30
                 link(geo.outputs["Position"], wv.inputs["Vector"])
                 waves.append(wv.outputs[1])
             link(math_node("MULTIPLY", waves[0], waves[1]), bn.inputs["Height"])
+            view, fade = add(nt, "ShaderNodeCameraData"), add(nt, "ShaderNodeMapRange")      # threads finer than a pixel ripple, so fade them
+            fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = 0.8, 2.6
+            fade.inputs["To Min"].default_value, fade.inputs["To Max"].default_value = bump, 0.0
+            link(view.outputs["View Distance"], fade.inputs["Value"])
+            link(fade.outputs[0], bn.inputs["Strength"])
         else:
             gr = add(nt, "ShaderNodeTexNoise")
             gr.inputs["Scale"].default_value = bump_scale
@@ -1091,7 +1096,25 @@ def studio():
         p.use_smooth = True
 
 
-def render(out_dir, views, samples, width, threads):
+def use_gpu():
+    """Render on the graphics card: OptiX on RTX cards, else CUDA. Returns the names used, empty if there is none."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.refresh_devices()
+        cards = [d for d in prefs.devices if d.type == kind]
+        if cards:
+            for d in prefs.devices:
+                d.use = d.type == kind
+            bpy.context.scene.cycles.device = "GPU"
+            return kind + " " + ", ".join(d.name for d in cards)
+    return ""
+
+
+def render(out_dir, views, samples, width, threads, gpu=False):
     sc = bpy.context.scene
     face = None
     if os.path.isfile(os.path.join(THIRD, "rolling_hills.hdr")):
@@ -1100,6 +1123,8 @@ def render(out_dir, views, samples, width, threads):
         print("PLAIN STAGE: run fetch_lookdev.py for the photographed sky and ground")
         studio()
     sc.render.engine = "CYCLES"
+    if gpu:
+        print("GPU:", use_gpu() or "none found, using the processor")
     sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.use_adaptive_sampling = samples, True, True
     sc.cycles.max_bounces, sc.cycles.transparent_max_bounces = 6, 8
     sc.render.use_persistent_data = True
@@ -1115,7 +1140,7 @@ def render(out_dir, views, samples, width, threads):
         cam.location, cam.data.lens = p, lens
         cam.data.clip_start = 0.02
         sc.view_settings.look = "AgX - Medium High Contrast"
-        sc.view_settings.exposure = (1.0 if n in INSIDE else 0.0) + (EXPOSURE if face else 0)
+        sc.view_settings.exposure = (1.75 if n in INSIDE else 0.0) + (EXPOSURE if face else 0)
         if face:
             face(n)
         cam.data.dof.use_dof, cam.data.dof.aperture_fstop = True, 8.0
@@ -1132,6 +1157,7 @@ def main(argv):
     p.add_argument("--samples", type=int, default=48)
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--threads", type=int, default=0)
+    p.add_argument("--gpu", action="store_true")
     p.add_argument("--views", default=",".join(VIEWS))
     a = p.parse_args(argv)
     a.out = os.path.abspath(a.out)
@@ -1149,7 +1175,7 @@ def main(argv):
         json.dump(report, f, indent=2)
     print("KIFARU", json.dumps({k: v for k, v in report.items() if k != "tris"}))
     if a.render:
-        render(a.out, a.views.split(","), a.samples, a.width, a.threads)
+        render(a.out, a.views.split(","), a.samples, a.width, a.threads, a.gpu)
     return 0 if report["passed"] else 1
 
 

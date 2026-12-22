@@ -125,7 +125,7 @@ def front():
         with i.placed(nose(s * 0.40, -2.578, 0.93)):
             k.box("bar_clamp", (0, 0, 0), (0.066, 0.030, 0.010), "steel", 0.003)
         k.bolts([(s * x, -2.561, z) for x in (0.27, 0.66) for z in (0.60, 0.70)], (0, -1, 0), 0.011)
-        with i.placed(nose(s * 0.165, -2.580, 0.52)):
+        with i.placed(nose(s * 0.196, -2.580, 0.555)):
             i.screws([(0, 0, 0.001)], 0.0055)
 
 
