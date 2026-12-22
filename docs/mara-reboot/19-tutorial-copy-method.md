@@ -50,10 +50,11 @@ Claude plans from the **full transcript plus one reference frame per step**, sav
   Grasses and trees that only exist in East Africa (red oat grass, whistling thorn, balanites, desert date, croton
   thickets) are built by Claude in Blender from reference photos (doc 18), using the free scanned bark and leaf
   textures above.
-- **Animals:** Shiv's rules stay (no famous animal names, nothing paid without his yes). Prefer free **CC0 or CC-BY
-  scanned or sculpted models** where a good one exists (check Poly Haven, Sketchfab's CC0/CC-BY filter, Smithsonian
-  Open Access 3D). The fallback is TRELLIS on the PC, then Hunyuan3D, and every animal is finished by the doc 17 §8
-  pipeline (multires detail, markings, groom, LODs) before Shiv approves its Cycles turntable.
+- **Animals:** Shiv's rules stay (no famous animal names, nothing paid without his yes). **TRELLIS makes every
+  species** (Shiv, 2026-12-22; doc 13 §0), with Hunyuan3D only if TRELLIS won't run. Free CC0/CC-BY scans are shape
+  references, not the model. Every animal is finished by the doc 17 §8 pipeline (multires detail, markings, groom,
+  LODs) before Shiv approves its Cycles turntable.
+- **Hard-edged assets** (Kifaru LX, tents, camp buildings): **built by code in Blender** (doc 13 §0).
 - **Claude does the rest in code:** terrain, river banks, scatter, tracks, lighting, camera, vehicle rig, Unreal
   setup.
 
@@ -173,7 +174,7 @@ The loop wraps every step of §3 and every finished shot:
 
 ## 4. The vehicle rig, in code
 
-The Kifaru LX (fictional, doc 07) is rigged by a script, and its **bone names match the UE5 Vehicle Template's
+The Kifaru LX (fictional, doc 07) is modelled by code in Blender (doc 13 §0) and rigged by a script, and its **bone names match the UE5 Vehicle Template's
 skeleton**, so Chaos Vehicle's wheel setup and the template's animation work unchanged. Claude reads the exact bone
 names from the template project on the PC (the skeleton asset) and doesn't guess them. The rig gets: root, chassis,
 four wheel bones at the hub centres, suspension travel matching `MaraVehicle`'s settings, and the steering bones

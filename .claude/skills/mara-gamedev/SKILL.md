@@ -97,6 +97,8 @@ When they're installed:
   species added later (insects included) comes with its own. `test_spawn_sim.py` fails if two rows point at the same
   Full actor or Mid mesh. Skeletons and animation clips **may** be shared between species as a
   starting point (Shiv, 2026-12-19), as long as each species has its own model.
+- **Modelling split (Shiv, 2026-12-22; doc 13 §0):** TRELLIS makes every animal species. Hard-edged assets (the Kifaru
+  LX, tents, camp buildings) are built by code in Blender. Shiv approves each species from its Cycles turntable.
 - **Claude owns and manages the whole asset pipeline** (Shiv, 2026-12-19): generation, sculpt and cleanup,
   retopology, UVs and baking, rigging, animation, and the Unreal import check. Plan it, track it per species (doc 13
   §8) and keep doc 13 up to date. Within the free route, use several free tools if that gives a better result. Every tool or source is

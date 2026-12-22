@@ -47,6 +47,9 @@ candidate purchase, verify first · **LATER** = not needed for the slice.
 
 ### Animals (by beat)
 
+> **Superseded (Shiv, 2026-12-22; doc 13 §0):** TRELLIS makes every species, so no animal pack is bought and no species
+> stands in for another. The "Needs" column still applies; ignore the "Plan" column.
+
 | Species | Beat | Needs | Plan | Verify |
 |---|---|---|---|---|
 | Wildebeest (×2,000) | 5–6 | Walk, run, jump, swim, LODs, cheap | BUY? herd pack (e.g. RDColorStudios Savanna 30 pack, ~$44.99; Herbivores 19, ~$29.99) | Includes **blue/white-bearded wildebeest**; swim or wade cycle (most packs lack it; we may need to make one); low-tri LODs for Mass |

@@ -17,7 +17,24 @@ another's model. That's 36 species in `DT_Fauna` today, so 36 models, and every 
 
 Once a model is in, it goes into `mara/data/DT_SpeciesVisuals.csv` and the spawner (doc 12 §6.4) draws it.
 
+## 0. The modelling split (Shiv, 2026-12-22)
+
+| What | How it's made |
+|---|---|
+| **Every animal species** (organic shapes) | **TRELLIS** on Shiv's PC, one model per species, then the Blender prep, detail, rig and LODs (§10, doc 17 §8) |
+| **Hard-edged assets**: the Kifaru LX, the tents, the camp buildings | **Built by code in Blender**: Python scripts that place real dimensions, bevels, panel gaps, seams and separate moving parts. Not generated, not downloaded |
+
+**Shiv approves each species from its Cycles turntable** next to the reference photo. No species goes into the game
+without that yes.
+
+This replaces three earlier plans below: the downloaded elephant and crocodile (§1, §8, §9), the free Fab SUV as the
+base for the Kifaru LX (§3), and one base mesh per body plan reshaped into each species (doc 17 §8). Where an older
+section disagrees, this one wins. The listings stay as research. Sharing **skeletons and clips** inside a family is
+still allowed.
+
 ## 1. Animals (first)
+
+> **Superseded by §0:** all species come from TRELLIS. This table is kept as research.
 
 | Species | Pick | Type | What's in it | Check before using |
 |---|---|---|---|---|
@@ -53,6 +70,10 @@ on Sketchfab is **NonCommercial**, so it's out.
 
 ## 3. The Kifaru LX (our invented open-sided 4×4)
 
+**Built by code in Blender** (§0): body, canvas roof, three raised rows, dash, separate wheels, and bones matching the
+UE5 Vehicle Template (doc 19 §4). An invented design, with no real maker's grille, badges or body shape. The listings
+below are research only.
+
 | Pick | Type | What's in it | Plan / check |
 |---|---|---|---|
 | [4x4 Overland SUV Off-Road Adventure Vehicle](https://www.fab.com/listings/0fa99b41-bcc8-4d1a-9aad-4dd302fd429b) (Jermesa Studio) | **FREE** (Fab) | Unbranded boxy 4×4, 39k tris, **interior modelled** (seats, dash, wheel, pedals), detached named parts with pivots. .blend/.fbx/.glb | Not rigged for Unreal: set it up as a **Chaos Vehicle** ourselves (wheels are already separate). Convert in Blender: cut the roof, add tiered seats, canvas roof, pop-up hatch. Licence field showed "-": read Fab's licence when claiming it |
@@ -66,7 +87,7 @@ Now a full walkable lodge (doc 14). Its asset list is in doc 14 §8; the picks b
 
 | Pick | Type | Use |
 |---|---|---|
-| **Build the tents in Blender** | FREE | Canvas box on a raised deck, fly sheet, veranda: simple shapes |
+| **Build the tents and camp buildings by code in Blender** (§0) | FREE | Canvas box on a raised deck, fly sheet, veranda, thatched main area: scripted from real dimensions |
 | Poly Haven + Megascans materials | FREE | Canvas, wood, rope, metal, stone |
 | Megascans props (barrels, crates, logs) | FREE | Camp clutter |
 | ArTRazZeR *Camping & Survival Props* bundle | PAID ≤ $10 ("from $9.99") | **Not needed**: only if the free props fall short |
@@ -113,6 +134,8 @@ Re-read each licence before using it; several sources disagree, as noted below.
 
 ### Generate vs download
 
+> **Superseded by §0** (TRELLIS for every species; vehicle, tents and buildings by code). Kept as history.
+
 | Species / asset | Plan |
 |---|---|
 | **Wildebeest** (GAP) | **Generate** its own model with Hunyuan3D 2.1 from 3–4 side/front references, then clean up and rig it |
@@ -136,12 +159,12 @@ Sources: [Hunyuan3D 2.0 licence](https://huggingface.co/tencent/Hunyuan3D-2/blob
 
 ## 8. One model per species: the full list
 
-36 species in `DT_Fauna`, so **36 separate models**: **2 pre-made, 34 generated**. Where each one stands:
+36 species in `DT_Fauna`, so **36 separate models, all from TRELLIS** (§0, Shiv 2026-12-22). Where each one stands:
 
 | Status | Species | Count |
 |---|---|---|
-| **Pre-made, free** (CC BY, checked in §9; Shiv's decision 2026-12-19: only these two) | Elephant, Nile crocodile (Brijesh_khaped base) | 2 |
-| **Generate** (TRELLIS first, Hunyuan3D 2.1 fallback; §14) | Lion, Leopard, Giraffe, Spotted hyena (Fab lion/hyena stay only as a ≤ $10 fallback if the generated one fails), Plains zebra, Black rhino, Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 28 |
+| **Generate** (TRELLIS; were going to be downloads until §0) | Elephant, Nile crocodile | 2 |
+| **Generate** (TRELLIS first, Hunyuan3D 2.1 fallback; §14) | Lion, Leopard, Giraffe, Spotted hyena (a paid Fab lion or hyena only if Shiv decides so after seeing a failed one), Plains zebra, Black rhino, Wildebeest, Hippo, Cheetah, African wild dog, Buffalo, Topi, Eland, Hartebeest, Waterbuck, Impala, Thomson's gazelle, Grant's gazelle, Warthog, Kirk's dik-dik, Klipspringer, Black-backed jackal, Bat-eared fox, Serval, Caracal, Honey badger, Olive baboon, Vervet monkey | 28 |
 | **Generate** (birds: need their own flight/perch rigs) | Martial eagle, Secretarybird, Kori bustard, Grey crowned crane, Southern ground hornbill, Lilac-breasted roller | 6 |
 
 Shared skeletons (allowed; each species keeps its own model): **horse-type** zebra → wildebeest, topi, hartebeest,
@@ -174,7 +197,7 @@ Pages read today; nothing downloaded, bought or signed up for. "Account" = a fre
 | **Hyena**, KasitStudio (Fab, $5.99) | Same as the lion | 58.9k tris LOD0, LOD0–3, 4K PBR, 205 bones, 13 clips incl. sneak, eat, rest, sleep | **Good** fallback; over the free rule, so only if Hunyuan fails |
 | **Leopard**, KasitStudio (Fab) | Listing not found (the seller page didn't list products) | — | Need the listing link; generate in the meantime |
 
-**Net result:** only the **elephant** is confirmed free *and* good today. Croc has a usable free base. Giraffe and the
+**Net result (2026-12-19, before §0):** only the **elephant** is confirmed free *and* good today. Croc has a usable free base. Giraffe and the
 Animal Animator croc/hyena wait on a written licence. Zebra and rhino should move to **Hunyuan3D**. Sketchfab and
 Animal Animator downloads need free accounts.
 
@@ -357,7 +380,7 @@ licensed footage. No YouTube rips.
 ## 14. Generator: TRELLIS first, Hunyuan3D 2.1 as fallback (updated 2026-12-19)
 
 **Shiv's call (2026-12-19):** he already has **TRELLIS** (Microsoft's) installed and wants to use it, even if it's
-slower. TRELLIS is the first choice for all 34 generated species. **Hunyuan3D 2.1** (Tencent's) is the fallback if
+slower. TRELLIS makes **all 36 species** (§0, confirmed 2026-12-22). **Hunyuan3D 2.1** (Tencent's) is the fallback if
 TRELLIS won't run on his PC.
 
 | | **TRELLIS** (v1 or TRELLIS.2) | **Hunyuan3D 2.1** (fallback) |

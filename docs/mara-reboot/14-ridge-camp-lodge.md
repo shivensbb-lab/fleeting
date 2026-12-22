@@ -182,7 +182,7 @@ They have daily routines, remember how you treat them, and feed the life-sim thr
 
 | Asset | Source |
 |---|---|
-| Tents, decks, boardwalks, thatched (makuti) roofs, the main area | **Built in Blender**: simple shapes. Canvas, timber and thatch materials from Poly Haven / Megascans (free) |
+| Tents, decks, boardwalks, thatched (makuti) roofs, the main area | **Built by code in Blender** (doc 13 §0), from real dimensions. Canvas, timber and thatch materials from Poly Haven / Megascans (free) |
 | Furniture and clutter (beds, chairs, lanterns, crates, cool boxes, tools) | Megascans and Poly Haven props; simple pieces built in Blender |
 | People | **MetaHuman** (free for Unreal projects; check its licence on day one), dressed in plain fictional uniforms with no real lodge's logo |
 | Sound | Night sounds (hippos, lions, crickets), kitchen, generator hum: free CC0 libraries, credited |
