@@ -55,7 +55,7 @@ def add(nt, kind, **values):
 
 
 def dusty(name, colour, rough, dust_top=1.05, dust=0.75, bump=0.0, bump_scale=300.0, metallic=0.0, coat=0.0, wear=False,
-          weave=False):
+          weave=False, splash=0.0):
     """A base colour with uneven roughness, red Mara dust thick at the sills and fading out at dust_top (m), a little
     dust on every upward face, and optionally chipped edges or a cloth weave."""
     m, nt, b = new_mat(name)
@@ -88,7 +88,23 @@ def dusty(name, colour, rough, dust_top=1.05, dust=0.75, bump=0.0, bump_scale=30
     settled = math_node("MULTIPLY", math_node("MAXIMUM", up.outputs["Z"], 0.0), 0.35)
     amount = math_node("MULTIPLY", math_node("ADD", height.outputs[0], settled),
                        math_node("ADD", math_node("MULTIPLY", fine.outputs[0], 0.9), 0.35))
-    amount = math_node("MINIMUM", math_node("MULTIPLY", amount, dust), 0.92)
+    amount = math_node("MULTIPLY", amount, dust)
+    if splash:                                                               # mud thrown up round both axles: specks, then a film
+        spots = add(nt, "ShaderNodeTexNoise")
+        spots.inputs["Scale"].default_value, spots.inputs["Detail"].default_value = 70.0, 3
+        link(geo.outputs["Position"], spots.inputs["Vector"])
+        for axle in (AXLE_F, AXLE_R):
+            dy = math_node("SUBTRACT", pos.outputs["Y"], axle + 0.12)
+            dz = math_node("SUBTRACT", pos.outputs["Z"], WHEEL_R)
+            far = math_node("SQRT", math_node("ADD", math_node("MULTIPLY", dy, dy), math_node("MULTIPLY", dz, dz)), 0)
+            near = add(nt, "ShaderNodeMapRange")
+            near.inputs["From Min"].default_value, near.inputs["From Max"].default_value = 0.52, 1.25
+            near.inputs["To Min"].default_value, near.inputs["To Max"].default_value = 1.0, 0.0
+            link(far, near.inputs["Value"])
+            speck = math_node("GREATER_THAN", spots.outputs[0], math_node("SUBTRACT", 0.80, math_node("MULTIPLY", near.outputs[0], 0.30)))
+            film = math_node("MULTIPLY", near.outputs[0], math_node("MULTIPLY", big.outputs[0], 0.5))
+            amount = math_node("ADD", amount, math_node("MULTIPLY", math_node("ADD", math_node("MULTIPLY", speck, 0.75), film), splash))
+    amount = math_node("MINIMUM", amount, 0.92)
 
     base = add(nt, "ShaderNodeRGB")
     base.outputs[0].default_value = (*colour, 1)
@@ -180,7 +196,7 @@ M = {}
 
 def materials():
     M.update(
-        paint=dusty("Paint", (0.235, 0.205, 0.125), 0.42, coat=0.35, wear=True, bump=0.05, bump_scale=900),
+        paint=dusty("Paint", (0.235, 0.205, 0.125), 0.40, coat=0.4, wear=True, bump=0.05, bump_scale=900, splash=0.8),
         dark=dusty("DarkMetal", (0.022, 0.022, 0.021), 0.5, dust=0.5, wear=True, bump=0.12, bump_scale=700),
         chassis=dusty("Chassis", (0.018, 0.017, 0.016), 0.72, dust=0.8, dust_top=1.3, bump=0.3, bump_scale=250),
         steel=plain("Steel", (0.42, 0.41, 0.39), 0.36, 1.0),
@@ -409,16 +425,6 @@ def front_end():
         bolts([(s * (HALF_W + 0.055), y, z) for y, z in midline(out, inn)], (s, 0, 0), 0.007, "dark")
         slab("under_lamp", [(nose, 0.74), (nose, 0.885), (nose + 0.03, 0.885), (nose + 0.03, 0.74)], s * 0.53, s * 0.90, "paint", 0.006)
         slab("beside_lamp", [(nose + 0.02, 0.88), (nose + 0.02, 1.06), (nose + 0.04, 1.06), (nose + 0.04, 0.88)], s * 0.50, s * 0.92, "dark", 0.002)
-        # lamps in the dark band
-        box("lamp_case", (s * 0.70, nose - 0.015, 0.955), (0.34, 0.06, 0.15), "dark", 0.012)
-        for k, w in ((0, 0.62), (1, 0.765)):
-            box("reflector", (s * w, nose - 0.032, 0.965), (0.125, 0.04, 0.095), "chrome", 0.012)
-            box("lens", (s * w, nose - 0.048, 0.965), (0.128, 0.012, 0.098), "glass", 0.004)
-            rod("bulb", (s * w, nose - 0.050, 0.965), (s * w, nose - 0.02, 0.965), 0.022, "lens", 16, 0.004)
-        box("indicator", (s * 0.873, nose - 0.02, 0.955), (0.05, 0.07, 0.11), "amber", 0.008)
-        box("hinge", (s * 0.45, screen - 0.02, 1.235), (0.09, 0.07, 0.012), "dark", 0.004)
-        tube("latch", [(s * 0.62, -2.18, 1.128), (s * 0.63, -2.18, 1.165), (s * 0.63, -2.08, 1.17), (s * 0.62, -2.08, 1.133)],
-             0.006, "dark", 8, corner=0.012)
     # Bonnet: two planes meeting in a raised spine that widens to the windscreen, our own signature.
     secs = []
     for t in np.linspace(0, 1, 9):
@@ -426,7 +432,7 @@ def front_end():
         z = 1.115 + 0.105 * t + (0 if t else -0.02)
         spine = 0.16 + 0.10 * t
         top = [(-0.65, 0), (-spine - 0.05, 0.022), (-spine, 0.052), (0, 0.062), (spine, 0.052), (spine + 0.05, 0.022), (0.65, 0)]
-        secs.append([Vector((x, y, z + dz)) for x, dz in top] + [Vector((x, y, z + dz - 0.022)) for x, dz in reversed(top)])
+        secs.append([Vector((x, y, z + dz)) for x, dz in top] + [Vector((x, y, z + dz - 0.022 if t else 1.088)) for x, dz in reversed(top)])   # the front edge turns down to the nose
     loft("bonnet", secs, "paint", 0.005)
     box("grille_back", (0, nose + 0.06, 0.90), (1.08, 0.03, 0.40), "chassis", 0.004)
     slab("nose_low", [(nose, 0.66), (nose, 0.76), (nose + 0.05, 0.76), (nose + 0.05, 0.66)], -0.90, 0.90, "paint", 0.008)
@@ -449,12 +455,6 @@ def front_end():
         tube("bar", [(s * 0.40, -2.50, 0.73), (s * 0.40, -2.55, 1.06), (0, -2.55, 1.06)], 0.026, "dark", 16, corner=0.10)
         tube("shackle_eye", [(s * 0.55, -2.555, 0.61), (s * 0.55, -2.60, 0.61), (s * 0.55, -2.60, 0.57), (s * 0.55, -2.555, 0.57)],
              0.011, "steel", 10, corner=0.015)
-        c = Vector((s * 0.20, -2.56, 1.15))
-        o = lathe("spot", [(0.0, 0.05), (0.05, 0.045), (0.078, 0.0), (0.082, -0.035), (0.076, -0.04)], (0, 0, 0), "dark", 32)
-        o.rotation_euler, o.location = (0, 0, math.radians(90)), c
-        o = lathe("spot_glass", [(0.0, -0.040), (0.05, -0.037), (0.076, -0.030)], (0, 0, 0), "lens", 32)
-        o.rotation_euler, o.location = (0, 0, math.radians(90)), c
-        rod("spot_stem", c - Vector((0, 0, 0.09)), c - Vector((0, 0, 0.07)), 0.012, "steel", 10)
     plate("front", (0, -2.575, 0.52), 0)
 
 
@@ -517,9 +517,6 @@ def tub():
             tube("step", [(s * 0.80, y - 0.24, 0.60), (s * 1.0, y - 0.24, z), (s * 1.0, y + 0.24, z), (s * 0.80, y + 0.24, 0.60)], 0.016,
                  "dark", 12, corner=0.05)
             box("tread", (s * 0.965, y, z + 0.014), (0.13, 0.46, 0.012), "dark", 0.003)
-        slab("foot_hole", [(0.52, 0.80), (0.52, 0.93), (0.76, 0.93), (0.76, 0.80)], s * (HALF_W - 0.002), s * (HALF_W + 0.003), "chassis", 0.001)
-        tube("foot_rim", [(s * HALF_W, 0.52, 0.80), (s * HALF_W, 0.52, 0.93), (s * HALF_W, 0.76, 0.93), (s * HALF_W, 0.76, 0.80)],
-             0.008, "dark", 8, closed=True)
         bolts([(s * HALF_W, y, z) for y, z in ((0.42, 0.68), (0.42, 1.18), (0.98, 0.68), (2.52, 0.78), (2.60, 1.34), (1.5, 1.36), (0.6, 1.31))],
               (s, 0, 0), 0.008, "dark")
         text("KIFARU LX", (0, 0, 0), 0.10, "ink").matrix_world = (
@@ -541,9 +538,6 @@ def tub():
     box("rear_bumper", (0, REAR + 0.05, 0.62), (1.72, 0.13, 0.15), "dark", 0.015)
     plate("rear", (0, REAR + 0.119, 0.575), 1)
     for s, _ in SIDES:
-        box("tail_case", (s * 0.83, REAR + 0.015, 1.06), (0.10, 0.04, 0.32), "dark", 0.01)
-        for z, m in ((1.15, "red"), (1.05, "amber"), (0.96, "lens")):
-            box("tail_lamp", (s * 0.83, REAR + 0.036, z), (0.075, 0.018, 0.08), m, 0.008)
         box("mudflap_r", (s * 0.80, AXLE_R + 0.60, 0.46), (0.28, 0.012, 0.34), "plastic", 0.003)
         box("mudflap_f", (s * 0.80, AXLE_F + 0.66, 0.48), (0.26, 0.012, 0.30), "plastic", 0.003)
     # jerrycans and the spare on the back
@@ -727,10 +721,6 @@ def doors():
         y0, y1 = -0.90, 0.335
         slab("skin", [(y0, 0.735), (y0, 1.195), (-0.62, 1.10), (-0.10, 0.99), (0.20, 1.02), (y1, 1.19), (y1, 0.735)], s * (HALF_W - 0.04), s * (HALF_W - 0.002), "paint", 0.010)
         tube("door_pad", [(s * (HALF_W - 0.02), -0.60, 1.105), (s * (HALF_W - 0.02), -0.10, 1.0), (s * (HALF_W - 0.02), 0.18, 1.03)], 0.022, "seat", 12, corner=0.1)
-        box("handle", (s * (HALF_W + 0.012), 0.20, 0.93), (0.022, 0.13, 0.024), "dark", 0.007)
-        box("handle_cup", (s * HALF_W, 0.20, 0.925), (0.006, 0.16, 0.055), "ink", 0.002)
-        for z in (0.82, 1.08):
-            rod("hinge", (s * (HALF_W + 0.004), y0 - 0.004, z - 0.035), (s * (HALF_W + 0.004), y0 - 0.004, z + 0.035), 0.012, "dark", 12, 0.002)
 
 
 def beanbags():
@@ -784,7 +774,9 @@ def build():
     chassis(), front_end(), tub(), frame_and_roof(), screen(), doors(), beanbags(), bonnet_tools()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import kifaru_interior
+    import kifaru_exterior
     kifaru_interior.build(sys.modules[__name__])
+    kifaru_exterior.build(sys.modules[__name__], kifaru_interior)
     for s, _ in SIDES:
         for y in (AXLE_F, AXLE_R):
             wheel_at(Vector((s * HUB_X, y, WHEEL_R)), s)
@@ -892,7 +884,8 @@ def check(parts):
 VIEWS = {  # camera, target, lens
     "hero": ((5.2, -6.6, 1.75), (0, -0.1, 1.22), 48), "side": ((9.5, 0.1, 1.6), (0, 0.1, 1.25), 52),
     "rear": ((-4.9, 6.9, 2.1), (0, 0.2, 1.2), 48), "cab": ((-0.02, 0.16, 1.80), (-0.10, -0.72, 1.14), 18),
-    "wheel": ((2.5, -3.35, 0.85), (0.72, -1.75, 0.72), 50), "rows": ((2.9, -0.7, 2.35), (0, 1.25, 1.45), 34),
+    "wheel": ((2.5, -3.35, 0.85), (0.72, -1.75, 0.72), 50), "face": ((1.5, -4.7, 1.25), (0.22, -2.3, 0.95), 50),
+    "door": ((3.4, 0.05, 1.35), (0.9, -0.05, 1.05), 40), "tail": ((-1.7, 5.3, 1.5), (0.05, 2.7, 1.05), 45), "rows": ((2.9, -0.7, 2.35), (0, 1.25, 1.45), 34),
     "driver": ((-0.42, 0.06, 1.86), (-0.38, -0.60, 1.30), 26), "guest": ((0.40, 1.52, 1.98), (-0.12, 0.25, 1.20), 20),
     "dials": ((-0.44, -0.20, 1.78), (-0.41, -0.63, 1.335), 45), "radio": ((0.02, -0.12, 1.38), (-0.02, -0.61, 1.10), 34),
     "seat": ((1.75, 0.02, 1.90), (0.40, 0.80, 1.42), 42), "console": ((0.20, 0.12, 1.42), (0.0, -0.32, 0.93), 28),
@@ -900,6 +893,146 @@ VIEWS = {  # camera, target, lens
 
 
 INSIDE = ("cab", "driver", "guest", "dials", "radio", "seat", "console")            # exposed for the shade under the roof
+
+
+THIRD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "third_party", "polyhaven"))
+EXPOSURE = -0.55
+SUN = {"rear": 62, "tail": 128, "face": -30, "door": 38, "side": 24, "rows": -22, "seat": -20}     # sun, degrees from +X; else -9
+
+
+def mara_stage():
+    """Poly Haven sky (CC0) for light and distance, scanned red laterite on real bumps, and dry oat grass."""
+    sc = bpy.context.scene
+    w = bpy.data.worlds.new("Sky")
+    sc.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    img = bpy.data.images.load(os.path.join(THIRD, "rolling_hills.hdr"))
+    env, turn, tc = nt.nodes.new("ShaderNodeTexEnvironment"), nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexCoord")
+    env.image = img
+    nt.links.new(tc.outputs["Generated"], turn.inputs[0]), nt.links.new(turn.outputs[0], env.inputs[0])
+    nt.links.new(env.outputs[0], nt.nodes["Background"].inputs[0])
+    nt.nodes["Background"].inputs[1].default_value = 1.0
+    px = np.empty(len(img.pixels), np.float32)
+    img.pixels.foreach_get(px)
+    row, col = np.unravel_index(px.reshape(img.size[1], img.size[0], 4)[:, :, 1].argmax(), (img.size[1], img.size[0]))
+    phi = (col / img.size[0] - 0.5) * 2 * math.pi
+    in_picture = -phi
+    print(f"SKY sun {90 * (2 * row / img.size[1] - 1):.1f} deg up, brightest {px.max():.0f}")
+
+    def face(view):
+        turn.inputs["Rotation"].default_value[2] = in_picture - math.radians(SUN.get(view, -9))
+
+    r = np.random.default_rng(3)
+    n, size = 420, 150.0
+    g = np.linspace(-1, 1, n + 1)
+    g = np.sign(g) * np.abs(g) ** 1.9 * size / 2                              # fine near the car, coarse far off
+    bumps = r.normal(size=(n + 1, n + 1))
+    for _ in range(4):
+        bumps = (bumps + np.roll(bumps, 1, 0) + np.roll(bumps, 1, 1) + np.roll(bumps, -1, 0) + np.roll(bumps, -1, 1)) / 5
+    X, Y = np.meshgrid(g, g, indexing="ij")
+    away = np.clip((np.abs(X) - 1.3) / 2.0, 0, 1)
+    Z = bumps * 0.16 * away * np.clip(np.hypot(X, Y) / 4, 0, 1) + 0.05 * away
+    v = np.stack([X, Y, Z], -1).reshape(-1, 3)
+    f = [(a * (n + 1) + b, (a + 1) * (n + 1) + b, (a + 1) * (n + 1) + b + 1, a * (n + 1) + b + 1) for a in range(n) for b in range(n)]
+    ground = from_data("Ground", v.tolist(), f)
+    m, gt, b = new_mat("Laterite")
+    geo, scale = add(gt, "ShaderNodeNewGeometry"), add(gt, "ShaderNodeMapping")
+    scale.inputs["Scale"].default_value = (0.42, 0.42, 0.42)
+    gt.links.new(geo.outputs["Position"], scale.inputs[0])
+
+    def tex(kind, ext, colour=False):
+        t = add(gt, "ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(THIRD, f"red_laterite_soil_stones_{kind}.{ext}"))
+        t.image.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+        gt.links.new(scale.outputs[0], t.inputs[0])
+        return t.outputs[0]
+
+    patch = add(gt, "ShaderNodeTexNoise")
+    patch.inputs["Scale"].default_value, patch.inputs["Detail"].default_value = 0.35, 6
+    gt.links.new(geo.outputs["Position"], patch.inputs["Vector"])
+    tint = add(gt, "ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+    shade = add(gt, "ShaderNodeValToRGB")
+    shade.color_ramp.elements[0].color, shade.color_ramp.elements[1].color = (0.62, 0.56, 0.52, 1), (1.15, 1.08, 1.0, 1)
+    gt.links.new(patch.outputs[0], shade.inputs[0])
+    tint.inputs[0].default_value = 1.0
+    gt.links.new(tex("diffuse", "jpg", True), tint.inputs[6]), gt.links.new(shade.outputs[0], tint.inputs[7])
+    gt.links.new(tint.outputs[2], b.inputs["Base Color"]), gt.links.new(tex("rough", "jpg"), b.inputs["Roughness"])
+    # flat XY mapping, so a bump from the height map stands in for the tangent-space normal map
+    bump = add(gt, "ShaderNodeBump")
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 1.0, 0.035
+    gt.links.new(tex("displacement", "png"), bump.inputs["Height"]), gt.links.new(bump.outputs[0], b.inputs["Normal"])
+    ground.data.materials.append(m)
+    for p in ground.data.polygons:
+        p.use_smooth = True
+
+    stone, _, pb = new_mat("Pebble")
+    pb.inputs["Base Color"].default_value, pb.inputs["Roughness"].default_value = (0.17, 0.085, 0.050, 1), 0.85
+    pebbles = []
+    for _ in range(5):
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        squash, knock = r.uniform(0.5, 1.0, 3), r.normal(size=(4, 3))
+        for q in bm.verts:
+            q.co *= 1 + 0.10 * math.sin(2.2 * q.co.dot(Vector(knock[0]))) + 0.08 * math.sin(3.1 * q.co.dot(Vector(knock[1])))
+            q.co = Vector((q.co.x * squash[0], q.co.y * squash[1], q.co.z * squash[2] * 0.7))
+        me = bpy.data.meshes.new("pebble")
+        bm.to_mesh(me)
+        me.materials.append(stone)
+        pebbles.append(me)
+    for _ in range(9000):
+        x, y = r.normal(0, 3.2), r.normal(0, 4.5)
+        o = bpy.data.objects.new("pebble", pebbles[r.integers(5)])
+        size_ = 0.0035 + 0.0045 * r.pareto(2.6)
+        o.location, o.scale, o.rotation_euler = (x, y, 0.002 + 0.05 * float(np.clip((abs(x) - 1.3) / 2, 0, 1))), (min(size_, 0.035),) * 3, (0, 0, r.uniform(0, 6.283))
+        sc.collection.objects.link(o)
+
+    straw, st, sb = new_mat("DryGrass")
+    info, ramp = add(st, "ShaderNodeObjectInfo"), add(st, "ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (0.30, 0.17, 0.065, 1), (0.52, 0.37, 0.17, 1)
+    st.links.new(info.outputs["Random"], ramp.inputs[0]), st.links.new(ramp.outputs[0], sb.inputs["Base Color"])
+    sb.inputs["Roughness"].default_value = 0.6
+    thin, both = add(st, "ShaderNodeBsdfTranslucent"), add(st, "ShaderNodeMixShader")
+    both.inputs[0].default_value = 0.38
+    st.links.new(ramp.outputs[0], thin.inputs[0]), st.links.new(sb.outputs[0], both.inputs[1]), st.links.new(thin.outputs[0], both.inputs[2])
+    st.links.new(both.outputs[0], st.nodes["Material Output"].inputs[0])
+    tufts = []
+    for _ in range(6):                                                        # each tuft: bent blades, some with a seed head
+        gv, gf = [], []
+        for _ in range(110):
+            a, lean, h = r.uniform(0, 6.283), r.uniform(0.05, 0.55), r.uniform(0.45, 1.0)
+            at, d, wd = r.normal(0, 0.055, 2), np.array([math.cos(a), math.sin(a)]), r.uniform(0.0016, 0.0032)
+            q = np.array([-d[1], d[0]])
+            k0 = len(gv)
+            seed = r.random() < 0.35
+            for j in range(6):
+                t = j / 5
+                c = at + d * lean * h * t ** 2
+                ww = wd * ((1 - t * 0.85) if not seed or t < 0.75 else 2.6 * (1.15 - t))
+                zz = h * t * (1 - 0.28 * lean * t)
+                gv += [(*(c - q * ww), zz), (*(c + q * ww), zz)]
+            gf += [(k0 + 2 * j, k0 + 2 * j + 1, k0 + 2 * j + 3, k0 + 2 * j + 2) for j in range(5)]
+        me = bpy.data.meshes.new("tuft")
+        me.from_pydata(gv, [], gf)
+        me.materials.append(straw)
+        tufts.append(me)
+    cams = [Vector(c[0]).to_2d() for c in VIEWS.values()]
+    kept = 0
+    for _ in range(26000):
+        rad = 74 * r.random() ** 0.62
+        a = r.uniform(0, 6.283)
+        x, y = rad * math.cos(a), rad * math.sin(a)
+        edge = abs(x) - 2.5 - 0.5 * math.sin(y * 0.7)
+        low = abs(x) < 7.5 and abs(y) < 12
+        if edge < 0 or (low and r.random() > 0.30) or min((Vector((x, y)) - c).length for c in cams) < 1.1:
+            continue
+        o = bpy.data.objects.new("grass", tufts[r.integers(6)])
+        s = r.uniform(0.18, 0.42) if low else r.uniform(0.55, 1.05)
+        o.location, o.scale, o.rotation_euler = (x, y, 0.02), (s * 1.15, s * 1.15, s), (0, 0, r.uniform(0, 6.283))
+        sc.collection.objects.link(o)
+        kept += 1
+    print("GRASS", kept)
+    return face
 
 
 def studio():
@@ -960,7 +1093,12 @@ def studio():
 
 def render(out_dir, views, samples, width, threads):
     sc = bpy.context.scene
-    studio()
+    face = None
+    if os.path.isfile(os.path.join(THIRD, "rolling_hills.hdr")):
+        face = mara_stage()
+    else:
+        print("PLAIN STAGE: run fetch_lookdev.py for the photographed sky and ground")
+        studio()
     sc.render.engine = "CYCLES"
     sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.use_adaptive_sampling = samples, True, True
     sc.cycles.max_bounces, sc.cycles.transparent_max_bounces = 6, 8
@@ -976,7 +1114,12 @@ def render(out_dir, views, samples, width, threads):
         p, t, lens = VIEWS[n]
         cam.location, cam.data.lens = p, lens
         cam.data.clip_start = 0.02
-        sc.view_settings.exposure = 1.0 if n in INSIDE else 0.0
+        sc.view_settings.look = "AgX - Medium High Contrast"
+        sc.view_settings.exposure = (1.0 if n in INSIDE else 0.0) + (EXPOSURE if face else 0)
+        if face:
+            face(n)
+        cam.data.dof.use_dof, cam.data.dof.aperture_fstop = True, 8.0
+        cam.data.dof.focus_distance = (Vector(t) - Vector(p)).length - (1.6 if n in ("hero", "rear") else 0.0)
         cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = os.path.join(out_dir, f"kifaru_{n}.png")
         bpy.ops.render.render(write_still=True)

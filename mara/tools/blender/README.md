@@ -132,5 +132,6 @@ heights are typical elephant proportions: check the knees, wrists and shoulders 
 
 `build_kifaru.py -- --out DIR [--render]` builds MARA's safari 4x4 from code: `KifaruLX.blend`, `SM_KifaruLX.fbx` and a
 report with pass/fail gates. Dimensions and seat positions are constants at the top of the file; the cabin is in
-`kifaru_interior.py`. `check_kifaru.sh`
+`kifaru_interior.py` and the outside fittings in `kifaru_exterior.py`. Run `python fetch_lookdev.py` once for the
+photographed sky and ground in the pictures (free, CC0); without it the pictures use a plain stage. `check_kifaru.sh`
 runs it and re-imports the FBX to check the moving parts and their pivots.

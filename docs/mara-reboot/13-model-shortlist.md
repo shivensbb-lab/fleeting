@@ -86,16 +86,21 @@ on Sketchfab is **NonCommercial**, so it's out.
 UE5 Vehicle Template (doc 19 §4). An invented design, with no real maker's grille, badges or body shape. The listings
 below are research only.
 
-**Version 2 is built (2026-12-22). Shiv: the exterior is fine; the interior was rebuilt in more detail for him to check:** `mara/tools/blender/build_kifaru.py` makes the whole
+**Version 3 is built (2026-12-22): Shiv asked for more detail inside, then outside too, and photorealism. For him to check:** `mara/tools/blender/build_kifaru.py` makes the whole
 vehicle in seconds, so any change is an edit and a re-run. Pictures: `media/kifaru-lx-*.jpg`.
 
-- 5.63 m long, 2.27 m wide over the mirrors, 2.65 m tall, 0.24 m ground clearance, about 800k triangles, two thirds of them inside.
+- 5.63 m long, 2.27 m wide over the mirrors, 2.65 m tall, 0.24 m ground clearance, about 930k triangles, over half of them inside.
 - Right-hand drive, guide and spotter in front, then 2 + 2 + 3 guests, each row 15 cm higher than the one before.
 - Separate parts that can move: four wheels, steering wheel, two doors, windscreen, roof hatch and the rolled side canvas.
 - **Interior** (`kifaru_interior.py`): padded, stitched dash with oiled wood, working-scale dials, VHF set with hand
   microphone, switches, glovebox, field guide and binoculars; leather wheel with our rhino-horn badge; levers in boots,
   handbrake, flask, extinguisher; canvas and leather seats with belts, pockets and grab bars; fridge, charging console,
   first-aid kit, folded shukas, ribbed mats, trimmed doors with speakers, reading lamps.
+- **Exterior** (`kifaru_exterior.py`): the same body shape, with real lamps (reflector, bulb, fluted glass), grille mesh
+  and badge, bonnet louvres and hold-downs, chequer-plate wings, door hinges, handles and camp crest, rivets, lined step
+  hole, fuel cap, tail lamps, spare carrier, tow hitch, canvas eyelets and cord, tyre lettering, mud round the wheels.
+- **Pictures** are rendered in Cycles with a photographed sky and scanned red laterite from Poly Haven (CC0,
+  `fetch_lookdev.py`, kept out of git). The grass and hills are only a backdrop, not the game's Mara.
 - The rifle rack on the dash is empty and its own part, so it shows only when a ranger is aboard (doc 07).
 - `check_kifaru.sh` also checks that the driver's legs fit, the steering wheel turns and the doors open without hitting
   anything inside. It checks the size, clearance, headroom, and that the front wheels turn 28 degrees and rise 7 cm
