@@ -147,3 +147,7 @@
 - No post: YouTube API quota exhausted until 08:00 UTC (shared pipeline). No scoring possible.
 - Scouted cand44 (12 h window, 39 fresh). Cut U-039 (DougDoug forklift falls off pier gap, 17 s, 4 original joke captions, payoff teaser in first 2 s). Dup search found no other channel posting it. Queued.
 - Rejected: Bruce car chase (tiny facecam, censored profanity captions), OhnePixel rooftop fall (person falling death, too close to violence), Fuslie set (policy), Crayator watch collecting (no payoff).
+
+### Autopilot 01:41 UTC Dec 22
+- No post: quota still exhausted until 08:00 UTC. U-039 stays queued for the first run after reset.
+- Scouted cand45 (6 h, 17 fresh). Nothing usable: BobbyPoff gator death (censored profanity captions, dark), Jerma (story dialogue), IShowSpeed scooter theft (civilian on ground, blood), IShowSpeed dog knockout + carry (animal cruelty, finale mission), Emiru (non-GTA / chat).
