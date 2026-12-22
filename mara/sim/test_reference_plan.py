@@ -5,9 +5,9 @@ BEH = rp.read("DT_SpeciesBehaviour.csv")
 
 
 def test_every_generated_species_has_a_picture_brief():
-    generated = [r["Name"] for r in BEH if r["Name"] not in rp.PRE_MADE]
+    generated = [r["Name"] for r in BEH]
     assert list(rp.MUST_SHOW) == generated  # same order as the table, none missing, none extra
-    assert len(generated) == 34
+    assert len(generated) == 36
     assert set(rp.VARIANTS) <= set(generated)
     assert set(rp.SCARCE_PICTURES) <= set(generated)
 

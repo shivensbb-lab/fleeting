@@ -10,7 +10,7 @@
                 "note": "start only: baboons walk on all fours but need hands and a tail chain added by hand"},
     "ground_bird": {"metarig": "bird", "shared": true, "species": ["Secretarybird", "KoriBustard", "GreyCrownedCrane", "GroundHornbill"]},
     "flier": {"metarig": "bird", "shared": true, "species": ["MartialEagle", "LilacBreastedRoller"]},
-    "elephant": {"metarig": "horse", "shared": false, "species": ["Elephant"], "note": "add a trunk chain by hand"},
+    "elephant": {"metarig": "horse", "shared": false, "species": ["Elephant"], "note": "own rig: add trunk, ear and tail chains (doc 13 section 0)"},
     "giraffe": {"metarig": "horse", "shared": false, "species": ["Giraffe"], "note": "neck chain may need more bones"},
     "hippo": {"metarig": "horse", "shared": false, "species": ["Hippo"]},
     "rhino": {"metarig": "horse", "shared": false, "species": ["BlackRhino"]},

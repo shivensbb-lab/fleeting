@@ -27,6 +27,16 @@ Once a model is in, it goes into `mara/data/DT_SpeciesVisuals.csv` and the spawn
 **Shiv approves each species from its Cycles turntable** next to the reference photo. No species goes into the game
 without that yes.
 
+**The elephant** (Shiv, 2026-12-22): the ready-made one is out. We build it ourselves like every other species, with
+**its own rig and its own animations**, and nothing from the download is reused:
+- **Model:** TRELLIS from reference photos (doc 18 §2), then the doc 17 §8 detail pass and Shiv's turntable approval.
+- **Rig:** its own skeleton, shared with no other species. `rig_animal.py` gives the body and legs; Claude still has to
+  write the script for the **trunk chain** (many short bones, for curling and gripping), two **ear** chains and the
+  tail. Tusks are rigid on the skull. It must score 90+ in `mara_rig_check.py`.
+- **Animations:** its own set of 19 clips (doc 15): 11 base clips plus EarFlap, TrunkSwing, DustBath, MudWallow, Trumpet,
+  ShakeHead, PushTree and Suckle. Walks and body moves come from real footage through MoCapAnything V2. Ears, trunk and
+  tail get their own layers on top, because motion capture from video may not follow a trunk well.
+
 This replaces three earlier plans below: the downloaded elephant and crocodile (§1, §8, §9), the free Fab SUV as the
 base for the Kifaru LX (§3), and one base mesh per body plan reshaped into each species (doc 17 §8). Where an older
 section disagrees, this one wins. The listings stay as research. Sharing **skeletons and clips** inside a family is

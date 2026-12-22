@@ -9,7 +9,7 @@ What to feed the 3D generator and the animator so every animal starts from the r
 
 Written by `mara/sim/reference_plan.py` from `DT_SpeciesBehaviour`, `DT_AnimClipSets` and `DT_Fauna`; `test_reference_plan.py` checks that every species and clip is covered and that this doc is up to date.
 
-**In numbers:** 34 species need pictures (8 of them twice, male and female); 15 skeleton families need base-clip footage; 112 signature clips: 56 common on stock footage, 26 hard to find (expect the generated fallback), 30 small additive layers that need no footage. Pictures: expect the generated fallback for 7 species.
+**In numbers:** 36 species need pictures (8 of them twice, male and female); 15 skeleton families need base-clip footage; 112 signature clips: 56 common on stock footage, 26 hard to find (expect the generated fallback), 30 small additive layers that need no footage. Pictures: expect the generated fallback for 7 species.
 
 ## 1. Where to look (free)
 
@@ -59,7 +59,9 @@ Rules:
 | Leopard | big cat | 0.65 m, 1.6 m | rosettes (rings, not solid spots) on a golden coat, long tail, stocky build, heavy head | one model | stock |
 | Cheetah | big cat | 0.8 m, 1.25 m | solid round black spots, black tear lines from eye to mouth, small head, deep chest, long thin legs, ringed tail tip | one model | stock |
 | Spotted hyena | dog type | 0.8 m, 1.4 m | back sloping down from high shoulders, round ears, dark spots on a sandy coat, short tail with a dark tuft | one model | stock |
+| Nile crocodile | crocodile | 0.5 m, 4.5 m | long tapering snout with teeth showing when shut, rows of raised scutes along the back, double crest on the tail merging into one, bronze-olive back with darker bands, pale belly, splayed legs | one model | stock |
 | African wild dog | dog type | 0.7 m, 1.0 m | blotched black, tan and white coat (each dog different), big round ears, white tail tip | one model | stock |
+| African bush elephant | elephant | 3.2 m, 6.0 m | African savanna elephant: huge ears shaped like Africa, two finger-like tips on the trunk, tusks, dipped (saddle) back, wrinkled grey skin, thin tail with a wiry tuft; trunk hanging clear of the legs | one model | stock |
 | Eastern black rhino | rhino | 1.6 m, 3.3 m | two horns, pointed hooked upper lip, head carried high, grey skin, no neck hump | one model | stock |
 | Common hippopotamus | hippo | 1.5 m, 3.4 m | barrel body on short legs, eyes, ears and nostrils on top of the head, pinkish skin round eyes and mouth | one model | stock |
 | Masai giraffe | giraffe | 3.3 m, 4.7 m | Masai giraffe: jagged, leaf-shaped dark brown patches on cream, two ossicones, pale lower legs | one model | stock |
@@ -90,7 +92,7 @@ Rules:
 | Southern ground hornbill | ground bird | 1.0 m, 1.0 m | black body, red bare skin on face and throat, heavy black bill with a casque | one model | stock, likely generate |
 | Lilac-breasted roller | flier | 0.25 m, 0.37 m | lilac throat and breast, turquoise belly, greenish crown, brown back, long outer tail streamers | one model | stock |
 
-Elephant and Nile crocodile are bought ready-made (doc 13 §8), so they need no pictures; their clips are below.
+Every species is in this table, the elephant and Nile crocodile included: none is a ready-made download (doc 13 §0).
 
 ## 3. Footage for MoCapAnything
 
@@ -298,7 +300,7 @@ Found and checked 2026-12-20: licence read on each item's page (Commons through 
 | Clip: LieDown | Candidate | [A young African elephant resting.webm](https://commons.wikimedia.org/wiki/File:A_young_African_elephant_resting.webm) | Regina Hart | CC BY 2.0 | not stated |
 | Clip: Trumpet | Candidate | [African elephant (Loxodonta africana) rumbling.webm](https://commons.wikimedia.org/wiki/File:African_elephant_(Loxodonta_africana)_rumbling.webm) | Kent Wang | CC BY-SA 2.0 | Kruger, South Africa |
 
-**Clips with no picked stock yet:** Idle, FastWalk, TurnL, TurnR, Browse, LieDown, StandUp, EarFlap, TrunkSwing, DustBath, MudWallow, Trumpet, ShakeHead, PushTree, Suckle. Candidates to watch first: LieDown, MudWallow, Trumpet. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated. The elephant model is bought ready-made, so these clips are for animation only.
+**Clips with no picked stock yet:** Idle, FastWalk, TurnL, TurnR, Browse, LieDown, StandUp, EarFlap, TrunkSwing, DustBath, MudWallow, Trumpet, ShakeHead, PushTree, Suckle. Candidates to watch first: LieDown, MudWallow, Trumpet. Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** and logged as generated.
 
 **Pexels leads not yet checked** (Pexels blocks automated reads, so open these in a browser and log them if the licence and motion are right): zebra 11760740 (herd running from water: Bolt, Canter) and 6168935 (drone, running); lion 40581226, 13061900, 31525128, 37551601; wildebeest 40083338, 30026175, 26832320, 31833459; elephant 30418797, 11760785, 11760786, 11760787, 35023064. Address: `pexels.com/video/<number>/`.
 

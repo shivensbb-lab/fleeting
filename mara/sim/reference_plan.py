@@ -5,7 +5,7 @@
 Shiv's calls (2026-12-20): free stock pictures and footage first; only where stock can't be found, generate locally
 on his PC with Open Generative AI (Wan, MiniMax). He isn't selling the game, so non-commercial licences are fine (that
 changes if he ever sells it). Pictures feed the image-to-3D generator (TRELLIS first, Hunyuan3D 2.1
-fallback: doc 13 §14) for the 34 species that aren't bought ready-made. Footage feeds MoCapAnything (doc 13 §15) for
+fallback: doc 13 §14) for all 36 species (none is a ready-made download: doc 13 §0). Footage feeds MoCapAnything (doc 13 §15) for
 each skeleton family's base clips and each species' signature clips (doc 15). test_reference_plan.py checks every
 species and clip is covered and the doc is fresh.
 """
@@ -18,7 +18,6 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 DATA = os.path.join(ROOT, "mara", "data")
 DOC = os.path.join(ROOT, "docs", "mara-reboot", "18-reference-pictures-and-footage.md")
 
-PRE_MADE = ("Elephant", "NileCrocodile")  # doc 13 §8: the only two bought ready-made
 
 # What the picture must get right for each species (the prompt says it; the check looks for it). Field-guide
 # features; check against a field guide before choosing pictures.
@@ -29,7 +28,11 @@ MUST_SHOW = OrderedDict([
                 "ringed tail tip"),
     ("SpottedHyena", "back sloping down from high shoulders, round ears, dark spots on a sandy coat, short tail with "
                      "a dark tuft"),
+    ("NileCrocodile", "long tapering snout with teeth showing when shut, rows of raised scutes along the back, double "
+     "crest on the tail merging into one, bronze-olive back with darker bands, pale belly, splayed legs"),
     ("AfricanWildDog", "blotched black, tan and white coat (each dog different), big round ears, white tail tip"),
+    ("Elephant", "African savanna elephant: huge ears shaped like Africa, two finger-like tips on the trunk, tusks, "
+     "dipped (saddle) back, wrinkled grey skin, thin tail with a wiry tuft; trunk hanging clear of the legs"),
     ("BlackRhino", "two horns, pointed hooked upper lip, head carried high, grey skin, no neck hump"),
     ("Hippo", "barrel body on short legs, eyes, ears and nostrils on top of the head, pinkish skin round eyes and "
               "mouth"),
@@ -158,7 +161,7 @@ def render():
     beh = read("DT_SpeciesBehaviour.csv")
     fauna = {r["Name"]: r for r in read("DT_Fauna.csv")}
     sets = read("DT_AnimClipSets.csv")
-    gen = [r for r in beh if r["Name"] not in PRE_MADE]
+    gen = beh
     clips = [(r["Name"], c) for r in beh for c in r["SpecialClips"].split("|")]
     by_src = {s: [(n, c) for n, c in clips if clip_source(c) == s] for s in ("Film", "Hard", "Additive")}
     credits = read("reference_credits.csv")
@@ -244,8 +247,8 @@ def render():
           f"{MUST_SHOW[n]} | {VARIANTS.get(n, 'one model')} | "
           f"{'stock, likely generate' if n in SCARCE_PICTURES else 'stock'} |")
     w("")
-    w("Elephant and Nile crocodile are bought ready-made (doc 13 §8), so they need no pictures; their clips are "
-      "below.")
+    w("Every species is in this table, the elephant and Nile crocodile included: none is a ready-made download "
+      "(doc 13 §0).")
     w("")
     w("## 3. Footage for MoCapAnything")
     w("")
@@ -363,8 +366,7 @@ def render():
         w(f"**Clips with no picked stock yet:** {', '.join(need)}. " +
           (f"Candidates to watch first: {', '.join(cand)}. " if cand else "") +
           "Whatever is still missing after that is **made with Open Generative on Shiv's PC (§4, local only)** "
-          "and logged as generated." +
-          (" The elephant model is bought ready-made, so these clips are for animation only." if sp == "Elephant" else ""))
+          "and logged as generated.")
         w("")
         all_sa += [f"{label.split(' (')[0].lower()} {c['Kind'].lower()} {c['Use'].lower()}"
                    for c in picked if "-SA" in c["Licence"]]
