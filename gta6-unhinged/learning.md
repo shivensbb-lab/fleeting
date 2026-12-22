@@ -77,6 +77,7 @@
 - 2026-12-16 01:50: retry allowed; posted U-031 (Lk5c07qMKfI). Comment quotaExceeded -> pending. Pending comments: U-025, U-029, U-031.
 
 ## Performance rules (from yt_check, 2026-12-16)
+- (user, 2026-12-22, stats Dec 13-19: 12,038 views, +5 subs) Best: "held the cleanest wheelie in gta 6 for 12 seconds" 1,206 views, 93% watched. Weakest: "GTA 6 night flight goes wrong" 58 views, 58%. Titles: use the wheelie shape, a number plus a twist. Post fewer plane clips: both sit near the bottom; at most one plane clip in any 5 posts.
 - Titles: lowercase, story-shaped fail lines ("tried to X in gta 6 and Y", "lost all 4 wheels in gta 6 and kept driving") hold 72-80% and pull 1-2k views. Use this shape for every new clip.
 - Avoid "He/She ... GTA 6" titles (55-57%) and the "GTA 6 X is Y" label style for low-energy clips. Quiet clips (mini golf 46%, fishing) underperform; vehicle chaos and crashes win.
 - (user, 2026-12-18) Week of Dec 9-15: 22,231 views, +6 subs. Best: "threaded a plane between gta 6 skyscrapers" 1,979 views, 64%. Weakest: "She landed the plane in GTA 6" 290 views, 57%.
