@@ -173,3 +173,7 @@
 - cand49 (12 h): 64 fresh GTA 6 clips but nearly all are story missions/cutscenes (streamers on the finale), nudity (Lucia shower), gore (Vinesauce pool) or haunted-car easter egg (already covered by IGN). Nothing usable.
 - Posted U-039 (wJSMGme6_DU) at 2026-12-23T13:49Z, forklift (40 h old; fresh-only limit lifted). Comment hit quotaExceeded right after the upload (the other pipeline spent the quota again): pending=comment, post after 08:00 UTC.
 - Queue is now empty.
+
+### Autopilot 17:41 UTC Dec 23
+- No post: Data API quota spent (other pipeline), and the queue is empty. U-039 comment still pending.
+- cand50 (6 h, 28 fresh): Jerma "Launched" is the e-scooter sky-launch bug, already posted by 10+ channels (IGN tested it): skip, and skip every scooter-launch clip from now on. YRG helicopter/car = story mission. NickEh30 mining truck dumping rocks near NPCs (no clear payoff, risk of civilian harm). YRG/Speed shower and menu clips = nudity / menus. Nothing usable.
