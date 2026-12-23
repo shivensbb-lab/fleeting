@@ -1,0 +1,56 @@
+{
+  "src": "src-x25.mp4",
+  "out": "U-041.mp4",
+  "credit": "@Vinesauce (Twitch)",
+  "facecam": [
+    30,
+    600,
+    300,
+    210
+  ],
+  "game": [
+    340,
+    0,
+    1580,
+    1080
+  ],
+  "teaser": {
+    "start": 20.0,
+    "end": 22.0,
+    "text": "GTA 6 PARACHUTE TUTORIAL"
+  },
+  "keep": [
+    [
+      15.0,
+      23.5
+    ]
+  ],
+  "slowmo": {
+    "start": 20.3,
+    "end": 21.8,
+    "speed": 0.5
+  },
+  "punchlines": [
+    {
+      "start": 15.1,
+      "end": 17.2,
+      "text": "PARACHUTE: EQUIPPED"
+    },
+    {
+      "start": 17.2,
+      "end": 19.4,
+      "text": "HOW HARD CAN 1 BUTTON BE"
+    },
+    {
+      "start": 19.4,
+      "end": 21.8,
+      "text": "THE BUTTON:"
+    },
+    {
+      "start": 21.8,
+      "end": 23.4,
+      "text": "GRAVITY 1, ME 0"
+    }
+  ],
+  "volume": 1.0
+}
