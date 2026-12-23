@@ -163,3 +163,6 @@
 
 ### Autopilot 01:41 UTC Dec 23
 - No post (quota until 08:00). cand48 (6 h, 6 fresh): cut U-040 Nadia gold supercar wraps around a pole (16.5 s, 4 joke captions, number+twist title). Dup search found nothing matching. Queued ahead of U-039 (fresher). Rejected: BobbyPoff "nuked" (giant sub-alert overlay), YourRAGE reacts (cutscene).
+
+### Post 2026-12-23T10:09Z (user asked to resume daily posting, Dec 23 09:54)
+- Posted U-040 (MA_ys3WeaT8), Nadia gold supercar vs pole, plus first comment. Commenting via proxy_execute needs endpoint '/commentThreads' (no /youtube/v3 prefix). Next post at least 2.5 h later, one a day while the stall lasts.
