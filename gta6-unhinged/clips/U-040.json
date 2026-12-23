@@ -1,0 +1,17 @@
+{
+  "src": "src-x21.mp4",
+  "out": "U-040.mp4",
+  "credit": "@Nadia (Twitch)",
+  "facecam": [1480, 380, 440, 440],
+  "game": [100, 0, 1380, 1080],
+  "teaser": {"start": 46.6, "end": 48.6, "text": "GTA 6 SUPERCAR VS POLE"},
+  "keep": [[38.5, 52.0]],
+  "slowmo": {"start": 46.6, "end": 47.6, "speed": 0.5},
+  "punchlines": [
+    {"start": 38.6, "end": 42.5, "text": "NOBODY:  ME AFTER 1 DRIVING LESSON:"},
+    {"start": 42.5, "end": 46.5, "text": "THIS CAR COSTS MORE THAN MY HOUSE"},
+    {"start": 46.6, "end": 49.0, "text": "THE POLE HAD RIGHT OF WAY"},
+    {"start": 49.0, "end": 51.9, "text": "INSURANCE: DECLINED"}
+  ],
+  "volume": 1.0
+}

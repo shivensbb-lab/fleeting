@@ -160,3 +160,6 @@
 
 ### Autopilot 21:41 UTC Dec 22
 - No post (quota exhausted since before 16:52). cand47 (8 h, 6 fresh): BobbyPoff "backflip" (night bike escape, no payoff, map screens), Speed car garage tour (no payoff), YourRage (map menus), Jerma executed (violence). Nothing usable. U-039 still queued but stale (36 h by reset): post only if nothing fresher appears by the 13:41 run.
+
+### Autopilot 01:41 UTC Dec 23
+- No post (quota until 08:00). cand48 (6 h, 6 fresh): cut U-040 Nadia gold supercar wraps around a pole (16.5 s, 4 joke captions, number+twist title). Dup search found nothing matching. Queued ahead of U-039 (fresher). Rejected: BobbyPoff "nuked" (giant sub-alert overlay), YourRAGE reacts (cutscene).
