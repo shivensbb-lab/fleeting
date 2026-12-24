@@ -1,0 +1,17 @@
+{
+  "src": "src-x27.mp4",
+  "out": "U-043.mp4",
+  "credit": "@YourRAGE (Twitch)",
+  "facecam": [1430, 700, 490, 380],
+  "game": [0, 190, 1420, 890],
+  "teaser": {"start": 35.5, "end": 37.5, "text": "GTA 6 QUAD BIKE EXIT"},
+  "keep": [[33.5, 44.0]],
+  "slowmo": {"start": 39.2, "end": 40.0, "speed": 0.5},
+  "punchlines": [
+    {"start": 33.6, "end": 35.4, "text": "ME: I GOT THIS"},
+    {"start": 35.5, "end": 39.1, "text": "THE TRAILER: NO YOU DONT"},
+    {"start": 39.2, "end": 41.0, "text": "SEATBELT: NOT INCLUDED"},
+    {"start": 41.0, "end": 43.9, "text": "RESPAWN SPEEDRUN ANY%"}
+  ],
+  "volume": 1.0
+}
