@@ -77,6 +77,7 @@
 - 2026-12-16 01:50: retry allowed; posted U-031 (Lk5c07qMKfI). Comment quotaExceeded -> pending. Pending comments: U-025, U-029, U-031.
 
 ## Performance rules (from yt_check, 2026-12-16)
+- 2026-12-24: captioned Shorts get a ~1-1.4k push in the first 8-12 h, then plateau. More posts = more views; post early in the UTC day before the other pipeline spends the shared quota.
 - 2026-12-23 14:52: U-039 (40 h old forklift moment, same caption/title style) hit 508 views in its first hour. A moment up to ~48 h old is fine when no other channel has posted it; keep the dup check strict, relax the 24 h preference.
 - 2026-12-23: STALL BROKEN. U-040 (Nadia supercar vs pole, joke captions, number+twist title, <12 h old moment) hit 757 views in 2.7 h (378 vph). The 'one post a day until 50 views in 6 h' limit is lifted: back to normal cadence (one post per run, 2.5 h apart). Keep all three: fresh moment, our own jokes on every beat, number+twist title.
 - (user, 2026-12-22, stats Dec 13-19: 12,038 views, +5 subs) Best: "held the cleanest wheelie in gta 6 for 12 seconds" 1,206 views, 93% watched. Weakest: "GTA 6 night flight goes wrong" 58 views, 58%. Titles: use the wheelie shape, a number plus a twist. Post fewer plane clips: both sit near the bottom; at most one plane clip in any 5 posts.
