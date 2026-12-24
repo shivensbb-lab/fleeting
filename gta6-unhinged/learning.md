@@ -181,3 +181,6 @@
 ### Autopilot 21:41 UTC Dec 23
 - Scored: U-039 1,281 views (7.9 h), U-040 1,062 (11.5 h).
 - cand51: queued U-041 Vinesauce "had 1 job: open the parachute" (12 s, 4 joke captions, number+twist title). Dup search: only generic no-parachute compilations of other streamers, not this moment. Posts at the next run with quota (after 08:00 UTC).
+
+### Autopilot 01:41 UTC Dec 24
+- No post (quota until 08:00). cand52 (6 h, 12 fresh): queued U-042 YourRAGE "3 easy steps" parking crash (13.8 s, chat column and profane chat cropped out). Rejected: BobbyPoff bike wipeout (no payoff), YRG bank robbery (shooting guards), Speed shark (dark, weak payoff). Queue: U-041, U-042.

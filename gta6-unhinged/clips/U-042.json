@@ -1,0 +1,17 @@
+{
+  "src": "src-x26.mp4",
+  "out": "U-042.mp4",
+  "credit": "@YourRAGE (Twitch)",
+  "facecam": [2130, 1030, 430, 410],
+  "game": [0, 0, 1740, 1440],
+  "teaser": {"start": 12.8, "end": 14.8, "text": "GTA 6 PARKING LESSON"},
+  "keep": [[7.0, 18.0]],
+  "slowmo": {"start": 12.8, "end": 13.6, "speed": 0.5},
+  "punchlines": [
+    {"start": 7.1, "end": 10.6, "text": "STEP 1: HIT THE VAN"},
+    {"start": 10.6, "end": 12.7, "text": "STEP 2: FIND A SPOT"},
+    {"start": 12.8, "end": 15.6, "text": "STEP 3: MAKE A SPOT"},
+    {"start": 15.6, "end": 17.9, "text": "PARALLEL PARKING: PASSED"}
+  ],
+  "volume": 1.0
+}
