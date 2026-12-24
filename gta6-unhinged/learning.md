@@ -185,3 +185,6 @@
 
 ### Autopilot 01:41 UTC Dec 24
 - No post (quota until 08:00). cand52 (6 h, 12 fresh): queued U-042 YourRAGE "3 easy steps" parking crash (13.8 s, chat column and profane chat cropped out). Rejected: BobbyPoff bike wipeout (no payoff), YRG bank robbery (shooting guards), Speed shark (dark, weak payoff). Queue: U-041, U-042.
+
+### Autopilot 13:41 UTC Dec 24
+- Posted U-041 (IVtMUVideHU) Vinesauce parachute fail at 2026-12-24T13:43Z with first comment. Posted U-039's pending comment. Queue: U-042 (next run, 2.5 h+ later).
