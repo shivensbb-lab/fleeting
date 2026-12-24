@@ -29,32 +29,16 @@ video's paid tools are swapped in section 6.
   - **Gaussian splats (experimental):** not needed now; noted for real-photo captures later.
 
 
-### 1b. Moving Shiv's PC from 5.8 to 5.9 (added Dec 23)
-On Dec 22 the session on Shiv's PC found no 5.9 installed, so it set up a MaraGame project on **5.8** in
-`Documents\Unreal Projects\MaraGame`, next to the `fleeting` folder. It has since put lion and giraffe work in that
-project's `SourceArt`. The same day the Mara session added `unreal/Make-MaraGame.bat`, which makes a 5.9 project in
-that same place. Three things in `make_project.py` matter here:
-- It picks the **newest Unreal 5 installed**, so with only 5.8 installed it would make another 5.8 project.
-- It writes the engine version into the `.uproject` once and **never changes it on a refresh**.
-- It **won't write into a folder it didn't make** (no `.made_by_mara` file), so today it would stop at the 5.8 project.
-  That protects the PC session's work.
+### 1b. Shiv's PC is on 5.9 (updated Dec 24)
+On Dec 22 the PC had only 5.8, so the session there started MaraGame on 5.8 in `Documents\Unreal Projects\MaraGame`,
+next to the `fleeting` folder. By Dec 24 the PC has **Unreal 5.9.0**, and that session builds the same MaraGame
+project with 5.9's own build tools (C++ compiles, so Visual Studio is set up). The project moved up in place: nothing
+was renamed and the lion, giraffe and terrain work stayed where it was. The Dec 23 move-off-5.8 steps aren't needed.
 
-Steps, in order:
-1. **Install 5.9:** Epic Games Launcher, Unreal Engine, Library, the + next to Engine Versions, pick 5.9. Keep 5.8
-   for now. ✔ check: the Library shows 5.9 next to 5.8.
-2. **Visual Studio Community 2026** (free) with *Game development with C++* and *Desktop development with C++*, and
-   Windows SDK 10.0.26100 (doc 10). On 18.10 or newer also add the **MSVC v14.50** toolset under Individual
-   components: Epic says 5.9 doesn't support 14.51. ✔ check: VS opens and shows the workloads.
-3. **Keep the 5.8 project:** rename `MaraGame` to `MaraGame-58`. Nothing is deleted.
-4. **Make the 5.9 project:** double-click `fleeting\unreal\Make-MaraGame.bat`. ✔ check: it prints
-   "Unreal Engine 5.9", builds with no errors, and the editor opens the test map with the Kifaru.
-5. **Bring the work across:** copy `MaraGame-58\SourceArt` (the Blender files and pictures) into the new
-   `MaraGame\SourceArt`, and re-import from there. Anything made inside Unreal 5.8 can be moved with Unreal's
-   Migrate, since 5.9 opens 5.8 assets (not the other way round).
-6. **Only once 5.9 works:** delete `MaraGame-58` and remove 5.8 in the Launcher if the disk space is wanted.
-
-This is the script's first run in real Unreal (it was only tested against a stand-in), so the first errors, if any,
-come from step 4. The DLSS check in section 1 still applies.
+One thing to know about `unreal/Make-MaraGame.bat`: it won't write into a folder it didn't make (no `.made_by_mara`
+file), so it will stop at this project rather than refresh it. That is the safe outcome. Keep using the PC session's
+own build route for this project, or have the script make a fresh copy elsewhere with `--dest` if one is ever wanted.
+Once 5.9 has been working for a while, 5.8 can be removed in the Launcher to free disk space.
 
 ## 2. Build in stages, with a play test after each
 The video's builds that went best were built in small stages, each played before the next. The Mara does the same.
