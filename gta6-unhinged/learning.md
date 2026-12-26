@@ -197,3 +197,4 @@
 - 17:41 Dec 25: no post (quota). cand55 (12 h, 20 fresh, mostly IShowSpeed finishing the story): checked 6, all pause menus, finale cutscenes, end credits or dark night chases. Nothing usable. Queue: U-043. U-042 comment pending.
 - 21:41 Dec 25: scored U-042 1,066 at 8 h (best 8 h mark after U-039). Queue: U-043 only; Christmas streams are mostly story finales.
 - 01:41 Dec 26: no post (quota). cand56: 3 fresh clips; OhnePixel 'That was interesting' is a strip-club scene (sexual, rejected and deleted), the other is a playthrough title clip. Queue: U-043.
+- 13:41 Dec 26: U-042 comment posted. U-043 upload refused: 429 'Video Uploads per day' limit (separate from the units quota; the shared project already used today's uploads, likely the other pipeline). U-043 stays queued for the next run after 08:00 UTC.
