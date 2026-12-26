@@ -1,0 +1,17 @@
+{
+  "src": "src-x31.mp4",
+  "out": "U-044.mp4",
+  "credit": "@YourRAGE (Twitch)",
+  "facecam": [1430, 700, 490, 380],
+  "game": [0, 190, 1420, 890],
+  "teaser": {"start": 23.5, "end": 25.5, "text": "GTA 6 DRIVING TEST: FAILED"},
+  "keep": [[19.0, 28.5]],
+  "slowmo": {"start": 24.0, "end": 25.0, "speed": 0.5},
+  "punchlines": [
+    {"start": 19.1, "end": 21.4, "text": "INSTRUCTOR: CHECK YOUR MIRRORS"},
+    {"start": 21.5, "end": 23.9, "text": "ME: WHAT MIRRORS"},
+    {"start": 24.0, "end": 26.0, "text": "THE TRUCK: HI"},
+    {"start": 26.0, "end": 28.4, "text": "STILL DRIVES OFF LIKE NOTHING HAPPENED"}
+  ],
+  "volume": 1.0
+}
