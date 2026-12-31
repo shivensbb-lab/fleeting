@@ -1,0 +1,16 @@
+{
+  "src": "src-x34.mp4",
+  "out": "U-045.mp4",
+  "credit": "@Vinesauce (Twitch)",
+  "facecam": [30, 600, 300, 210],
+  "game": [340, 0, 1580, 1080],
+  "teaser": {"start": 5.0, "end": 6.8, "text": "GTA 6 BIKE PARKOUR"},
+  "keep": [[0.3, 10.0]],
+  "slowmo": {"start": 5.0, "end": 6.0, "speed": 0.5},
+  "punchlines": [
+    {"start": 0.4, "end": 2.6, "text": "SHORTCUT: THE STAIRS"},
+    {"start": 2.6, "end": 4.9, "text": "THE RAIL HAD OTHER PLANS"},
+    {"start": 7.0, "end": 9.9, "text": "STUCK THE LANDING. WITH MY FACE"}
+  ],
+  "volume": 1.0
+}

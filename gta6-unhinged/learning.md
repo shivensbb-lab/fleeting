@@ -212,3 +212,4 @@
 - U-044 is still a vidIQ draft (status draft, 0 attempts). Retried vidiq_social_post_publish at ~04:52: it hung on a permission prompt again and the worker restarted.
 - Composio stats calls also hung on a permission prompt despite the .claude/settings.json allow list, so no stats since Dec 27.
 - Blocked until the user allow-lists mcp__vidIQ__vidiq_social_post_publish (and checks why the Composio allow entries still prompt). Queue after U-044 is empty.
+- 2026-12-31 13:41 run: no post (vidIQ publish still waits on a permission prompt; U-044 stays a draft). Scouted cand61 (72 h, 71 fresh). Cut x34/c2 → U-045 (Vinesauce bike vs stair rail, 12.5 s). Rejected: Emiru plane-into-hangar and Vinesauce plane/airfield clips (missions, planes), Bob lightning-crane (too dark, payoff unclear), Bob bulletproof car (garage menus, profanity subs), Emiru highway crash (crash cut off, only explosion shown). Queue = U-044 (draft) + U-045.
