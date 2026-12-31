@@ -206,3 +206,9 @@
 - 17:41 Dec 27: no post (U-043 went up 16:32, under 2.5 h). cand60 (16 h): IShowSpeed is on GTA 6 now but his moments (lookalike, busted, bridge) are already posted by many channels; YourRAGE 'rage 8' is a sexual scene. Nothing usable. Queue: U-044 (posts 21:41).
 - 21:41 Dec 27: U-044 staged (9adde6e), uploaded to vidIQ and drafted public (postId a5fc758d…, rev a903539b), but the vidiq_social_post_publish call waited on a permission prompt that nobody answered, so it was not published. Next run: publish that draft (no re-upload). Stats checks 16:52-21:52 skipped: API quota used up. Queue after U-044: empty.
 - 01:41 Dec 28: retried publishing the U-044 vidIQ draft; the publish call again waited on an unanswered permission prompt. Not posted. Blocked until vidIQ publish is allow-listed or someone answers the prompt.
+
+### 2026-12-31 05:52 UTC catch-up
+- Session sat idle Dec 28 01:41 to Dec 31 03:52: every autopilot and stats run in that window was missed (no posts).
+- U-044 is still a vidIQ draft (status draft, 0 attempts). Retried vidiq_social_post_publish at ~04:52: it hung on a permission prompt again and the worker restarted.
+- Composio stats calls also hung on a permission prompt despite the .claude/settings.json allow list, so no stats since Dec 27.
+- Blocked until the user allow-lists mcp__vidIQ__vidiq_social_post_publish (and checks why the Composio allow entries still prompt). Queue after U-044 is empty.
