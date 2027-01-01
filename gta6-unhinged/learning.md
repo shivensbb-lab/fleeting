@@ -217,3 +217,4 @@
 - 2026-12-31 21:41 run: no post (publish still blocked on the permission prompt). Skipped scouting (17:41 scout was 4 h ago). Queue = U-044 (draft) + U-045.
 - 2027-01-01 01:41 run: no post (publish still blocked). Scouted cand63 (10 h): mostly erobb IRL/New Year streams, caseoh explosions (tiny facecam), IShowSpeed robbery (robbery + widely reposted). Nothing usable. Queue = U-044 (draft) + U-045.
 - 2027-01-01 13:41 run: no post (publish still blocked). Scouted cand64 (12 h). Cut x36/c2 → U-046 (Vinesauce charged by a cow at a gas station, 11.3 s). Rejected: Jynxzi 'anybody normal' (mission dialogue/cutscene), Bobby 'trent' (bank robbery shooting police, blood). Queue = U-044 (draft), U-045, U-046.
+- 2027-01-01 17:41 run: no post (publish still blocked on unanswered prompt). Queue at 3 (U-044 draft, U-045, U-046), so no scouting this run.
