@@ -1,0 +1,16 @@
+{
+  "src": "src-x36.mp4",
+  "out": "U-046.mp4",
+  "credit": "@Vinesauce (Twitch)",
+  "facecam": [30, 600, 300, 210],
+  "game": [340, 0, 1580, 1080],
+  "teaser": {"start": 14.4, "end": 16.0, "text": "GTA 6 COWS ARE UNDEFEATED"},
+  "keep": [[9.0, 17.5]],
+  "slowmo": {"start": 14.4, "end": 15.6, "speed": 0.5},
+  "punchlines": [
+    {"start": 9.1, "end": 11.4, "text": "JUST GETTING GAS"},
+    {"start": 11.4, "end": 14.3, "text": "WHY IS THERE A COW"},
+    {"start": 15.6, "end": 17.4, "text": "MOOVED OUT OF THE WAY. HE DIDNT"}
+  ],
+  "volume": 1.0
+}
