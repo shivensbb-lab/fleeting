@@ -4,7 +4,11 @@
       "mcp__composio__COMPOSIO_REMOTE_WORKBENCH",
       "mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
       "mcp__composio__COMPOSIO_GET_TOOL_SCHEMAS",
-      "mcp__composio__COMPOSIO_SEARCH_TOOLS"
+      "mcp__composio__COMPOSIO_SEARCH_TOOLS",
+      "mcp__vidIQ__vidiq_social_post_publish",
+      "mcp__vidIQ__vidiq_social_post_draft_create",
+      "mcp__vidIQ__vidiq_video_upload",
+      "mcp__vidIQ__vidiq_social_post_status"
     ]
   }
 }
