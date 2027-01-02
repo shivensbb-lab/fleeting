@@ -221,3 +221,4 @@
 - 2027-01-01 21:41 run: no post (publish still blocked). Queue at 3 (U-044 draft, U-045, U-046). Daily report sent.
 - 2027-01-02 01:41 run: no post (publish still blocked). Queue at 3 (U-044 draft, U-045, U-046); no scouting.
 - 2027-01-02 07:0x: user allowed vidIQ publish (settings.json). Published U-044 from the Dec 31 draft → https://www.youtube.com/watch?v=aPjdShrlGoU. Pinned comment pending (Composio). vidIQ free uploads left today: 2 (reset 08:00 UTC). Next post (U-045) at least 2.5 h later.
+- 2027-01-02 07:53 stats: Composio works again. Data API quota exhausted until 08:00 UTC (channel totals + U-044 comment wait for it). 7d: U-043 923 views @81.8% watched leads. No rule change.
