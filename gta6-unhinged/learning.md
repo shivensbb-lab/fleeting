@@ -220,3 +220,4 @@
 - 2027-01-01 17:41 run: no post (publish still blocked on unanswered prompt). Queue at 3 (U-044 draft, U-045, U-046), so no scouting this run.
 - 2027-01-01 21:41 run: no post (publish still blocked). Queue at 3 (U-044 draft, U-045, U-046). Daily report sent.
 - 2027-01-02 01:41 run: no post (publish still blocked). Queue at 3 (U-044 draft, U-045, U-046); no scouting.
+- 2027-01-02 07:0x: user allowed vidIQ publish (settings.json). Published U-044 from the Dec 31 draft → https://www.youtube.com/watch?v=aPjdShrlGoU. Pinned comment pending (Composio). vidIQ free uploads left today: 2 (reset 08:00 UTC). Next post (U-045) at least 2.5 h later.
